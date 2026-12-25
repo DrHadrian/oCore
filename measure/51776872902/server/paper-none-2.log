@@ -1,0 +1,70 @@
+Starting org.bukkit.craftbukkit.Main
+1798197840322 INFO [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1024-azure (amd64)
+1798197840324 INFO [bootstrap] Loading Paper 26.3-278-ver/26.3@3ea487e (2026-12-23T17:38:36Z) for Minecraft 26.3
+1798197840330 INFO [PluginInitializerManager] Initializing plugins...
+1798197840776 INFO [PluginInitializerManager] Initialized 0 plugins
+1798197846560 INFO [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+1798197846851 INFO [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+1798197847996 INFO [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 1,430.9ms
+1798197851438 INFO [net.minecraft.server.ServerAdvancementManager] Loaded 1866 advancements
+1798197851600 INFO [net.minecraft.server.dedicated.DedicatedServer] Starting minecraft server version 26.3
+1798197851600 INFO [net.minecraft.server.dedicated.DedicatedServer] Loading properties
+1798197851661 INFO [Minecraft] This server is running Paper version 26.3-278-ver/26.3@3ea487e (2026-12-23T17:38:36Z) (Implementing API version 26.3.build.278-stable)
+1798197851752 INFO [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+1798197851861 INFO [Minecraft] Server Ping Player Sample Count: 12
+1798197851863 INFO [Minecraft] Using 4 threads for Netty based IO
+1798197852369 INFO [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
+1798197852373 INFO [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+1798197852708 INFO [net.minecraft.server.dedicated.DedicatedServer] Default game type: SURVIVAL
+1798197852709 INFO [net.minecraft.server.MinecraftServer] Generating keypair
+1798197852854 INFO [net.minecraft.server.dedicated.DedicatedServer] Starting Minecraft server on *:25599
+1798197852923 INFO [net.minecraft.server.network.ServerConnectionListener] Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+1798197852923 INFO [net.minecraft.server.network.ServerConnectionListener] Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+1798197853003 WARN [net.minecraft.server.dedicated.DedicatedServer] **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+1798197853004 WARN [net.minecraft.server.dedicated.DedicatedServer] The server will make no attempt to authenticate usernames. Beware.
+1798197853004 WARN [net.minecraft.server.dedicated.DedicatedServer] While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+1798197853004 WARN [net.minecraft.server.dedicated.DedicatedServer] To change this, set "online-mode" to "true" in the server.properties file.
+1798197853004 INFO [net.minecraft.server.dedicated.DedicatedServer] Preparing level "world"
+1798197853455 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:overworld'...
+1798197853456 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Preparing spawn area: 100%
+1798197853456 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 2 ms
+1798197853457 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:the_nether'...
+1798197853457 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 0 ms
+1798197853457 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:the_end'...
+1798197853458 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 0 ms
+1798197853458 INFO [net.minecraft.server.dedicated.DedicatedServer] Done preparing level "world" (0.453s)
+1798197853609 INFO [spark] Starting background profiler...
+1798197853755 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+1798197853784 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+1798197853791 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+1798197853804 INFO [net.minecraft.server.MinecraftServer] Running delayed init tasks
+1798197853805 INFO [net.minecraft.server.MinecraftServer] Done (14.289s)! For help, type "help"
+1798197865787 INFO [net.minecraft.server.MinecraftServer] System chat: Stopping the server
+1798197865801 INFO [net.minecraft.server.MinecraftServer] Stopping server
+1798197865806 INFO [net.minecraft.server.MinecraftServer] Saving players
+1798197865806 INFO [net.minecraft.server.MinecraftServer] Saving worlds
+1798197865810 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+1798197865818 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+1798197865818 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+1798197865818 INFO [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+1798197865821 INFO [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.00s
+1798197865821 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+1798197865821 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+1798197865821 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+1798197865825 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+1798197865825 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+1798197865825 INFO [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+1798197865825 INFO [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.00s
+1798197865825 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+1798197865825 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+1798197865825 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+1798197865831 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+1798197865831 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+1798197865831 INFO [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+1798197865832 INFO [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.00s
+1798197865832 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+1798197865832 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+1798197865833 INFO [net.minecraft.server.MinecraftServer] Waiting for all RegionFile I/O tasks to complete...
+1798197865833 INFO [net.minecraft.server.MinecraftServer] All RegionFile I/O tasks to complete
+1798197865833 INFO [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+1798197865834 INFO [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

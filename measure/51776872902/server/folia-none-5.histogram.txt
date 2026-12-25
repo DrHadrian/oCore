@@ -1,0 +1,41 @@
+8581:
+ num     #instances         #bytes  class name (module)
+-------------------------------------------------------
+   1:        285200       33204440  [Ljava.lang.Object; (java.base@25.0.5.1)
+   2:        418285       26770240  net.minecraft.world.phys.AABB
+   3:        278692       23208264  [B (java.base@25.0.5.1)
+   4:        172076       17895904  net.minecraft.world.phys.shapes.ArrayVoxelShape
+   5:        342140        9773360  [J (java.base@25.0.5.1)
+   6:        170490        9547440  ca.spottedleaf.moonrise.patches.collisions.shape.CachedShapeData
+   7:        170490        9547440  net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape
+   8:        354625        8511000  it.unimi.dsi.fastutil.doubles.DoubleArrayList
+   9:        171744        8243712  ca.spottedleaf.moonrise.patches.collisions.shape.CachedToAABBs
+  10:        250962        6023088  java.lang.String (java.base@25.0.5.1)
+  11:         35723        5429896  net.minecraft.world.level.block.state.BlockState
+  12:        140944        4510208  java.util.HashMap$Node (java.base@25.0.5.1)
+  13:         10280        4416000  [I (java.base@25.0.5.1)
+  14:        183497        4403928  java.util.ArrayList (java.base@25.0.5.1)
+  15:          6679        4144888  [Ljava.util.HashMap$Node; (java.base@25.0.5.1)
+  16:        170548        4093152  java.util.BitSet (java.base@25.0.5.1)
+  17:         29050        3701128  java.lang.Class (java.base@25.0.5.1)
+  18:         89715        3588624  [Lnet.minecraft.world.phys.shapes.VoxelShape;
+  19:         64154        3385600  [D (java.base@25.0.5.1)
+  20:         28325        1812800  it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
+  21:         56357        1803424  java.util.concurrent.ConcurrentHashMap$Node (java.base@25.0.5.1)
+  22:         38117        1524680  it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap
+  23:         35789        1466608  [Z (java.base@25.0.5.1)
+  24:         32014        1280560  java.util.LinkedHashMap$Entry (java.base@25.0.5.1)
+  25:          3740        1033816  [Ljdk.internal.vm.FillerElement; (java.base@25.0.5.1)
+  26:         62141         994256  net.minecraft.nbt.StringTag
+  27:         20574         987552  java.lang.invoke.MemberName (java.base@25.0.5.1)
+  28:         21992         879680  jdk.nio.zipfs.ZipFileSystem$IndexNode (jdk.zipfs@25.0.5.1)
+  29:         26876         860032  com.mojang.datafixers.types.templates.Product$ProductType
+  30:         35524         852576  net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase$Cache
+  31:         16413         787824  it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet
+  32:         21438         686016  com.mojang.datafixers.types.templates.Tag$TagType
+  33:         20946         670272  net.minecraft.world.level.biome.Climate$Parameter
+  34:         20294         649408  com.mojang.datafixers.types.templates.Sum$SumType
+  35:         20120         643840  com.mojang.datafixers.types.templates.Named$NamedType
+  36:         25057         601368  java.util.ImmutableCollections$List12 (java.base@25.0.5.1)
+  37:         37218         595488  com.mojang.datafixers.types.templates.Const
+Total       4854036      236882288

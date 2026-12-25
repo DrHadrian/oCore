@@ -1,0 +1,23 @@
+5984:
+ClassLoader         Parent              CLD*               Classes   ChunkSz   BlockSz  Type
+0x000000001c000a68  0x000000001c000a68  0x00007f717971f100       3     53248     46120  java.net.URLClassLoader
+0x000000001d0ed650  0x000000001c000a68  0x00007f7178f66000      65    324608    294624  org.bukkit.plugin.java.PluginClassLoader
+0x000000001b1c9f80  0x0000000000000000  0x00007f71cc20b1d0     154   1079296   1065880  jdk.internal.loader.ClassLoaders$PlatformClassLoader
+0x000000001d507598  0x000000001b1c9a60  0x00007f719c0a3200       1      6144      2920  sun.reflect.misc.MethodUtil
+0x000000001d0ed650  0x000000001c000a68  0x00007f7178f0acb0     188    943104    920408  org.bukkit.plugin.java.PluginClassLoader
+0x000000001c000a68  0x000000001b1c9f80  0x00007f71740c4850   25965  117792768  117779576  java.net.URLClassLoader
+                                                               116    572416    462992   + hidden classes
+0x000000001b1c9a60  0x000000001b1c9f80  0x00007f71cc236a30      13     65536     61544  jdk.internal.loader.ClassLoaders$AppClassLoader
+0x000000001d0ed650  0x000000001c000a68  0x00007f7178ea3e20     112    433152    416904  org.bukkit.plugin.java.PluginClassLoader
+0x000000001d0ed650  0x000000001c000a68  0x00007f7178f3a770     278   1406976   1385272  org.bukkit.plugin.java.PluginClassLoader
+0x000000001c000a68  0x000000001c000a68  0x00007f717994a230       3     53248     46120  java.net.URLClassLoader
+0x000000001d0ed650  0x000000001c000a68  0x00007f7178ef60b0     121    574464    546864  org.bukkit.plugin.java.PluginClassLoader
+0x000000001d0ed650  0x000000001c000a68  0x00007f7178eaa150     227   1040384   1013376  org.bukkit.plugin.java.PluginClassLoader
+0x000000001d0ed650  0x000000001c000a68  0x00007f7178f4d710     309   1315840   1297048  org.bukkit.plugin.java.PluginClassLoader
+0x0000000000000000  0x0000000000000000  0x00007f71cc1fa2e0    4948  20686848  20060832  <boot class loader>
+                                                               702   2196480   1320752   + hidden classes
+0x000000001c000a68  0x000000001c000a68  0x00007f7179eeedc0       3     53248     46176  java.net.URLClassLoader
+0x000000001c000a68  0x000000001c000a68  0x00007f71798a9f90       3     54272     46624  java.net.URLClassLoader
+Total = 16                                                   33211  148652032  146814032  
+ChunkSz: Total size of all allocated metaspace chunks
+BlockSz: Total size of all allocated metaspace blocks (each chunk has several blocks)

@@ -1,0 +1,11 @@
+7440:
+ClassLoader         Parent              CLD*               Classes   ChunkSz   BlockSz  Type
+0x00000000031c9f80  0x0000000000000000  0x00007faac420b1d0     135    907264    888928  jdk.internal.loader.ClassLoaders$PlatformClassLoader
+0x00000000031c9a60  0x00000000031c9f80  0x00007faac4236a30      13     65536     61544  jdk.internal.loader.ClassLoaders$AppClassLoader
+0x0000000004000a68  0x00000000031c9f80  0x00007faa6c0d2370   23589  107681792  107663608  java.net.URLClassLoader
+                                                                 2      4096      2672   + hidden classes
+0x0000000000000000  0x0000000000000000  0x00007faac41fa2e0    4592  17903616  17805040  <boot class loader>
+                                                               636   1987584   1193384   + hidden classes
+Total = 4                                                    28967  128549888  127615176  
+ChunkSz: Total size of all allocated metaspace chunks
+BlockSz: Total size of all allocated metaspace blocks (each chunk has several blocks)
