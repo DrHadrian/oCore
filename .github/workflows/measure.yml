@@ -23,8 +23,6 @@ jobs:
         options: >-
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=5s --health-timeout=5s --health-retries=30
-    env:
-      DB_CONTAINER: ${{ job.services.mariadb.id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -56,6 +54,8 @@ jobs:
           { cat measure/RUN; lscpu | grep -E 'Model name|^CPU\(s\)'; free -h | head -2; java -version 2>&1; sha256sum measure/jars/*.jar; } | tee out/machine.txt
 
       - name: Real servers
+        env:
+          DB_CONTAINER: ${{ job.services.mariadb.id }}
         run: |
           docker exec "$DB_CONTAINER" mariadb -uroot -ptest -e 'CREATE DATABASE IF NOT EXISTS opacbridge'
           case "$(cut -d' ' -f1 measure/RUN)" in full) rounds=5;; *) rounds=1;; esac
