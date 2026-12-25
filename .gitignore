@@ -1,0 +1,14 @@
+# Gradle / IntelliJ
+.gradle/
+build/
+out/
+.idea/
+*.iml
+
+# Local test servers
+run/
+run-folia/
+
+# OS
+.DS_Store
+Thumbs.db
