@@ -10,3 +10,8 @@ This branch is never merged. Nothing here is plugin code.
 - `jmh/`: JMH benchmarks of the code that runs often, against the real oStats jar.
 
 Results: branch `ci-results`, `measure/<run id>/`.
+
+`compare/`: which shared classes and methods are the same in the seven plugins (comments and plugin names left out).
+Run it from a folder that holds the seven clones: `python3 measure/compare/cmp.py`, `diffs.py main ConfigFile`,
+`methods.py`. `parse.py <results folder>` turns a measurement into the tables of the plan. Run `cmp.py` again before
+oCore is built: the in-game session may change shared classes.
