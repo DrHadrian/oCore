@@ -1,0 +1,40 @@
+# oNetworkBridge: tells oNetwork on the Velocity proxy what this server is about to do (a restart with
+# a countdown, a clean stop) and runs the restart countdown players see on this server.
+# The same file works on every Paper/Folia server of the network; nothing here names a server.
+# Durations are written like 90s, 5m, 1h or 1m30s.
+
+# Layout version of this file; updated by the plugin itself, don't change it.
+config-version: 1
+
+# The name in the chat prefix ("Network » ..."), the same as oNetwork's on the proxy.
+prefix-name: Network
+
+# This server's name in Velocity (velocity.toml [servers]), e.g. "m4u" or "lobby". Sent to oNetwork when
+# the first player joins, so it can warn when a bridge reports from a server it doesn't expect.
+# Empty: nothing is compared (/bridge status warns).
+server-name: ""
+
+countdown:
+  # When the chat announces how long is left. The start of a countdown is always announced.
+  announce-at: [10m, 5m, 2m, 1m, 30s, 10s, 5s, 4s, 3s, 2s, 1s]
+  # A boss bar with the time left, for the whole countdown.
+  boss-bar: true
+  # A title with the time left, every second from this point on (off: false).
+  title: true
+  title-from: 10s
+  # A soft tick every second during the last 10 seconds (Sounds.COUNTDOWN).
+  sound: true
+  # What happens at zero, after oNetwork has been told the server is stopping:
+  #   none     - nothing; a Pelican schedule (or staff) restarts the server in its next step
+  #   shutdown - a clean stop; Pelican's restart power action or the Panel starts the server again
+  at-end: none
+  # With at-end: shutdown, how long to wait after telling oNetwork before stopping (time to move players).
+  shutdown-delay: 3s
+
+proxy:
+  # The network's request secret (at least 32 characters), the same on the proxy (oNetwork) and every server.
+  # oNetwork signs its restart and stop requests with it; this server acts only on requests signed with it and
+  # addressed to its server-name. Leave it empty here on Pelican: the hidden variable ONETWORK_BRIDGE_SECRET
+  # (environment) is used first. Empty everywhere: this server takes no requests (status says so). Keep it
+  # secret: anyone who has it can request countdowns on every server of the network.
+  secret: ""

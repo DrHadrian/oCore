@@ -1,0 +1,341 @@
+# oStats - milestones
+#
+# Milestones are cosmetic only: when a player reaches one, they see it on their action bar with a
+# short sound, and it is shown on their profile (Milestones). Nothing is given or changed.
+#
+# Switches: "enabled" below switches everything, "types" each kind, and every milestone has its own
+# "enabled". A milestone of a stat that is switched off in config.yml (stats:) does nothing.
+#
+# Each milestone:
+#   type:     playtime (active playtime), days (days played), streaks (days in a row), stats (any stat)
+#   stat:     only for type stats: the stat name, e.g. mining.diamonds (all names are in the README)
+#   value:    the value to reach, in the unit players see: hours for times, kilometres for distances,
+#             hearts for damage, otherwise a count
+#   announce: player (only they see it, the default) or everyone (every online player's action bar;
+#             only the player when they hid their profile)
+#   icon:     optional item shown in the profile, e.g. diamond (default: the stat's icon)
+#   enabled:  optional, true or false
+# Ids are lowercase letters, digits and -. They are stored once reached: don't rename a milestone
+# players already reached (a renamed one counts as new and is granted again, silently).
+#
+# Community goals count the whole server's total of a stat (every player, nobody named) and are
+# always shown to everyone. They have stat, value, icon and enabled.
+#
+# A milestone a player is already past when it is added (or when oStats first sees their stats)
+# is granted silently: it shows on the profile as "reached earlier", without a message.
+#
+# This file is yours: it is created once and never changed by updates. Run /profile reload after
+# editing; problems are shown in /profile status.
+
+config-version: 1
+
+enabled: true
+
+types:
+  playtime: true
+  days: true
+  streaks: true
+  stats: true
+  community: true
+
+# How often community goals are checked, in minutes (1-60).
+community-check-minutes: 5
+
+milestones:
+  playtime-10h:
+    type: playtime
+    value: 10
+    icon: clock
+  playtime-50h:
+    type: playtime
+    value: 50
+    icon: clock
+  playtime-100h:
+    type: playtime
+    value: 100
+    announce: everyone
+    icon: clock
+  playtime-250h:
+    type: playtime
+    value: 250
+    announce: everyone
+    icon: clock
+  playtime-500h:
+    type: playtime
+    value: 500
+    announce: everyone
+    icon: clock
+  playtime-1000h:
+    type: playtime
+    value: 1000
+    announce: everyone
+    icon: clock
+  playtime-2500h:
+    type: playtime
+    value: 2500
+    announce: everyone
+    icon: clock
+  days-30:
+    type: days
+    value: 30
+    icon: sunflower
+  days-100:
+    type: days
+    value: 100
+    announce: everyone
+    icon: sunflower
+  days-365:
+    type: days
+    value: 365
+    announce: everyone
+    icon: sunflower
+  days-1000:
+    type: days
+    value: 1000
+    announce: everyone
+    icon: sunflower
+  streak-7:
+    type: streaks
+    value: 7
+    icon: campfire
+  streak-30:
+    type: streaks
+    value: 30
+    announce: everyone
+    icon: campfire
+  streak-100:
+    type: streaks
+    value: 100
+    announce: everyone
+    icon: campfire
+  streak-365:
+    type: streaks
+    value: 365
+    announce: everyone
+    icon: campfire
+  diamonds-100:
+    type: stats
+    stat: mining.diamonds
+    value: 100
+    icon: diamond
+  diamonds-1000:
+    type: stats
+    stat: mining.diamonds
+    value: 1000
+    announce: everyone
+    icon: diamond_block
+  debris-64:
+    type: stats
+    stat: mining.ancient-debris
+    value: 64
+    icon: ancient_debris
+  debris-500:
+    type: stats
+    stat: mining.ancient-debris
+    value: 500
+    announce: everyone
+    icon: netherite_ingot
+  mined-10k:
+    type: stats
+    stat: mining.blocks
+    value: 10000
+    icon: iron_pickaxe
+  mined-100k:
+    type: stats
+    stat: mining.blocks
+    value: 100000
+    icon: diamond_pickaxe
+  mined-1m:
+    type: stats
+    stat: mining.blocks
+    value: 1000000
+    announce: everyone
+    icon: netherite_pickaxe
+  placed-10k:
+    type: stats
+    stat: mining.placed
+    value: 10000
+    icon: bricks
+  placed-100k:
+    type: stats
+    stat: mining.placed
+    value: 100000
+    announce: everyone
+    icon: chiseled_stone_bricks
+  crafted-10k:
+    type: stats
+    stat: mining.crafted
+    value: 10000
+    icon: crafting_table
+  travel-100km:
+    type: stats
+    stat: travel.total
+    value: 100
+    icon: map
+  travel-1000km:
+    type: stats
+    stat: travel.total
+    value: 1000
+    announce: everyone
+    icon: filled_map
+  travel-10000km:
+    type: stats
+    stat: travel.total
+    value: 10000
+    announce: everyone
+    icon: recovery_compass
+  elytra-100km:
+    type: stats
+    stat: travel.elytra
+    value: 100
+    icon: elytra
+  elytra-1000km:
+    type: stats
+    stat: travel.elytra
+    value: 1000
+    announce: everyone
+    icon: firework_rocket
+  mob-kills-1000:
+    type: stats
+    stat: combat.mob-kills
+    value: 1000
+    icon: iron_sword
+  mob-kills-10000:
+    type: stats
+    stat: combat.mob-kills
+    value: 10000
+    announce: everyone
+    icon: netherite_sword
+  deaths-100:
+    type: stats
+    stat: combat.deaths
+    value: 100
+    icon: skeleton_skull
+  fish-100:
+    type: stats
+    stat: life.fish
+    value: 100
+    icon: cod
+  fish-1000:
+    type: stats
+    stat: life.fish
+    value: 1000
+    announce: everyone
+    icon: tropical_fish
+  trades-100:
+    type: stats
+    stat: life.trades
+    value: 100
+    icon: emerald
+  trades-1000:
+    type: stats
+    stat: life.trades
+    value: 1000
+    announce: everyone
+    icon: emerald_block
+  bred-500:
+    type: stats
+    stat: life.animals-bred
+    value: 500
+    icon: wheat
+  raids-10:
+    type: stats
+    stat: life.raids-won
+    value: 10
+    announce: everyone
+    icon: crossbow
+  enchants-100:
+    type: stats
+    stat: life.enchants
+    value: 100
+    icon: enchanting_table
+  biomes-25:
+    type: stats
+    stat: explore.biomes
+    value: 25
+    icon: grass_block
+  biomes-50:
+    type: stats
+    stat: explore.biomes
+    value: 50
+    announce: everyone
+    icon: cherry_sapling
+  dimensions-3:
+    type: stats
+    stat: explore.dimensions
+    value: 3
+    icon: end_portal_frame
+  advancements-50:
+    type: stats
+    stat: explore.advancements
+    value: 50
+    icon: book
+  advancements-100:
+    type: stats
+    stat: explore.advancements
+    value: 100
+    announce: everyone
+    icon: knowledge_book
+  # Shops: only active while oShops is installed.
+  shop-sales-10:
+    type: stats
+    stat: shops.sales
+    value: 10
+    icon: emerald
+  shop-sales-100:
+    type: stats
+    stat: shops.sales
+    value: 100
+    icon: emerald
+  shop-sales-1000:
+    type: stats
+    stat: shops.sales
+    value: 1000
+    announce: everyone
+    icon: emerald_block
+  shop-customers-5:
+    type: stats
+    stat: shops.customers
+    value: 5
+    icon: name_tag
+  shop-customers-25:
+    type: stats
+    stat: shops.customers
+    value: 25
+    announce: everyone
+    icon: name_tag
+  shop-purchases-50:
+    type: stats
+    stat: shops.purchases
+    value: 50
+    icon: gold_ingot
+
+community:
+  blocks-1m:
+    stat: mining.blocks
+    value: 1000000
+    icon: stone
+  blocks-10m:
+    stat: mining.blocks
+    value: 10000000
+    icon: deepslate
+  playtime-10000h:
+    stat: playtime.active
+    value: 10000
+    icon: clock
+  travel-100000km:
+    stat: travel.total
+    value: 100000
+    icon: compass
+  mob-kills-100k:
+    stat: combat.mob-kills
+    value: 100000
+    icon: zombie_head
+  fish-10k:
+    stat: life.fish
+    value: 10000
+    icon: fishing_rod
+  shop-sales-10000:
+    stat: shops.sales
+    value: 10000
+    icon: emerald_block

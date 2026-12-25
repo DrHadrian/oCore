@@ -1,0 +1,115 @@
+# oRadial - English messages (also used for every client language without its own file)
+#
+# MiniMessage format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags you can use everywhere:
+#   <prefix>     the chat prefix ("Radial » ", name from prefix-name in config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   the shared colour palette
+# Each message can also use its own values, like <entry> or <text>. Keep them; a tag a message
+# doesn't know is reported in the console and the default text is used instead.
+# Keys missing from this file after an update are added automatically, your changes stay.
+
+oradial:
+
+  # Shared with every plugin of the ecosystem
+  common:
+    no-permission: "<prefix><error>You don't have permission to do that."
+    player-only: "<prefix><error>Only players can use this command."
+    player-not-found: "<prefix><error>Player <hl><player></hl> was not found."
+    internal-error: "<prefix><error>Something went wrong. Please tell an admin."
+    reloaded: "<prefix><success>Configuration and language files reloaded."
+    reloaded-with-problems: "<prefix><warn>Reloaded with <hl><count></hl> problems.</warn> Run <command> for details."
+    click-to-run: "<muted>Click to run"
+    click-to-insert: "<muted>Click to insert"
+    help-header: "<prefix><primary>Commands"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · by <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> on <hl><server></hl> · by <hl><authors></hl>"
+    confirm-button: "Confirm"
+    cancel-button: "Cancel"
+    back-button: "Back"
+    close-button: "Close"
+    previous-page: "Previous page"
+    next-page: "Next page"
+
+  # /radial info: what the plugin does
+  about:
+    line-1: "<prefix><primary>Radial</primary>: a menu of icons around other players, only visible to you."
+    line-2: "<separator>  • </separator>Sneak and right-click a player, look at an icon and left-click to choose it."
+
+  # The player menu
+  menu:
+    # Action bar while the menu is open and nothing is selected
+    hint: "<muted>Look at an icon and left-click · drop key to close"
+    # Action bar while an entry is selected
+    hover: "<hl><entry></hl> <muted>· left-click to choose"
+    empty: "<prefix><muted>There is nothing you can do with this player."
+    unavailable: "<prefix><error>The menu can't be shown here. Try again a bit closer."
+    entry-unavailable: "<prefix><error>This isn't available right now."
+
+  # The labels of the built-in entries (config.yml, menu.entries)
+  entry:
+    message: "Message"
+    copy-name: "Copy name"
+    stats: "Stats"
+
+  # What the suggest and copy entries send
+  action:
+    suggest: "<prefix>Click to write: <text>"
+    copy: "<prefix>Click to copy: <text>"
+    click-to-copy: "<muted>Click to copy"
+
+  # Shown in /radial help
+  description:
+    help: "Shows all commands you can use."
+    info: "Shows what this plugin does."
+    version: "Shows the plugin and server version."
+    reload: "Reloads the configuration and language files."
+    status: "Shows the plugin's status and diagnostics."
+
+  # /radial status and the startup checks
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnings: <warnings> · Failed: <failed> · <duration>"
+    check:
+      version: "Version"
+      languages: "Language files"
+      config: "Config"
+      dependencies: "Dependencies"
+      menu: "Player menu"
+    no-problems: "No problems"
+    problems-one: "1 problem"
+    problems: "<count> problems"
+    and-more: "<first> (+<count> more)"
+    version-value: "<version> on <server>"
+    version-untested: "not tested on this server version, tested: <versions>"
+    config-invalid: "<setting> = <value>, using <default>"
+    config-unknown: "<setting> is not a setting"
+    config-unreadable: "<file> can't be read, using the defaults"
+    config-newer: "from a newer plugin version (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> added"
+    languages-removed: "<count> removed"
+    languages-invalid: "<count> invalid"
+    languages-unreadable: "can't be read"
+    languages-skipped: "skipped"
+    languages-not-saved: "couldn't be saved"
+    dependencies-none: "None"
+    dependencies-hidden: "<names> not installed (entries hidden)"
+    menu-value: "<entries> entries · <open> open"
+    menu-empty: "no entries, the menu can't open (menu.entries in config.yml)"
+    see-log: "see the server log"
+
+  format:
+    day: "<value>d"
+    hour: "<value>h"
+    minute: "<value>m"
+    second: "<value>s"
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"

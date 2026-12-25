@@ -1,0 +1,81 @@
+name: oModControl
+version: '${version}'
+
+main: de.drhadrian.oModControl.Main
+api-version: '26.3'
+load: POSTWORLD
+# Runs on Paper and on Folia (regionised threads): only the region-aware schedulers are used.
+folia-supported: true
+description: Checks which client mods players use when they join, with required, allowed and blocked mods managed in-game.
+
+authors: [ DrHadrian ]
+
+# Downloaded by Paper on first start (connection pool for MySQL/MariaDB).
+libraries:
+  - com.zaxxer:HikariCP:7.0.2
+
+# Every permission defaults to false, operators included: grant them with your permission plugin
+# (e.g. LuckPerms). The /mods command is registered in code through Paper's Brigadier command API.
+permissions:
+  omodcontrol.command.help:
+    description: "Use /mods help (the console and players also get it from /mods)."
+    default: false
+  omodcontrol.command.info:
+    description: "Use /mods info (what the plugin does)."
+    default: false
+  omodcontrol.admin.version:
+    description: "Use /mods version."
+    default: false
+  omodcontrol.admin.reload:
+    description: "Use /mods reload."
+    default: false
+  omodcontrol.admin.status:
+    description: "Use /mods status (the plugin's status and diagnostics)."
+    default: false
+  omodcontrol.admin.storage:
+    description: "Use /mods storage migrate (copy all data to another storage type)."
+    default: false
+  omodcontrol.admin.rules:
+    description: "Change the mod rules: /mods add, rule, remove, minversion and deciding in /mods queue."
+    default: false
+  omodcontrol.admin.inspect:
+    description: "Look at the rules and at players' mods: /mods rules, /mods inspect."
+    default: false
+  omodcontrol.admin.exempt:
+    description: "Let a player join without being refused for up to an hour: /mods exempt and /mods unexempt."
+    default: false
+  omodcontrol.admin.exempt-long:
+    description: "Give exemptions longer than an hour (with omodcontrol.admin.exempt)."
+    default: false
+  omodcontrol.admin.pack:
+    description: "Manage the modpack: /mods pack, updates, rollback and game version changes."
+    default: false
+  omodcontrol.admin.history:
+    description: "Use /mods history (the logged staff actions)."
+    default: false
+  omodcontrol.command.*:
+    description: "All player commands."
+    default: false
+    children:
+      omodcontrol.command.help: true
+      omodcontrol.command.info: true
+  omodcontrol.admin.*:
+    description: "All admin actions."
+    default: false
+    children:
+      omodcontrol.admin.version: true
+      omodcontrol.admin.reload: true
+      omodcontrol.admin.status: true
+      omodcontrol.admin.storage: true
+      omodcontrol.admin.rules: true
+      omodcontrol.admin.inspect: true
+      omodcontrol.admin.exempt: true
+      omodcontrol.admin.exempt-long: true
+      omodcontrol.admin.pack: true
+      omodcontrol.admin.history: true
+  omodcontrol.*:
+    description: "Everything in oModControl."
+    default: false
+    children:
+      omodcontrol.command.*: true
+      omodcontrol.admin.*: true

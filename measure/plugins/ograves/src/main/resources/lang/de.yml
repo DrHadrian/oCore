@@ -1,0 +1,307 @@
+# oGraves - Deutsche Texte (für Spieler mit deutscher Spielsprache)
+#
+# MiniMessage-Format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags, die überall funktionieren:
+#   <prefix>     das Chat-Präfix ("Graves » ", Name aus prefix-name in der config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   die gemeinsame Farbpalette
+# Jede Nachricht kann außerdem ihre eigenen Werte nutzen, z. B. <owner> oder <location>. Lass sie drin;
+# ein unbekannter Tag wird in der Konsole gemeldet und der Standardtext genutzt.
+# Schlüssel, die nach einem Update fehlen, werden automatisch ergänzt, deine Änderungen bleiben.
+
+ograves:
+
+  # Gemeinsam mit allen Plugins des Netzwerks
+  common:
+    no-permission: "<prefix><error>Dazu hast du keine Berechtigung."
+    player-only: "<prefix><error>Nur Spieler können diesen Befehl nutzen."
+    player-not-found: "<prefix><error>Spieler <hl><player></hl> wurde nicht gefunden."
+    internal-error: "<prefix><error>Etwas ist schiefgelaufen. Bitte melde das einem Admin."
+    reloaded: "<prefix><success>Konfiguration und Sprachdateien neu geladen."
+    reloaded-with-problems: "<prefix><warn>Neu geladen mit <hl><count></hl> Problemen.</warn> Führe <command> für Details aus."
+    click-to-run: "<muted>Klicken zum Ausführen"
+    click-to-insert: "<muted>Klicken zum Einfügen"
+    help-header: "<prefix><primary>Befehle"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · von <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> auf <hl><server></hl> · von <hl><authors></hl>"
+    confirm-button: "Bestätigen"
+    cancel-button: "Abbrechen"
+    back-button: "Zurück"
+    close-button: "Schließen"
+    previous-page: "Vorherige Seite"
+    next-page: "Nächste Seite"
+
+  # /grave info: was das Plugin macht
+  about:
+    line-1: "<prefix><primary>Gräber</primary>: Wenn du stirbst, landen deine Items und deine Erfahrung in einem Grabstein an der Stelle, an der du gestorben bist."
+    line-2: "<separator>  • </separator>Rechtsklick holt alles zurück, Schleichen + Rechtsklick lässt dich einzelne Items nehmen. Teilen kannst du es mit /grave trust."
+
+  # Gräber in der Welt
+  grave:
+    created: "<prefix>Deine Items liegen in einem Grab bei <hl><location></hl>. Es bleibt <hl><time></hl> lang bestehen."
+    location: "<coordinates> in <world>"
+    no-room: "<prefix><warn>Hier war kein Platz für ein Grab, deshalb sind deine Items gedroppt."
+    unavailable: "<prefix><warn>Gräber sind gerade nicht verfügbar, deshalb sind deine Items gedroppt. Bitte melde das einem Admin."
+    not-yours: "<prefix><error>Das ist das Grab von <hl><owner></hl>."
+    expired: "<prefix><error>Dieses Grab ist abgelaufen. Seine Items werden für das Team aufbewahrt."
+    gone: "<prefix><error>Dieses Grab gibt es nicht mehr."
+    unreadable: "<prefix><error>Die Items in diesem Grab können nicht gelesen werden. Bitte melde das einem Admin."
+    too-far: "<prefix><error>Du bist zu weit vom Grab entfernt."
+    busy: "<prefix><warn>Gerade werden Items aus diesem Grab übergeben. Bitte versuche es gleich noch einmal."
+    break-own: "<prefix><error>Gräber kann man nicht abbauen. Mach einen Rechtsklick darauf, um deine Items zurückzubekommen."
+
+  # Items zurückholen
+  loot:
+    all: "<prefix><success>Du hast deine Items zurück."
+    all-other: "<prefix><success>Du hast alles aus dem Grab von <hl><owner></hl> genommen."
+    partly: "<prefix>Du hast einen Teil deiner Items zurück. Dein Inventar ist voll, deshalb bleiben <hl><count></hl> Items im Grab."
+    inventory-full: "<prefix><error>Du hast nicht genug Platz im Inventar."
+
+  # Das Item-Menü (Schleichen + Rechtsklick)
+  menu:
+    title: "Grab von <owner>"
+
+  # Schwebender Text über einem Grab
+  display:
+    text: "<hl><owner></hl><newline><muted>noch <time>"
+
+  # Wird auf den Grabstein (Stil headstone) graviert, wenn der Name des Besitzers zu lang ist (mehr als 10 Zeichen)
+  tombstone:
+    engraving: "RIP"
+
+  # Ein Grab teilen
+  trust:
+    added: "<prefix><success><hl><player></hl> darf jetzt dein Grab bei <hl><location></hl> plündern."
+    removed: "<prefix><success><hl><player></hl> darf dein Grab bei <hl><location></hl> nicht mehr plündern."
+    received: "<prefix><hl><owner></hl> hat das eigene Grab bei <hl><location></hl> mit dir geteilt."
+    already: "<prefix><error><hl><player></hl> darf dieses Grab schon plündern."
+    not-trusted: "<prefix><error><hl><player></hl> darf dieses Grab sowieso nicht plündern."
+    self: "<prefix><error>Das ist dein eigenes Grab."
+    no-grave: "<prefix><error>Du hast kein Grab, das du teilen kannst."
+    nobody-online: "<prefix><error>Es ist niemand online, mit dem du dein Grab teilen kannst. Gib einen Namen an: /grave trust Name"
+    left: "<prefix><error>Dieser Spieler ist nicht mehr online."
+
+  # Dialoge
+  dialog:
+    share:
+      title: "Grab teilen"
+      body: "Erlaube einem Spieler, die Items aus deinem Grab bei <hl><location></hl> zu nehmen."
+      player: "Spieler"
+      confirm: "Teilen"
+
+  # Nachrichten für Grabbesitzer (für Offline-Spieler in der Serversprache gespeichert, default-locale)
+  notify:
+    live: "<prefix><message>"
+    offline-header: "<prefix><primary>Während du weg warst"
+    offline-line: "<separator>  • </separator><message>"
+    looted: "<hl><player></hl> hat <hl><count></hl> Items aus deinem Grab bei <hl><location></hl> genommen."
+    expiring: "<warn>Dein Grab bei <hl><location></hl> läuft in <hl><time></hl> ab."
+    expired: "<warn>Dein Grab bei <hl><location></hl> ist abgelaufen.</warn> Seine Items werden für das Team aufbewahrt, frag dort danach."
+    restored: "Das Team hat die Items aus deinem Grab bei <hl><location></hl> an <hl><player></hl> gegeben."
+
+  # Grablisten
+  list:
+    header-own: "<prefix><primary>Deine Gräber</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    entry-own: "<separator>  • </separator><hl><location></hl> <muted>· <items> Items · noch <time> · geteilt mit <trusted>"
+    header: "<prefix><primary><title></primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-of: "Gräber von <owner>"
+    header-near: "Gräber im Umkreis von <radius> Blöcken"
+    header-expired: "Abgelaufene Gräber"
+    entry: "<separator>  • </separator><id> <hl><owner></hl> <muted>· <location> · <items> Items ·</muted> <status>"
+    status-active: "<muted>noch <time>"
+    status-expired: "<warn>abgelaufen"
+    distance: " <muted>(<distance> m)"
+    click-tp: "<muted>Klicken zum Teleportieren"
+    click-info: "<muted>Klicken für Details"
+    empty: "<prefix><muted>Keine Gräber gefunden."
+    empty-own: "<prefix><muted>Du hast keine Gräber."
+
+  # Details eines Grabs (/grave inspect)
+  inspect:
+    header: "<prefix><primary>Grab <id>"
+    owner: "<separator>  • </separator>Besitzer: <hl><owner></hl> <muted>(<uuid>)"
+    location: "<separator>  • </separator>Ort: <hl><location></hl>"
+    location-gone: "<separator>  • </separator>Ort: <hl><location></hl> <muted>(kein Grabstein)"
+    created: "<separator>  • </separator>Erstellt: <hl><time></hl>"
+    expires: "<separator>  • </separator>Läuft ab in: <hl><time></hl>"
+    expired: "<separator>  • </separator>Status: <warn>abgelaufen</warn> <muted>(<time>)"
+    contents: "<separator>  • </separator>Inhalt: <hl><items></hl> Items · <hl><xp></hl> XP"
+    unreadable: "<separator>  • </separator>Inhalt: <error>nicht lesbar, siehe Server-Log"
+    trusted: "<separator>  • </separator>Geteilt mit: <hl><players></hl>"
+    nobody: "niemandem"
+    more-items: "<muted>und <count> weitere Stapel"
+
+  # Plünder-Protokoll (/grave log)
+  log:
+    header: "<prefix><primary>Plünder-Protokoll von <player></primary> <muted>(Seite <page>)"
+    entry-owner: "<separator>  • </separator><muted><time></muted> <hl><looter></hl> hat <hl><items></hl> Items und <hl><xp></hl> XP zurückgeholt"
+    entry-trusted: "<separator>  • </separator><muted><time></muted> <hl><looter></hl> hat <hl><items></hl> Items und <hl><xp></hl> XP aus dem Grab von <hl><owner></hl> genommen"
+    entry-staff: "<separator>  • </separator><muted><time></muted> Teammitglied <hl><looter></hl> hat <hl><items></hl> Items und <hl><xp></hl> XP aus dem Grab von <hl><owner></hl> genommen"
+    entry-restore: "<separator>  • </separator><muted><time></muted> Das Team hat <hl><items></hl> Items und <hl><xp></hl> XP aus dem Grab von <hl><owner></hl> an <hl><looter></hl> gegeben"
+    empty: "<prefix><muted>Keine Einträge gefunden."
+
+  # Alle Gräber eines Spielers, auch beendete (/grave history)
+  history:
+    header: "<prefix><primary>Gräberverlauf von <player></primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    entry: "<separator>  • </separator><id> <hl><location></hl> <muted>· <time> · <items> Items ·</muted> <status> <actions>"
+    state-active: "<success>offen"
+    state-expired: "<warn>abgelaufen"
+    state-looted: "<primary>geleert"
+    state-restored: "<primary>zurückgegeben"
+    state-removed: "<error>entfernt"
+    finished: "<state> <muted>von <player>, <time>"
+    restore-button: "Zurückgeben"
+    click-restore: "<muted>Klicken, um die Items zurückzugeben"
+    empty: "<prefix><muted><player> hat keine Gräber."
+    restore-title: "Noch einmal zurückgeben?"
+    restore-body: "<warn>Dieses Grab wurde schon von <hl><player></hl> <state> (<time>). Wenn du es zurückgibst, bekommt <hl><receiver></hl> die <hl><count></hl> Items vom Zeitpunkt des Todes noch einmal."
+    restore-stale: "<prefix><error>Das Grab von <hl><owner></hl> wurde gerade von jemand anderem zurückgegeben. Schau mit /grave history noch einmal nach."
+    receiver-left: "<prefix><error><hl><player></hl> ist gegangen, bevor die Items ankamen. Es wurde nichts übergeben."
+
+  # Rückmeldungen für Team-Befehle
+  staff:
+    look-at-grave: "<prefix><error>Schau zuerst ein Grab an (höchstens 8 Blöcke entfernt)."
+    unknown-grave: "<prefix><error>Kein Grab für <hl><id></hl> gefunden."
+    world-missing: "<prefix><error>Die Welt dieses Grabs ist nicht geladen."
+    no-tombstone: "<prefix><error>Dieses Grab hat keinen Grabstein mehr (es ist abgelaufen)."
+    teleported: "<prefix><success>Zum Grab von <hl><owner></hl> teleportiert."
+    owner-offline: "<prefix><error><hl><owner></hl> ist offline. Gib an, wer die Items bekommt: /grave restore <id> Name"
+    receiver-left: "<prefix><error><hl><player></hl> ist gegangen, bevor die Items ankamen. Sie bleiben im Grab."
+    restored: "<prefix><success>Die Items aus dem Grab von <hl><owner></hl> wurden an <hl><player></hl> gegeben."
+    restored-to-you: "<prefix><success>Du hast die Items aus dem Grab von <hl><owner></hl> bekommen."
+    dropped: "<prefix><warn>Dein Inventar war voll: <hl><count></hl> Items liegen zu deinen Füßen."
+    extended: "<prefix><success>Das Grab von <hl><owner></hl> bleibt jetzt noch <hl><time></hl> bestehen."
+    extend-expired: "<prefix><error>Abgelaufene Gräber kann man nicht verlängern. Gib die Items mit /grave restore zurück."
+    remove-title: "Grab entfernen?"
+    remove-body: "<warn>Das Grab von <hl><owner></hl> bei <hl><location></hl> wird mit seinen <hl><count></hl> Items entfernt."
+    removed: "<prefix><success>Grab von <hl><owner></hl> entfernt."
+    purge-title: "Alle Gräber von <owner> entfernen?"
+    purge-body: "<warn>Das entfernt <hl><count></hl> Gräber von <hl><owner></hl> mit <hl><items></hl> Items."
+    purged: "<prefix><success><hl><count></hl> Gräber von <hl><owner></hl> entfernt."
+    cleanup-title: "Gräber in fehlenden Welten löschen?"
+    cleanup-body: "<warn>Das löscht <hl><count></hl> Gräber in Welten, die es nicht mehr gibt, mit ihren Items."
+    cleaned: "<prefix><success><hl><count></hl> Gräber in fehlenden Welten gelöscht."
+    cleanup-nothing: "<prefix><muted>Es gibt nichts aufzuräumen."
+    confirm-console: "<prefix><warn>Wiederhole den Befehl mit <hl>confirm</hl> am Ende, um fortzufahren."
+    storage-error: "<prefix><error>Die gespeicherten Daten konnten nicht gelesen werden. Details stehen in der Konsole."
+
+  # Befehlsbeschreibungen in der Hilfe
+  description:
+    help: "Zeigt alle Befehle, die du nutzen kannst."
+    info: "Zeigt, was dieses Plugin macht."
+    version: "Zeigt die Plugin- und Serverversion."
+    reload: "Lädt die Konfiguration und die Sprachdateien neu."
+    status: "Zeigt Status und Diagnose des Plugins."
+    storage: "Kopiert alle Daten in einen anderen Speichertyp."
+    list: "Zeigt deine Gräber."
+    trust: "Erlaubt einem Spieler, dein Grab zu plündern."
+    untrust: "Nimmt einem Spieler diese Erlaubnis wieder."
+    list-player: "Zeigt die Gräber eines Spielers."
+    list-near: "Zeigt die Gräber in deiner Nähe."
+    list-expired: "Zeigt abgelaufene Gräber, die für das Team aufbewahrt werden."
+    inspect: "Zeigt die Details eines Grabs."
+    tp: "Teleportiert dich zu einem Grab."
+    open: "Öffnet die Items eines Grabs."
+    restore: "Gibt die Items eines Grabs zurück."
+    extend: "Verlängert die Zeit eines Grabs."
+    remove: "Löscht ein Grab mit seinen Items."
+    purge: "Löscht alle Gräber eines Spielers."
+    cleanup: "Löscht Gräber in Welten, die es nicht mehr gibt."
+    log: "Zeigt, wer was aus wessen Grab genommen hat."
+    history: "Zeigt alle Gräber eines Spielers, auch geleerte, zurückgegebene und entfernte."
+
+  # Speichermigration (gemeinsam)
+  storage:
+    same-type: "<prefix><error>Quell- und Zielspeicher sind gleich."
+    not-configured: "<prefix><error><hl><type></hl> ist nicht eingerichtet. Trage zuerst die Einstellungen in der config.yml ein."
+    already-running: "<prefix><error>Es läuft bereits eine Speichermigration."
+    busy: "<prefix><warn>Die Daten werden gerade migriert. Bitte versuche es gleich noch einmal."
+    reconnecting: "<prefix><warn>Der Speicher verbindet sich gerade neu. Bitte versuche es gleich noch einmal."
+    confirm-title: "Daten überschreiben?"
+    confirm-body: "<warn><hl><to></hl> enthält bereits <hl><count></hl> Einträge. Sie werden durch die Daten aus <hl><from></hl> ersetzt."
+    started: "<prefix>Kopiere Daten von <hl><from></hl> nach <hl><to></hl>…"
+    progress: "<prefix><muted><hl><done></hl> von <hl><total></hl> Einträgen kopiert."
+    finished: "<prefix><success><hl><count></hl> Einträge kopiert und geprüft.</success> <switch>"
+    switch-now: "Jetzt zu <to> wechseln"
+    click-to-switch: "<muted>Klicken, um den Speicher zu wechseln und neu zu laden"
+    switched: "<prefix><success>Jetzt wird <hl><type></hl> als Speicher genutzt."
+    failed: "<prefix><error>Migration fehlgeschlagen: <reason>.</error> Es wurde nichts geändert, weiterhin wird <hl><from></hl> genutzt."
+    unavailable: "<prefix><error>Gräber sind gerade nicht verfügbar. Bitte melde das einem Admin."
+    unknown-type: "<prefix><error><hl><type></hl> ist kein Speichertyp. Nutze yaml, sqlite oder mysql."
+    confirm-console: "<prefix><warn>Wiederhole den Befehl mit <hl>confirm</hl> am Ende, um diese Daten zu ersetzen."
+
+  # Status-Befehl (gemeinsam)
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnungen: <warnings> · Fehler: <failed> · <duration>"
+    check:
+      version: "Version"
+      storage: "Speicher"
+      languages: "Sprachdateien"
+      config: "Konfiguration"
+      dependencies: "Abhängigkeiten"
+      logging: "Protokollierung"
+      graves: "Geladene Gräber"
+      integrity: "Zustand der Gräber"
+    no-problems: "Keine Probleme"
+    problems-one: "1 Problem"
+    problems: "<count> Probleme"
+    and-more: "<first> (+<count> weitere)"
+    version-value: "<version> auf <server>"
+    version-untested: "nicht mit dieser Serverversion getestet, getestet: <versions>"
+    storage-value: "<type> · Schema <schema> · <time>"
+    storage-locked: "gesperrt: <reason>. Behebe das und führe dann /grave reload aus"
+    storage-unreachable: "keine Antwort: <reason>"
+    storage-timeout: "keine Antwort innerhalb von <seconds> s"
+    storage-migrating: "eine Migration läuft, Änderungen sind pausiert"
+    storage-slow: "langsam, prüfe die Datenbankverbindung"
+    config-invalid: "<setting> = <value>, nutze <default>"
+    config-unknown: "<setting> ist keine Einstellung"
+    config-unreadable: "<file> ist nicht lesbar, nutze die Standardwerte"
+    config-newer: "von einer neueren Plugin-Version (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> ergänzt"
+    languages-removed: "<count> entfernt"
+    languages-invalid: "<count> ungültig"
+    languages-unreadable: "nicht lesbar"
+    languages-skipped: "übersprungen"
+    languages-not-saved: "nicht gespeichert"
+    dependencies-none: "Keine"
+    dependencies-missing: "<names> fehlt, wird für <type> gebraucht"
+    dependencies-optional: "<names> fehlt, nur für eine Migration dorthin nötig"
+    logging-coreprotect: "CoreProtect <version>"
+    logging-off: "CoreProtect ausgeschaltet (logging.coreprotect)"
+    logging-missing: "CoreProtect nicht installiert"
+    logging-not-used: "CoreProtect <version> nicht genutzt"
+    logging-api-off: "seine API ist ausgeschaltet (api-enabled in der config.yml von CoreProtect)"
+    logging-too-old: "API <api>, braucht <needed> oder neuer (CoreProtect 24.0+)"
+    logging-files-on: "Logdateien"
+    logging-files-off: "keine Logdateien"
+    logging-history-on: "Gräberverlauf"
+    logging-history-off: "kein Gräberverlauf"
+    logging-kept-forever: "für immer behalten"
+    logging-kept-days: "<days> Tage behalten"
+    graves-value: "<active> aktiv · <expired> abgelaufen"
+    graves-locked: "nicht geladen, der Speicher ist gesperrt"
+    integrity-missing-world: "<count> in Welten, die es nicht mehr gibt (/grave cleanup)"
+    integrity-missing-block: "<count> mit fehlendem oder verändertem Grabstein (/grave restore)"
+    integrity-unreadable: "<count> mit nicht lesbaren Items"
+    integrity-unknown: "<count> unbekannter Art, übersprungen"
+    storage-unknown: "Unbekannt"
+    see-log: "siehe Server-Log"
+
+  # Formatierung von Werten (gemeinsam)
+  format:
+    day: "<value> T."
+    hour: "<value> Std."
+    minute: "<value> Min."
+    second: "<value> Sek."
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"

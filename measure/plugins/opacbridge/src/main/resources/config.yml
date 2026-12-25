@@ -1,0 +1,73 @@
+# OPAC Bridge configuration
+
+# Used to migrate this file automatically in future versions. Do not change.
+config-version: 2
+
+# Name shown in front of chat messages ("Claims » ..."). Changes apply on /claims reload.
+prefix-name: "Claims"
+
+# Default maximum number of claimed chunks per player.
+# Override per rank with a permission node (the highest granted one wins):
+#   opacbridge.limit.<number>      e.g. opacbridge.limit.500
+#   opacbridge.limit.unlimited
+default-claim-limit: 100
+
+# Largest rectangle (in chunks) a single map selection may claim or unclaim.
+max-area-chunks: 256
+
+# Claim requests are only accepted within this many chunks of the player
+# (same dimension only). 0 = no limit. Players with opacbridge.admin.bypass ignore it.
+# Override per rank with a permission node (the highest granted one wins):
+#   opacbridge.distance.<number>   e.g. opacbridge.distance.64
+#   opacbridge.distance.unlimited
+max-distance-chunks: 0
+
+# Flood protection: maximum bridge requests per player per second.
+requests-per-second: 10
+
+# Seconds between background saves (only when something changed).
+save-interval-seconds: 30
+
+# Claims made for the server itself ("admin claims"). Players with
+# opacbridge.admin.server can switch to them with /claims admin server.
+server-claims:
+  name: "Server"
+  color: "#AA0000"
+
+# When someone claims for the server or for another player (/claims admin ...),
+# ignore that owner's claim limit.
+admin-actions-ignore-limits: true
+
+# Where claims are stored.
+#   sqlite - a local file, plugins/OPACServerBridge/claims.db (default for new installs)
+#   yaml   - plugins/OPACServerBridge/claims.yml (an old claims.txt is imported once)
+#   mysql  - a MySQL or MariaDB database ("mariadb" works as an alias)
+# To move existing claims to another type, fill in its settings below and run
+# /claims storage migrate <from> <to>. Claims are read once at startup; do not point two
+# running servers at the same data expecting live sync.
+storage:
+  type: sqlite
+  mysql:
+    host: localhost
+    port: 3306
+    database: opacbridge
+    username: opacbridge
+    # Keep this file readable only by the server user.
+    password: ""
+    # Prepended to the table names (letters, digits and _ only).
+    table-prefix: opacbridge_
+    # disable | trust (encrypted, certificate not checked) | verify-ca | verify-full
+    ssl-mode: disable
+    connect-timeout-seconds: 10
+    # Connections kept open and reused (1 to 100). The plugin uses one at a time; the rest are spares.
+    pool-size: 10
+
+# What staff can look up later: who claimed or unclaimed what, and when (/claims history).
+# Claims change no blocks or items, so there is nothing for CoreProtect to record here.
+logging:
+  # Write one line per action to plugins/OPACServerBridge/logs/YYYY-MM-DD.log.
+  files: true
+  # Keep a history of actions in the claim storage (shown with /claims history).
+  history: true
+  # Delete log files and history entries older than this many days; 0 keeps them forever.
+  keep-days: 0

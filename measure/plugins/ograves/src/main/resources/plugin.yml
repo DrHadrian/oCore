@@ -1,0 +1,113 @@
+name: oGraves
+version: '${version}'
+
+main: de.drhadrian.oGraves.Main
+api-version: '26.3'
+load: POSTWORLD
+# Runs on Paper and on Folia (regionised threads): only the region-aware schedulers are used.
+folia-supported: true
+description: Graves that keep a player's items when they die, with a tombstone, trusted players and staff tools.
+
+authors: [ DrHadrian ]
+
+# CoreProtect is optional: when it is installed, tombstone blocks are logged there.
+softdepend: [ CoreProtect ]
+
+# Downloaded by Paper on first start (connection pool for MySQL/MariaDB).
+libraries:
+  - com.zaxxer:HikariCP:7.0.2
+
+# Every permission defaults to false, operators included: grant them with your permission plugin
+# (e.g. LuckPerms). Players usually get ograves.command.*, staff ograves.admin.* or single nodes.
+# The /grave command is registered in code through Paper's Brigadier command API.
+permissions:
+  ograves.command.help:
+    description: "Use /grave help (also /grave without arguments)."
+    default: false
+  ograves.command.info:
+    description: "Use /grave info (what the plugin does)."
+    default: false
+  ograves.command.loot:
+    description: "Get a grave on death and loot your own graves and graves you are trusted for. Without it, items drop like in vanilla."
+    default: false
+  ograves.command.list:
+    description: "Use /grave list (your own graves)."
+    default: false
+  ograves.command.trust:
+    description: "Use /grave trust and /grave untrust (let other players loot one of your graves)."
+    default: false
+  ograves.admin.version:
+    description: "Use /grave version."
+    default: false
+  ograves.admin.reload:
+    description: "Use /grave reload."
+    default: false
+  ograves.admin.status:
+    description: "Use /grave status (the plugin's status and diagnostics)."
+    default: false
+  ograves.admin.storage:
+    description: "Use /grave storage migrate (copy all data to another storage type)."
+    default: false
+  ograves.admin.inspect:
+    description: "Use /grave inspect (details of any grave)."
+    default: false
+  ograves.admin.list:
+    description: "Use /grave list player, /grave list near and /grave list expired."
+    default: false
+  ograves.admin.tp:
+    description: "Use /grave tp and the clickable teleports in lists and death messages."
+    default: false
+  ograves.admin.open:
+    description: "Look into any grave and take items (/grave open, or sneak + right-click), expired ones too."
+    default: false
+  ograves.admin.restore:
+    description: "Use /grave restore (give a grave's items back, also from expired graves)."
+    default: false
+  ograves.admin.extend:
+    description: "Use /grave extend (give a grave more time)."
+    default: false
+  ograves.admin.remove:
+    description: "Use /grave remove (delete a grave and its items)."
+    default: false
+  ograves.admin.purge:
+    description: "Use /grave purge and /grave cleanup."
+    default: false
+  ograves.admin.log:
+    description: "Use /grave log (who took what from whose grave)."
+    default: false
+  ograves.admin.history:
+    description: "Use /grave history (all graves of a player, also emptied, restored and removed ones)."
+    default: false
+  ograves.command.*:
+    description: "All player commands and actions."
+    default: false
+    children:
+      ograves.command.help: true
+      ograves.command.info: true
+      ograves.command.loot: true
+      ograves.command.list: true
+      ograves.command.trust: true
+  ograves.admin.*:
+    description: "All admin commands and actions."
+    default: false
+    children:
+      ograves.admin.version: true
+      ograves.admin.reload: true
+      ograves.admin.status: true
+      ograves.admin.storage: true
+      ograves.admin.inspect: true
+      ograves.admin.list: true
+      ograves.admin.tp: true
+      ograves.admin.open: true
+      ograves.admin.restore: true
+      ograves.admin.extend: true
+      ograves.admin.remove: true
+      ograves.admin.purge: true
+      ograves.admin.log: true
+      ograves.admin.history: true
+  ograves.*:
+    description: "Everything in oGraves."
+    default: false
+    children:
+      ograves.command.*: true
+      ograves.admin.*: true

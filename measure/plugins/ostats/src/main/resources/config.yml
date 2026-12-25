@@ -1,0 +1,202 @@
+# ------------------------------------------------------------
+#  oStats - playtime and player stats
+# ------------------------------------------------------------
+
+# Invalid values are reported in the console on startup and /profile reload
+# (key, bad value and the default used instead); the plugin keeps running with the default.
+# Settings added by an update are filled in automatically; your values and comments stay.
+# /profile status shows what is wrong with this file.
+
+# Layout version of this file. Don't change it: the plugin uses it to update older files
+# (after a backup to plugins/oStats/backups/).
+config-version: 1
+
+# Name shown in the chat prefix, e.g. "Stats » Your playtime" (plain text, 1-32 characters).
+prefix-name: Stats
+
+# Time zone for days, weeks and months: when a new day starts (days played, streaks), what counts as
+# "this week" (from Monday) and "this month", and how dates are shown.
+# "server" uses the server's time zone; otherwise a zone like Europe/Berlin.
+time-zone: server
+
+tracking:
+  # Minutes without doing anything (looking around, moving keys, chat, clicking, ...) after which a
+  # player counts as AFK. The whole idle stretch then counts as AFK time; shorter pauses count as active.
+  # Being pushed by water or riding a minecart is not activity. 1-120.
+  afk-minutes: 5
+  # How often counted time is written to the storage, in seconds. A crash loses at most this much. 10-600.
+  save-seconds: 60
+
+history:
+  # How many days of daily history are kept, for "this week" and "this month" (35-3660).
+  # All-time values are kept forever.
+  keep-days: 62
+
+display:
+  # How distances are shown to players who didn't choose in their profile settings: km or blocks.
+  distance-unit: km
+
+# Which stats are counted and shown. A stat switched off is neither counted nor shown; what is
+# already stored stays and shows again when it is switched back on (vanilla stats then catch up
+# with what vanilla counted in the meantime, as all-time values).
+stats:
+  playtime:
+    active: true
+    afk: true
+  days:
+    played: true
+    streak: true
+    best-streak: true
+  combat:
+    deaths: true
+    mob-kills: true
+    player-kills: true
+    damage-dealt: true
+    damage-taken: true
+    longest-life: true
+    # What players died of (player, mob, fall, fire, drowning, explosion, void, ...).
+    death-causes: true
+  mining:
+    blocks: true
+    diamonds: true
+    ancient-debris: true
+    crafted: true
+    placed: true
+  travel:
+    total: true
+    walk: true
+    sprint: true
+    swim: true
+    boat: true
+    horse: true
+    elytra: true
+    minecart: true
+    jumps: true
+  life:
+    fish: true
+    trades: true
+    animals-bred: true
+    sleeps: true
+    raids-won: true
+    enchants: true
+  explore:
+    # Biomes visited: checked only when a player enters another 4x4x4 biome cell.
+    biomes: true
+    dimensions: true
+    advancements: true
+  # The full vanilla lists on the profile (one value per block, item or mob).
+  lists:
+    mined: true
+    crafted: true
+    used: true
+    broken: true
+    picked-up: true
+    dropped: true
+    killed: true
+    killed-by: true
+  # Shop stats, counted from oShops (only while oShops is installed). On the first start with oShops its
+  # sales log is imported once (as all time).
+  shops:
+    sales: true
+    items-sold: true
+    customers: true
+    owned: true
+    purchases: true
+    items-bought: true
+    # What was earned and spent, per currency item.
+    earned: true
+    spent: true
+
+leaderboards:
+  # How old a leaderboard may get (minutes, 1-60). Boards are computed when someone opens them and
+  # kept this long, so they cost nothing while nobody looks.
+  refresh-minutes: 5
+  # Boards where fewer is better (deaths, damage taken) rank the fewest first, but only players with at
+  # least this much active playtime (hours) in the same period, so brand-new players don't win them.
+  fewest-first-min-hours:
+    all-time: 10
+    week: 2
+    month: 5
+
+# The privacy switches in the players' profile settings. default: the value for every player who didn't
+# choose (also existing players). locked: players can't change it, everyone has the default.
+privacy:
+  # Other players can't open the profile, see the playtime or compare with it.
+  hide-profile:
+    default: false
+    locked: false
+  # Left out of every leaderboard (the player still sees their own rank).
+  hide-tops:
+    default: false
+    locked: false
+  # Other players can't compare themselves with this player.
+  no-compare:
+    default: false
+    locked: false
+  # Left out of the website (and the web-export JSON files) completely, leaderboards included.
+  hide-website:
+    default: false
+    locked: false
+  # Others don't see the shop stats: not on the profile, in a compare, on the shop leaderboards or the
+  # website (only shown while oShops is installed).
+  hide-shops:
+    default: false
+    locked: false
+
+# JSON files for a website or bot in plugins/oStats/web/v1/: meta.json, catalog.json, players.json,
+# leaderboards.json and community.json. Every privacy switch is respected. /profile export json writes them now.
+web-export:
+  # Write them every this many minutes (0-1440). 0 = only by command.
+  minutes: 0
+
+# The oStats website (the SvelteKit app in the website/ folder of the oStats repository): public
+# leaderboards, profiles and community goals, and a login (/profile link) where players change their
+# settings. This server only sends: what changed, every few minutes, over HTTPS. It opens no port and
+# visitors cause no work here. Every privacy switch is respected before anything is sent.
+website:
+  enabled: false
+  # Where this server reaches the website: https://... (http:// only for localhost, e.g. the website
+  # running on this machine).
+  url: ""
+  # The address players open, if it differs from url (e.g. url is http://localhost:3000). Empty: url.
+  public-url: ""
+  # Shared with the website (its OSTATS_SECRET). Created for you when the website is switched on; at
+  # least 32 characters. Keep it secret: whoever has it can publish in the server's name.
+  secret: ""
+  # How often what changed is sent, in minutes (1-60). Players' own settings changes go faster.
+  publish-minutes: 5
+  # How often the website is asked for settings players changed there, in seconds (5-300).
+  poll-seconds: 10
+
+import:
+  # On the very first start, import every player the server already knows: name, first join, last seen
+  # and the vanilla playtime (counted as active time; vanilla doesn't know AFK time).
+  # Runs once and only into an empty storage.
+  vanilla: true
+
+# Where players, stats, the daily history and the session log are stored.
+# Switch with /profile storage migrate <from> <to>: it copies and verifies everything, then offers to switch.
+storage:
+  # yaml, sqlite or mysql (mysql also works for MariaDB)
+  #   yaml:   readable files in plugins/oStats/data/ (small servers; slow with more than ~500 players)
+  #   sqlite: one file, plugins/oStats/stats.db (default, any single server)
+  #   mysql:  a MySQL or MariaDB server (networks, very large servers, a website reading the stats)
+  type: sqlite
+  # Only used for mysql.
+  mysql:
+    host: localhost
+    port: 3306          # 1-65535
+    database: minecraft
+    username: minecraft
+    password: ""
+    # Prefix for all table names (letters, digits, _; max 24), handy when other plugins share the database.
+    table-prefix: "ostats_"
+    # Most connections kept open at once (1-100).
+    pool-size: 10
+    # Encrypt the connection. Needs SSL set up on the database server; the login fails if it isn't.
+    ssl: false
+    # Lets MySQL 8.4+ log in without SSL (its default password method needs it). MariaDB doesn't need it.
+    # Only safe when the database runs on the same machine or a trusted network.
+    allow-public-key-retrieval: true
+    # Extra MySQL driver options, e.g.  characterEncoding: utf8
+    properties: {}

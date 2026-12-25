@@ -1,0 +1,94 @@
+# ------------------------------------------------------------
+#  oModControl - client mod control
+# ------------------------------------------------------------
+
+# Invalid values are reported in the console on startup and /mods reload
+# (key, bad value and the default used instead); the plugin keeps running with the default.
+# Settings added by an update are filled in automatically; your values and comments stay.
+# /mods status shows what is wrong with this file.
+
+# Layout version of this file. Don't change it: the plugin uses it to update older files
+# (after a backup to plugins/oModControl/backups/).
+config-version: 1
+
+# Name shown in the chat prefix, e.g. "Mods » Your mods are fine" (plain text, 1-32 characters).
+prefix-name: Mods
+
+storage:
+  # yaml, sqlite or mysql (mysql also works for MariaDB)
+  #   yaml:   readable files in plugins/oModControl/data/ (small servers)
+  #   sqlite: one file, plugins/oModControl/omodcontrol.db (default, any single server)
+  #   mysql:  a MySQL or MariaDB server (networks, several servers sharing the same rules)
+  type: sqlite
+  # Only used for mysql.
+  mysql:
+    host: localhost
+    port: 3306          # 1-65535
+    database: minecraft
+    username: minecraft
+    password: ""
+    # Prefix for all table names (letters, digits, _; max 24), handy when other plugins share the database.
+    table-prefix: "omodcontrol_"
+    # Most connections kept open at once (1-100).
+    pool-size: 10
+    # Encrypt the connection. Needs SSL set up on the database server; the login fails if it isn't.
+    ssl: false
+    # Lets MySQL 8.4+ log in without SSL (its default password method needs it). MariaDB doesn't need it.
+    # Only safe when the database runs on the same machine or a trusted network.
+    allow-public-key-retrieval: true
+    # Extra MySQL driver options, e.g.  characterEncoding: utf8
+    properties: {}
+
+check:
+  # Mods no rule covers yet: "block" (the player has to remove them until staff allow them) or "allow".
+  # Either way they show up in /mods queue for staff to decide.
+  unlisted-mods: block
+  # The same for resource packs and shader packs.
+  unlisted-packs: allow
+  # How long a login waits for the client mod's answer before it counts as not installed (1-30 seconds).
+  timeout-seconds: 5
+  # How long a login waits for Modrinth (1-20 seconds). Files Modrinth couldn't be asked about in time are
+  # let in and checked again on the player's next login.
+  lookup-seconds: 3
+  # Check and record everyone, but never refuse anyone. On by default, so a fresh install locks nobody out:
+  # let it fill /mods queue for a few days, decide on the mods there, then set this to false.
+  report-only: true
+  # The Minecraft version and mod loader that downloads (required mods, updates) are for.
+  game-version: "26.3"
+  loader: fabric
+  # Where players get the server's modpack, shown when the client mod is missing (https:// link or "").
+  pack-url: ""
+
+modrinth:
+  # How Modrinth can reach you if something goes wrong, e.g. an e-mail address or your server's website
+  # (sent with every request, as Modrinth asks; optional).
+  contact: ""
+
+# Staff actions (rule changes, exemptions, ...) are logged. oModControl changes no blocks and moves no
+# items, so nothing goes to CoreProtect.
+logging:
+  # Write one line per action to plugins/oModControl/logs/YYYY-MM-DD.log.
+  files: true
+  # Keep a history of actions in the storage (shown with /mods history).
+  history: true
+  # Delete log files and history entries older than this many days; 0 keeps them forever.
+  keep-days: 0
+
+# The server's modpack: every required and recommended Modrinth project at one exact version
+# (/mods pack). Players install it in their launcher, NoRisk players use the NoRisk edition.
+pack:
+  name: "Server modpack"
+  # A short description (optional, at most 256 characters).
+  summary: ""
+  # The Fabric Loader version the pack names, e.g. 0.17.2. Needed to build the pack.
+  fabric-loader: ""
+  # The Modrinth project of the oModControl client mod (its id or URL name); it is added as required.
+  companion-project: ""
+  # Uploading new pack versions to your own Modrinth project. Create the project once on modrinth.com,
+  # then fill in its id or URL name and a personal access token with the "Create versions" scope
+  # (modrinth.com > Settings > Personal access tokens). The token is never shown or logged.
+  modrinth:
+    project: ""
+    token: ""
+    # listed or unlisted: how uploaded versions appear on the project page.
+    status: listed

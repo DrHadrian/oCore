@@ -1,0 +1,119 @@
+name: oStats
+version: '${version}'
+
+main: de.drhadrian.oStats.Main
+api-version: '26.3'
+# Optional: %ostats_...% placeholders with PlaceholderAPI, shop stats with oShops.
+softdepend: [PlaceholderAPI, oShops]
+load: POSTWORLD
+# Runs on Paper and on Folia (regionised threads): only the region-aware schedulers are used.
+folia-supported: true
+description: Playtime and player stats for a vanilla-like SMP, with active and AFK time, streaks, vanilla stats and a profile GUI.
+
+authors: [ DrHadrian ]
+
+# Downloaded by Paper on first start (connection pool for MySQL/MariaDB).
+libraries:
+  - com.zaxxer:HikariCP:7.0.2
+
+# Every permission defaults to false, operators included: grant them with your permission plugin
+# (e.g. LuckPerms). Players usually get ostats.command.*, staff ostats.admin.* or single nodes.
+# The /profile command is registered in code through Paper's Brigadier command API.
+permissions:
+  ostats.command.help:
+    description: "Use /profile help (the console and players without ostats.command.profile also get it from /profile)."
+    default: false
+  ostats.command.info:
+    description: "Use /profile info (what the plugin does)."
+    default: false
+  ostats.command.profile:
+    description: "Open your own profile with /profile."
+    default: false
+  ostats.command.playtime:
+    description: "Use /profile playtime (your own playtime)."
+    default: false
+  ostats.command.others:
+    description: "Look at other players' stats (/profile <player>, /profile playtime <player>)."
+    default: false
+  ostats.command.top:
+    description: "See the leaderboards (/profile top, the Leaderboards button in the profile)."
+    default: false
+  ostats.command.compare:
+    description: "Compare yourself with another player (/profile compare, the Compare buttons in the profile)."
+    default: false
+  ostats.command.link:
+    description: "Log in to the website to change your settings there (/profile link and /profile unlink)."
+    default: false
+  ostats.admin.version:
+    description: "Use /profile version."
+    default: false
+  ostats.admin.reload:
+    description: "Use /profile reload."
+    default: false
+  ostats.admin.status:
+    description: "Use /profile status (the plugin's status and diagnostics)."
+    default: false
+  ostats.admin.storage:
+    description: "Use /profile storage migrate (copy all data to another storage type)."
+    default: false
+  ostats.admin.inspect:
+    description: "Use /profile inspect (a player's details and session log)."
+    default: false
+  ostats.admin.exclude:
+    description: "Leave players out of the leaderboards and take them back (/profile exclude, /profile include)."
+    default: false
+  ostats.admin.set:
+    description: "Use /profile set (overwrite a player's stat)."
+    default: false
+  ostats.admin.reset:
+    description: "Use /profile reset (reset a player's stat, or the whole player)."
+    default: false
+  ostats.admin.remove:
+    description: "Use /profile remove (delete everything about a player)."
+    default: false
+  ostats.admin.import:
+    description: "Use /profile import (add the players the server knows)."
+    default: false
+  ostats.admin.export:
+    description: "Use /profile export (write every player's stats to a CSV file)."
+    default: false
+  ostats.admin.bypass-privacy:
+    description: "Open hidden profiles and compare with players who don't allow it."
+    default: false
+  ostats.exclude:
+    description: "Leaves the player out of every leaderboard (remembered while offline). Not part of ostats.*; with LuckPerms wildcards set it to false for admins."
+    default: false
+  ostats.command.*:
+    description: "All player commands and actions."
+    default: false
+    children:
+      ostats.command.help: true
+      ostats.command.info: true
+      ostats.command.profile: true
+      ostats.command.playtime: true
+      ostats.command.others: true
+      ostats.command.top: true
+      ostats.command.compare: true
+      ostats.command.link: true
+  ostats.admin.*:
+    description: "All admin commands and actions."
+    default: false
+    children:
+      ostats.admin.version: true
+      ostats.admin.reload: true
+      ostats.admin.status: true
+      ostats.admin.storage: true
+      ostats.admin.inspect: true
+      ostats.admin.exclude: true
+      ostats.admin.bypass-privacy: true
+      ostats.admin.set: true
+      ostats.admin.reset: true
+      ostats.admin.remove: true
+      ostats.admin.import: true
+      ostats.admin.export: true
+  ostats.*:
+    description: "Everything in oStats."
+    default: false
+    children:
+      ostats.command.*: true
+      ostats.admin.*: true

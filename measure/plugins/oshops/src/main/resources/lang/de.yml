@@ -1,0 +1,348 @@
+# oShops - Deutsche Texte (für Spieler mit deutscher Spielsprache)
+#
+# MiniMessage-Format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags, die überall funktionieren:
+#   <prefix>     das Chat-Präfix ("Shops » ", Name aus prefix-name in der config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   die gemeinsame Farbpalette
+# Jede Nachricht kann außerdem ihre eigenen Werte nutzen, z. B. <owner> oder <items>. Lass sie drin;
+# ein unbekannter Tag wird in der Konsole gemeldet und der Standardtext genutzt.
+# Schlüssel, die nach einem Update fehlen, werden automatisch ergänzt, deine Änderungen bleiben.
+
+oshops:
+
+  # Gemeinsam mit allen Plugins des Netzwerks
+  common:
+    no-permission: "<prefix><error>Dazu hast du keine Berechtigung."
+    player-only: "<prefix><error>Nur Spieler können diesen Befehl nutzen."
+    player-not-found: "<prefix><error>Spieler <hl><player></hl> wurde nicht gefunden."
+    internal-error: "<prefix><error>Etwas ist schiefgelaufen. Bitte melde das einem Admin."
+    reloaded: "<prefix><success>Konfiguration und Sprachdateien neu geladen."
+    reloaded-with-problems: "<prefix><warn>Neu geladen mit <hl><count></hl> Problemen.</warn> Führe <command> für Details aus."
+    click-to-run: "<muted>Klicken zum Ausführen"
+    click-to-insert: "<muted>Klicken zum Einfügen"
+    help-header: "<prefix><primary>Befehle"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · von <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> auf <hl><server></hl> · von <hl><authors></hl>"
+    confirm-button: "Bestätigen"
+    cancel-button: "Abbrechen"
+    back-button: "Zurück"
+    close-button: "Schließen"
+    previous-page: "Vorherige Seite"
+    next-page: "Nächste Seite"
+
+  # /shop info: was das Plugin macht
+  about:
+    line-1: "<prefix><primary>Shops</primary>: echte Läden in der Welt. Stell eine Shop-Truhe oder ein Shop-Fass auf, befüll sie und leg einen Preis fest."
+    line-2: "<separator>  • </separator>Andere kaufen per Rechtsklick, die Bezahlung landet im Shop."
+
+  # Shops in der Welt
+  shop:
+    created: "<prefix><success>Shop platziert.</success> Leg hinein, was du verkaufen willst, und schließ ihn, um den Preis festzulegen."
+    extended: "<prefix><success>Dein Shop ist jetzt eine Doppeltruhe."
+    removed: "<prefix><success>Shop entfernt."
+    not-yours: "<prefix><error>Dieser Shop gehört <hl><owner></hl>."
+    not-empty: "<prefix><error>Leere deinen Shop, bevor du ihn abbaust."
+    no-space: "<prefix><error>Über einem Shop muss Platz für seine Anzeige frei sein."
+    blocked-above: "<prefix><error>Du kannst nicht auf dem Shop von <hl><owner></hl> bauen."
+    not-ready: "<prefix>Der Shop von <hl><owner></hl> ist noch nicht eingerichtet."
+    limit: "<prefix><error>Du hast dein Limit von <hl><limit></hl> Shops erreicht."
+    frozen: "<prefix><warn>Dieser Shop wurde vom Team eingefroren."
+    frozen-owner: "<prefix><warn>Dein Shop wurde vom Team eingefroren. Bitte wende dich an ein Teammitglied."
+    own: "<prefix><error>Das ist dein eigener Shop."
+    gone: "<prefix><error>Diesen Shop gibt es nicht mehr."
+    changed: "<prefix><error>Der Shop hat sich geändert, während du ihn angesehen hast. Bitte öffne ihn erneut."
+    too-far: "<prefix><error>Du bist zu weit vom Shop entfernt."
+    container-title: "Shop von <owner>"
+    location: "<coordinates> in <world>"
+    received: "<prefix><success>Du hast <hl><items></hl> erhalten."
+
+  # Shop einrichten
+  setup:
+    empty: "<prefix><warn>Leg zuerst die Items in den Shop, die du verkaufen willst, oder klick ihn schleichend mit dem Item in der Hand an."
+    saved: "<prefix><success>Shop aktualisiert:</success> <hl><items></hl> für <hl><price></hl>."
+    same-item: "<prefix><error>Das verkaufte Item und die Währung dürfen nicht gleich sein."
+    invalid: "<prefix><error>Diese Shop-Einstellungen sind ungültig."
+    shop-item: "<prefix><error>Shop-Blöcke kannst du nicht über einen Shop verkaufen."
+
+  # Kaufen
+  buy:
+    out-of-stock: "<prefix><error>Dieser Shop ist ausverkauft."
+    not-enough-stock: "<prefix><error>Nur noch <hl><trades></hl> Käufe auf Lager."
+    not-enough-currency: "<prefix><error>Dafür brauchst du <hl><price></hl>."
+    inventory-full: "<prefix><error>Du hast nicht genug Platz im Inventar."
+    shop-full: "<prefix><error>In diesem Shop ist kein Platz mehr für deine Bezahlung."
+    bought: "<prefix><success>Du hast <hl><items></hl> für <hl><price></hl> gekauft."
+
+  # Nachrichten an Shop-Besitzer (für Offline-Spieler in der Serversprache gespeichert, default-locale)
+  notify:
+    live: "<prefix><message>"
+    offline-header: "<prefix><primary>Während du weg warst"
+    offline-line: "<separator>  • </separator><message>"
+    frozen: "<warn>Dein Shop bei <hl><location></hl> wurde vom Team eingefroren."
+    unfrozen: "<success>Dein Shop bei <hl><location></hl> ist nicht mehr eingefroren."
+    removed: "<warn>Das Team hat deinen Shop bei <hl><location></hl> wieder zu einem normalen Behälter gemacht.</warn> Der Inhalt ist unverändert."
+    sale: "<hl><buyer></hl> hat <hl><items></hl> für <hl><price></hl> gekauft. <muted>(<location>)"
+    low-stock: "<warn>Dein Shop für <hl><item></hl> wird leer: noch <hl><trades></hl> Käufe.</warn> <muted>(<location>)"
+    out-of-stock: "<error>Dein Shop für <hl><item></hl> ist ausverkauft.</error> <muted>(<location>)"
+    full: "<error>Dein Shop für <hl><item></hl> ist voll und kann keine Bezahlung mehr annehmen.</error> <muted>(<location>)"
+
+  # Shop-Items (am Item in der Serversprache gespeichert, default-locale)
+  item:
+    # Items, die Spieler behalten, sehen aus wie Vanilla-Items (Name weiß, Beschreibung grau, im Code gesetzt): hier keine Farb-Tags.
+    chest-name: "<!i>Shop-Truhe"
+    barrel-name: "<!i>Shop-Fass"
+    lore-place: "<!i>Platzieren, um einen Shop zu eröffnen."
+    lore-setup: "<!i>Befüllen, schließen, Preis festlegen."
+    lore-drops: "<!i>Lässt sich wieder abbauen."
+    packed-name: "<!i>Verpackter Shop (<owner>)"
+    packed-restore: "<!i>Platzieren, um den Shop mit Besitzer, Einstellungen und Inhalt wiederherzustellen."
+    packed-selling: "<!i>Verkauft <items> für <price>"
+    packed-id: "<!i>#<id>"
+
+  # Schwebender Text über einem Shop
+  display:
+    configured: "<hl><items></hl><newline><muted>für</muted> <hl><price></hl><newline><stock><newline><muted><owner>"
+    stock: "<success>Vorrat: <trades>"
+    out-of-stock: "<error>Ausverkauft"
+    unconfigured: "Shop von <hl><owner></hl><newline><muted>Noch nicht eingerichtet"
+    frozen: "<warn>Vom Team eingefroren<newline><muted><owner>"
+
+  # Dialoge
+  dialog:
+    buy:
+      title: "Shop von <owner>"
+      offer: "<hl><items></hl> für <hl><price></hl>"
+      stock: "<muted>Auf Lager: <hl><trades></hl> Käufe"
+      trades: "Käufe"
+      confirm: "Kaufen"
+    setup:
+      title: "Richte deinen Shop ein"
+      item: "Zu verkaufendes Item"
+      selling: "Verkauft: <hl><item></hl>"
+      hint: "<muted>Um etwas anderes zu verkaufen, klick den Shop schleichend mit dem Item in der Hand an."
+      stats: "<muted>Vorrat: <hl><trades></hl> Käufe · Einnahmen im Shop: <hl><earned></hl>"
+      amount: "Items pro Kauf"
+      currency: "Währung"
+      price: "Preis pro Kauf"
+      save: "Speichern"
+      history: "Verlauf"
+
+    history:
+      title: "Verkaufsverlauf"
+      header: "<muted>Shop von <owner> bei <location> · Seite <page>"
+      entry: "<muted><time></muted> <hl><buyer></hl> kaufte <hl><items></hl> für <hl><price></hl>"
+      empty: "<muted>Noch nichts verkauft."
+      no-more: "<muted>Keine älteren Verkäufe."
+  # Verkaufsprotokoll
+  log:
+    header: "<prefix><primary>Verkäufe von <owner></primary> <muted>(Seite <page>)"
+    header-purchases: "<prefix><primary>Einkäufe von <owner></primary> <muted>(Seite <page>)"
+    header-shop: "<prefix><primary>Verkäufe von Shop <shop></primary> <muted>(<owner> · <location> · Seite <page>)"
+    entry: "<separator>  • </separator><muted><time></muted> <hl><buyer></hl> kaufte <hl><items></hl> für <hl><price></hl>"
+    purchase-entry: "<separator>  • </separator><muted><time></muted> <hl><items></hl> für <hl><price></hl> von <hl><owner></hl>"
+    empty: "<prefix><muted>Keine Verkäufe gefunden."
+    empty-purchases: "<prefix><muted>Keine Einkäufe gefunden."
+
+  # Shop-Listen
+  list:
+    header-own: "<prefix><primary>Deine Shops</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-of: "<prefix><primary>Shops von <owner></primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-near: "<prefix><primary>Shops im Umkreis von <radius> Blöcken</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-all: "<prefix><primary>Alle Shops</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-all-item: "<prefix><primary>Shops, die <item> verkaufen</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-all-world: "<prefix><primary>Shops in <world></primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-all-frozen: "<prefix><primary>Eingefrorene Shops</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    header-all-unconfigured: "<prefix><primary>Noch nicht eingerichtete Shops</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    entry: "<separator>  • </separator><id> <selling> <muted>· <owner> · <location></muted><status>"
+    selling: "<hl><items></hl> für <hl><price></hl>"
+    unconfigured: "<warn>nicht eingerichtet"
+    status-frozen: " <warn>[eingefroren]"
+    status-empty: " <error>[leer]"
+    distance: " <muted>(<distance> m)"
+    click-tp: "<muted>Klicken zum Teleportieren"
+    click-info: "<muted>Klicken für Details"
+    empty: "<prefix><muted>Keine Shops gefunden."
+
+  # Shop-Details (/shop inspect)
+  inspect:
+    header: "<prefix><primary>Shop <id>"
+    owner: "<separator>  • </separator>Besitzer: <hl><owner></hl> <muted>(<uuid>)"
+    location: "<separator>  • </separator>Ort: <hl><location></hl> <muted>(<type>)"
+    type-chest: "Truhe"
+    type-barrel: "Fass"
+    type-double: "Doppeltruhe"
+    created: "<separator>  • </separator>Erstellt: <hl><time></hl>"
+    selling: "<separator>  • </separator>Verkauft: <selling>"
+    stock: "<separator>  • </separator>Vorrat: <hl><trades></hl> Käufe · Einnahmen im Shop: <hl><earned></hl>"
+    frozen: "<separator>  • </separator>Status: <warn>eingefroren"
+    active: "<separator>  • </separator>Status: <success>aktiv"
+
+  # Verpackte Shops
+  packed:
+    gone: "<prefix><error>Dieser verpackte Shop wurde schon woanders platziert."
+    placed: "<prefix><success>Der Shop von <hl><owner></hl> wurde hier wiederhergestellt."
+    header: "<prefix><primary>Verpackte Shops</primary> <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    entry: "<separator>  • </separator><id> <hl><owner></hl> <muted>· verpackt von <by> · <time>"
+    click: "<muted>Klicken, um das Item erneut zu bekommen"
+    empty: "<prefix><muted>Es gibt keine verpackten Shops."
+
+  # Rückmeldungen für Team-Befehle
+  staff:
+    look-at-shop: "<prefix><error>Schau zuerst einen Shop an (höchstens 8 Blöcke entfernt)."
+    unknown-shop: "<prefix><error>Kein Shop für <hl><id></hl> gefunden."
+    unknown-world: "<prefix><error>Es gibt keine geladene Welt namens <hl><name></hl>."
+    unknown-item: "<prefix><error>Es gibt kein Item namens <hl><name></hl>."
+    world-missing: "<prefix><error>Die Welt dieses Shops ist nicht geladen."
+    teleported: "<prefix><success>Zum Shop von <hl><owner></hl> teleportiert."
+    storage-error: "<prefix><error>Die gespeicherten Daten konnten nicht gelesen werden. Details stehen in der Konsole."
+    transferred: "<prefix><success>Shop von <hl><from></hl> an <hl><to></hl> übertragen."
+    frozen: "<prefix><success>Shop von <hl><owner></hl> eingefroren."
+    unfrozen: "<prefix><success>Shop von <hl><owner></hl> wieder freigegeben."
+    already-frozen: "<prefix><error>Dieser Shop ist schon eingefroren."
+    not-frozen: "<prefix><error>Dieser Shop ist nicht eingefroren."
+    removed: "<prefix><success>Shop von <hl><owner></hl> entfernt.</success> Block und Inhalt sind noch da."
+    picked-up: "<prefix><success>Shop von <hl><owner></hl> eingepackt.</success> Platziere das Item, um ihn wieder aufzubauen."
+    packed-given: "<prefix><success>Hier ist der verpackte Shop von <hl><owner></hl>."
+    given: "<prefix><success><hl><player></hl> hat <hl><items></hl> bekommen."
+    purged: "<prefix><success><hl><count></hl> Shops von <hl><owner></hl> entfernt."
+    cleanup-nothing: "<prefix><muted>Nichts aufzuräumen."
+    cleaned: "<prefix><success><hl><count></hl> verwaiste Shops gelöscht."
+    remove-title: "Shop entfernen?"
+    remove-body: "<warn>Der Shop von <hl><owner></hl> bei <hl><location></hl> wird wieder ein normaler Behälter.</warn> Der Inhalt bleibt, wo er ist."
+    purge-title: "Alle Shops von <owner> entfernen?"
+    purge-body: "<warn>Das entfernt <hl><count></hl> Shops von <hl><owner></hl>.</warn> Blöcke und Inhalte bleiben."
+    prune-title: "Shops inaktiver Spieler entfernen?"
+    prune-body: "<warn>Das entfernt <hl><count></hl> Shops von <hl><owners></hl> Spielern, die seit <hl><days></hl> Tagen oder länger inaktiv sind:</warn> <muted><names></muted>. Blöcke und Inhalte bleiben."
+    cleanup-title: "Shops in fehlenden Welten löschen?"
+    cleanup-body: "<warn>Das löscht <hl><count></hl> Shops in Welten, die es nicht mehr gibt."
+    confirm-console: "<prefix><warn>Wiederhole den Befehl mit <hl>confirm</hl> am Ende, um fortzufahren."
+    pruned: "<prefix><success><hl><count></hl> Shops von <hl><owners></hl> inaktiven Spielern entfernt."
+    nothing-to-prune: "<prefix><muted>Keine Shops von Spielern, die seit <days> Tagen oder länger inaktiv sind."
+
+  # Befehlsbeschreibungen in der Hilfe
+  description:
+    help: "Zeigt alle Befehle, die du nutzen kannst."
+    info: "Zeigt, was dieses Plugin macht."
+    version: "Zeigt die Plugin- und Serverversion."
+    reload: "Lädt die Konfiguration und die Sprachdateien neu."
+    status: "Zeigt Status und Diagnose des Plugins."
+    storage: "Kopiert alle Daten in einen anderen Speichertyp."
+    list: "Zeigt deine Shops."
+    inspect: "Zeigt die Details eines Shops."
+    tp: "Teleportiert dich zu einem Shop."
+    purchases: "Zeigt, was ein Spieler gekauft hat."
+    open: "Öffnet den Shop, den du ansiehst."
+    edit: "Ändert die Einstellungen eines Shops."
+    transfer: "Gibt einen Shop an einen anderen Spieler."
+    freeze: "Sperrt einen Shop für eine Untersuchung."
+    unfreeze: "Gibt einen eingefrorenen Shop wieder frei."
+    remove: "Macht einen Shop wieder zu einem normalen Behälter."
+    pickup: "Packt einen Shop ein, um ihn zu versetzen."
+    packed: "Listet verpackte Shops und gibt ihre Items erneut aus."
+    purge: "Entfernt alle Shops eines Spielers."
+    cleanup: "Löscht Shops in Welten, die es nicht mehr gibt."
+    give: "Gibt einem Spieler Shop-Blöcke."
+    list-player: "Zeigt die Shops eines Spielers."
+    list-near: "Zeigt die Shops in deiner Nähe."
+    list-all: "Zeigt alle Shops, wahlweise nur ein Item, eine Welt, die eingefrorenen oder die nicht eingerichteten."
+    sales: "Zeigt deine Verkäufe."
+    sales-player: "Zeigt die Verkäufe eines Spielers."
+    sales-shop: "Zeigt die Verkäufe eines Shops."
+    prune: "Entfernt die Shops von Spielern, die länger inaktiv sind."
+
+  # Speichermigration (gemeinsam)
+  storage:
+    same-type: "<prefix><error>Quell- und Zielspeicher sind gleich."
+    not-configured: "<prefix><error><hl><type></hl> ist nicht eingerichtet. Trage zuerst die Einstellungen in der config.yml ein."
+    already-running: "<prefix><error>Es läuft bereits eine Speichermigration."
+    busy: "<prefix><warn>Die Daten werden gerade migriert. Bitte versuche es gleich noch einmal."
+    reconnecting: "<prefix><warn>Der Speicher verbindet sich gerade neu. Bitte versuche es gleich noch einmal."
+    confirm-title: "Daten überschreiben?"
+    confirm-body: "<warn><hl><to></hl> enthält bereits <hl><count></hl> Einträge. Sie werden durch die Daten aus <hl><from></hl> ersetzt."
+    started: "<prefix>Kopiere Daten von <hl><from></hl> nach <hl><to></hl>…"
+    progress: "<prefix><muted><hl><done></hl> von <hl><total></hl> Einträgen kopiert."
+    finished: "<prefix><success><hl><count></hl> Einträge kopiert und geprüft.</success> <switch>"
+    switch-now: "Jetzt zu <to> wechseln"
+    click-to-switch: "<muted>Klicken, um den Speicher zu wechseln und neu zu laden"
+    switched: "<prefix><success>Jetzt wird <hl><type></hl> als Speicher genutzt."
+    failed: "<prefix><error>Migration fehlgeschlagen: <reason>.</error> Es wurde nichts geändert, weiterhin wird <hl><from></hl> genutzt."
+    unavailable: "<prefix><error>Shops sind gerade nicht verfügbar. Bitte melde das einem Admin."
+    unknown-type: "<prefix><error><hl><type></hl> ist kein Speichertyp. Nutze yaml, sqlite oder mysql."
+    confirm-console: "<prefix><warn>Wiederhole den Befehl mit <hl>confirm</hl> am Ende, um diese Daten zu ersetzen."
+
+  # Status-Befehl (gemeinsam)
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnungen: <warnings> · Fehler: <failed> · <duration>"
+    check:
+      version: "Version"
+      storage: "Speicher"
+      languages: "Sprachdateien"
+      config: "Konfiguration"
+      dependencies: "Abhängigkeiten"
+      shops: "Geladene Shops"
+      integrity: "Shop-Zustand"
+      logging: "Protokollierung"
+    no-problems: "Keine Probleme"
+    problems-one: "1 Problem"
+    problems: "<count> Probleme"
+    and-more: "<first> (+<count> weitere)"
+    version-value: "<version> auf <server>"
+    version-untested: "nicht mit dieser Serverversion getestet, getestet: <versions>"
+    storage-value: "<type> · Schema <schema> · <time>"
+    storage-locked: "gesperrt: <reason>. Behebe das und führe dann /shop reload aus"
+    storage-unreachable: "keine Antwort: <reason>"
+    storage-timeout: "keine Antwort innerhalb von <seconds> s"
+    storage-migrating: "eine Migration läuft, Änderungen sind pausiert"
+    storage-slow: "langsam, prüfe die Datenbankverbindung"
+    config-invalid: "<setting> = <value>, nutze <default>"
+    config-unknown: "<setting> ist keine Einstellung"
+    config-unreadable: "<file> ist nicht lesbar, nutze die Standardwerte"
+    config-newer: "von einer neueren Plugin-Version (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> ergänzt"
+    languages-removed: "<count> entfernt"
+    languages-invalid: "<count> ungültig"
+    languages-unreadable: "nicht lesbar"
+    languages-skipped: "übersprungen"
+    languages-not-saved: "nicht gespeichert"
+    dependencies-none: "Keine"
+    dependencies-missing: "<names> fehlt, nötig für <type>"
+    dependencies-optional: "<names> fehlt, nur für eine Migration dorthin nötig"
+    shops-value: "<shops> aufgestellt · <packed> verpackt"
+    shops-locked: "nicht geladen, der Speicher ist gesperrt"
+    logging-coreprotect: "CoreProtect <version>"
+    logging-off: "CoreProtect ausgeschaltet (logging.coreprotect)"
+    logging-missing: "CoreProtect nicht installiert"
+    logging-not-used: "CoreProtect <version> nicht genutzt"
+    logging-api-off: "seine API ist ausgeschaltet (api-enabled in der config.yml von CoreProtect)"
+    logging-too-old: "API <api>, braucht <needed> oder neuer (CoreProtect 24.0+)"
+    logging-files-on: "Logdateien"
+    logging-files-off: "keine Logdateien"
+    logging-history-on: "Verkaufsverlauf"
+    logging-history-off: "kein Verkaufsverlauf"
+    logging-kept-forever: "für immer behalten"
+    logging-kept-days: "<days> Tage behalten"
+    integrity-missing-world: "<count> in Welten, die es nicht mehr gibt (/shop cleanup)"
+    integrity-missing-block: "<count> ohne ihren Block"
+    integrity-unreadable: "<count> mit unlesbarem Item"
+    integrity-unknown-type: "<count> mit unbekanntem Typ, übersprungen"
+    storage-unknown: "Unbekannt"
+    see-log: "siehe Server-Log"
+
+  # Formatierung von Werten (gemeinsam)
+  format:
+    day: "<value> T."
+    hour: "<value> Std."
+    minute: "<value> Min."
+    second: "<value> Sek."
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"

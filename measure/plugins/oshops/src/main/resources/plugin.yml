@@ -1,0 +1,136 @@
+name: oShops
+version: '${version}'
+
+main: de.drhadrian.oShops.Main
+api-version: '26.3'
+load: POSTWORLD
+# Runs on Paper and on Folia (regionised threads): only the region-aware schedulers are used.
+folia-supported: true
+description: Physical, item-based player shops with floating displays and native dialogs.
+
+authors: [ DrHadrian ]
+
+# Optional: when CoreProtect is installed, purchases and shop pickups are logged to it (/co lookup).
+softdepend: [ CoreProtect ]
+
+# Downloaded by Paper on first start (connection pool for MySQL/MariaDB).
+libraries:
+  - com.zaxxer:HikariCP:7.0.2
+
+# Every permission defaults to false, operators included: grant them with your permission plugin
+# (e.g. LuckPerms). Players usually get oshops.command.*, staff oshops.admin.* or single nodes.
+# Shop limits: oshops.limit.<number> (e.g. oshops.limit.10, the highest one wins) and oshops.limit.unlimited.
+permissions:
+  oshops.command.help:
+    description: "Use /shop help (also /shop without arguments)."
+    default: false
+  oshops.command.info:
+    description: "Use /shop info (what the plugin does)."
+    default: false
+  oshops.command.list:
+    description: "Use /shop list (your own shops)."
+    default: false
+  oshops.command.sales:
+    description: "Use /shop sales (your own sales log)."
+    default: false
+  oshops.command.create:
+    description: "Place shop chests and shop barrels."
+    default: false
+  oshops.command.buy:
+    description: "Buy from shops."
+    default: false
+  oshops.admin.version:
+    description: "Use /shop version."
+    default: false
+  oshops.admin.reload:
+    description: "Use /shop reload."
+    default: false
+  oshops.admin.status:
+    description: "Use /shop status (the plugin's status and diagnostics)."
+    default: false
+  oshops.admin.storage:
+    description: "Use /shop storage migrate (copy all data to another storage type)."
+    default: false
+  oshops.admin.inspect:
+    description: "Use /shop inspect (details of any shop)."
+    default: false
+  oshops.admin.list:
+    description: "Use /shop list player and /shop list near."
+    default: false
+  oshops.admin.tp:
+    description: "Use /shop tp and the clickable teleports in lists."
+    default: false
+  oshops.admin.sales:
+    description: "Use /shop sales player and /shop purchases."
+    default: false
+  oshops.admin.open:
+    description: "Look inside any shop (/shop open, or sneak + right-click with an empty hand), also frozen ones."
+    default: false
+  oshops.admin.edit:
+    description: "Change the settings of any shop with /shop edit, also frozen ones."
+    default: false
+  oshops.admin.transfer:
+    description: "Use /shop transfer."
+    default: false
+  oshops.admin.freeze:
+    description: "Use /shop freeze and /shop unfreeze."
+    default: false
+  oshops.admin.remove:
+    description: "Use /shop remove."
+    default: false
+  oshops.admin.move:
+    description: "Use /shop pickup and /shop packed, and place packed shops."
+    default: false
+  oshops.admin.purge:
+    description: "Use /shop purge, /shop prune and /shop cleanup."
+    default: false
+  oshops.admin.give:
+    description: "Use /shop give."
+    default: false
+  oshops.admin.break:
+    description: "Break any shop, frozen and non-empty ones included."
+    default: false
+  oshops.admin.build:
+    description: "Build directly on top of other players' shops."
+    default: false
+  oshops.limit.unlimited:
+    description: "No limit on how many shops this player may own."
+    default: false
+  oshops.command.*:
+    description: "All player commands and actions."
+    default: false
+    children:
+      oshops.command.help: true
+      oshops.command.info: true
+      oshops.command.list: true
+      oshops.command.sales: true
+      oshops.command.create: true
+      oshops.command.buy: true
+  oshops.admin.*:
+    description: "All admin commands and actions."
+    default: false
+    children:
+      oshops.admin.version: true
+      oshops.admin.reload: true
+      oshops.admin.status: true
+      oshops.admin.storage: true
+      oshops.admin.inspect: true
+      oshops.admin.list: true
+      oshops.admin.tp: true
+      oshops.admin.sales: true
+      oshops.admin.open: true
+      oshops.admin.edit: true
+      oshops.admin.transfer: true
+      oshops.admin.freeze: true
+      oshops.admin.remove: true
+      oshops.admin.move: true
+      oshops.admin.purge: true
+      oshops.admin.give: true
+      oshops.admin.break: true
+      oshops.admin.build: true
+  oshops.*:
+    description: "Everything in oShops (not the shop limits)."
+    default: false
+    children:
+      oshops.command.*: true
+      oshops.admin.*: true

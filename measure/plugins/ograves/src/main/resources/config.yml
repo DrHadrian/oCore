@@ -1,0 +1,112 @@
+# ------------------------------------------------------------
+#  oGraves - graves that keep a player's items when they die
+# ------------------------------------------------------------
+
+# Invalid values are reported in the console on startup and /grave reload
+# (key, bad value and the default used instead); the plugin keeps running with the default.
+# Settings added by an update are filled in automatically; your values and comments stay.
+# /grave status shows what is wrong with this file.
+
+# Layout version of this file. Don't change it: the plugin uses it to update older files
+# (after a backup to plugins/oGraves/backups/).
+config-version: 2
+
+# Name shown in the chat prefix, e.g. "Graves » Your items are in a grave at ..." (plain text, 1-32 characters).
+prefix-name: Graves
+
+# Messages are shown in each player's own game language (bundled: en, de; add more in plugins/oGraves/lang/).
+# Messages for players who are offline are stored until they join, so they can't follow each player:
+# they use this language. Examples: de, en, de_DE.
+default-locale: de
+
+# Where graves, the loot log and offline notifications are stored.
+# Switch with /grave storage migrate <from> <to>: it copies and verifies everything, then offers to switch.
+storage:
+  # yaml, sqlite or mysql (mysql also works for MariaDB)
+  #   yaml:   readable files in plugins/oGraves/data/ (small servers)
+  #   sqlite: one file, plugins/oGraves/graves.db (default, any single server)
+  #   mysql:  a MySQL or MariaDB server (networks, very large servers)
+  type: sqlite
+  # Only used for mysql.
+  mysql:
+    host: localhost
+    port: 3306          # 1-65535
+    database: minecraft
+    username: minecraft
+    password: ""
+    # Prefix for all table names (letters, digits, _; max 24), handy when other plugins share the database.
+    table-prefix: "ograves_"
+    # Most connections kept open at once (1-100).
+    pool-size: 10
+    # Encrypt the connection. Needs SSL set up on the database server; the login fails if it isn't.
+    ssl: false
+    # Lets MySQL 8.4+ log in without SSL (its default password method needs it). MariaDB doesn't need it.
+    # Only safe when the database runs on the same machine or a trusted network.
+    allow-public-key-retrieval: true
+    # Extra MySQL driver options, e.g.  characterEncoding: utf8
+    properties: {}
+
+# The tombstone: a base block with the dead player's head on top.
+# It replaces the blocks where the player died; they come back when the grave is gone.
+# Containers, shops, other graves, beds, doors, tall plants and blocks like bedrock or portals are
+# never replaced: the tombstone moves next to them instead.
+tombstone:
+  # headstone: a carved, mossy headstone with the owner's name and the head on top (2 blocks tall).
+  #            Built from display entities around an invisible barrier block.
+  # wall:      a wall post with the head on top (2 blocks tall)
+  # slab:      an upper slab with the head resting flush on it (the slab floats half a block above the ground)
+  # Only affects new graves.
+  style: headstone
+  # Which wall and slab the wall and slab styles use (any wall or slab block, e.g. cobblestone_wall, deepslate_tile_slab).
+  wall-block: stone_brick_wall
+  slab-block: stone_brick_slab
+  # If the death spot can't be used, look this many blocks around it for a free spot. 0-8.
+  # If there is none, the items drop like in vanilla.
+  search-radius: 3
+
+expiry:
+  # How long a grave lasts, in minutes of real time (also while the server or the player is offline).
+  # Afterwards the tombstone disappears and the items are kept for the staff (/grave list expired, /grave restore).
+  # 1-525600. Default: 180 (3 hours).
+  minutes: 180
+  # Warn the owner this many minutes before the grave expires (0 = no warning). Less than minutes.
+  warning-minutes: 15
+
+display:
+  # Floating text above graves: the owner's name and the time left.
+  text: true
+  # View range multiplier for the floating text (1.0 = 64 blocks). 0.05-4.
+  view-range: 0.5
+
+notifications:
+  # Tell the owner when a trusted player or staff takes items from their grave.
+  looted: true
+  # Warn the owner shortly before a grave expires (see expiry.warning-minutes). Sent when they are online
+  # or when they join while the grave is about to expire.
+  expiring: true
+  # Tell the owner when a grave expired.
+  expired: true
+  # Tell the owner when staff gave the items back with /grave restore.
+  restored: true
+
+effects:
+  # A small puff of soul particles when a grave is looted.
+  loot-particles: true
+
+logging:
+  # Log graves to CoreProtect when it is installed (/co lookup): tombstones built (as the player who
+  # died) and taken away (as whoever emptied, restored or removed them, #oGraves when they expired),
+  # and looting (shown as a click on the grave; the items are in the log files and /grave log).
+  # Rollbacks then know the tombstone blocks and don't destroy or duplicate graves.
+  # Ignored when CoreProtect isn't installed.
+  coreprotect: true
+  # Write one line per action (grave created, looted, expired, restored, removed, ...) to
+  # plugins/oGraves/logs/YYYY-MM-DD.log, a new file every day.
+  files: true
+  # Keep the grave history: who took what (/grave log), and graves after they were emptied, restored
+  # or removed, with what was in them at death (/grave history, restorable by staff).
+  # false: nothing new is kept and finished graves are deleted right away (what is stored stays).
+  history: true
+  # Delete log files, loot entries and finished graves older than this many days, checked once a day.
+  # Open and expired graves are never deleted by this. 0 keeps everything. 0-36500.
+  keep-days: 0

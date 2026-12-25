@@ -1,0 +1,66 @@
+# ------------------------------------------------------------
+#  oRadial - radial menus around players
+# ------------------------------------------------------------
+
+# Invalid values are reported in the console on startup and /radial reload
+# (key, bad value and the default used instead); the plugin keeps running with the default.
+# Settings added by an update are filled in automatically; your values and comments stay.
+# /radial status shows what is wrong with this file.
+
+# Layout version of this file. Don't change it: the plugin uses it to update older files
+# (after a backup to plugins/oRadial/backups/).
+config-version: 1
+
+# Name shown in the chat prefix, e.g. "Radial » Click to copy: Steve" (plain text, 1-32 characters).
+prefix-name: Radial
+
+# The player menu: sneak and right-click another player (permission oradial.command.player-menu).
+# Icons float in a ring in front of them that only you can see. Look at an icon and left-click to
+# choose it; left-click on nothing or press the drop key to close the menu.
+menu:
+  # Only open on sneak + right-click (false: every right-click on a player opens it).
+  require-sneak: true
+  # Radius of the ring in blocks (0.5-3).
+  radius: 1.0
+  # Size of an icon in blocks (0.1-1.5).
+  icon-size: 0.35
+  # How close your line of sight must pass an icon (or its label) to select it, in blocks (0.1-1.5).
+  hover-radius: 0.35
+  # You must be at most this many blocks from the player to open the menu; it closes when you
+  # move further away (2-10).
+  max-distance: 5.0
+  # The menu closes by itself after this many seconds (3-300).
+  timeout-seconds: 20
+  # A dark panel behind each icon, highlighted in blue when selected.
+  panels: true
+  # A label beside each icon, on the outside of the ring (false: only the selected one is named, on the action bar).
+  labels: true
+  # A very quiet tick when your selection moves onto an entry.
+  hover-sound: true
+
+  # The entries, clockwise around the player (at most 8; the top stays free for their name tag). Each one:
+  #   icon:            the item shown, e.g. minecraft:name_tag
+  #   action:          command  - runs the command as you (with your permissions), e.g. profile <player>
+  #                    suggest  - sends you a chat line; clicking it puts the text into your chat box
+  #                    copy     - sends you a chat line; clicking it copies the text
+  #   value:           the command or text; <player> is the player's name, <uuid> their UUID
+  #   label:           the name per language, e.g. en: "Trade" and de: "Handeln" (MiniMessage allowed).
+  #                    message, copy-name and stats have theirs in the language files instead.
+  #   permission:      optional: only shown to players with this permission
+  #   requires-plugin: optional: only shown while this plugin is installed and enabled
+  # Names are lowercase letters, digits and -. Removed entries stay removed after updates.
+  entries:
+    message:
+      icon: minecraft:writable_book
+      action: suggest
+      value: "/msg <player> "
+    copy-name:
+      icon: minecraft:name_tag
+      action: copy
+      value: "<player>"
+    stats:
+      icon: minecraft:clock
+      action: command
+      value: "profile <player>"
+      permission: ostats.command.others
+      requires-plugin: oStats

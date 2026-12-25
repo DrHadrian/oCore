@@ -1,0 +1,53 @@
+name: oNetworkBridge
+version: '${version}'
+
+main: de.drhadrian.oNetworkBridge.Main
+api-version: '26.3'
+# Runs on Paper and on Folia (regionised threads): only the region-aware schedulers are used.
+folia-supported: true
+description: Runs restart countdowns on this server and tells oNetwork on the Velocity proxy about restarts and stops.
+
+authors: [ DrHadrian ]
+
+# Every permission defaults to false, operators included: grant them with your permission plugin
+# (e.g. LuckPerms). The console (and so a Pelican schedule) may use every command.
+# The /bridge command is registered in code through Paper's Brigadier command API.
+permissions:
+  onetworkbridge.command.help:
+    description: "Use /bridge help (and /bridge without arguments)."
+    default: false
+  onetworkbridge.command.info:
+    description: "Use /bridge info (what the plugin does)."
+    default: false
+  onetworkbridge.admin.version:
+    description: "Use /bridge version."
+    default: false
+  onetworkbridge.admin.reload:
+    description: "Use /bridge reload."
+    default: false
+  onetworkbridge.admin.status:
+    description: "Use /bridge status (the plugin's status and diagnostics)."
+    default: false
+  onetworkbridge.admin.restart:
+    description: "Start, replace and cancel restart countdowns (/bridge restart <time> [reason], /bridge restart cancel)."
+    default: false
+  onetworkbridge.command.*:
+    description: "All player commands."
+    default: false
+    children:
+      onetworkbridge.command.help: true
+      onetworkbridge.command.info: true
+  onetworkbridge.admin.*:
+    description: "All admin commands and actions."
+    default: false
+    children:
+      onetworkbridge.admin.version: true
+      onetworkbridge.admin.reload: true
+      onetworkbridge.admin.status: true
+      onetworkbridge.admin.restart: true
+  onetworkbridge.*:
+    description: "Everything in oNetworkBridge."
+    default: false
+    children:
+      onetworkbridge.command.*: true
+      onetworkbridge.admin.*: true

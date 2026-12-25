@@ -1,0 +1,90 @@
+name: Measure
+
+# Only when measure/RUN changes on this branch: a full run takes about 20 minutes.
+on:
+  push:
+    branches: [measure-before]
+    paths: [measure/RUN]
+
+permissions:
+  contents: write
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      mariadb:
+        image: mariadb:11
+        env:
+          MARIADB_ROOT_PASSWORD: test
+          MARIADB_DATABASE: minecraft
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_CONTAINER: ${{ job.services.mariadb.id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Plugin jars from an earlier run
+        id: jars
+        uses: actions/cache@v4
+        with:
+          path: measure/jars
+          key: jars-${{ hashFiles('measure/plugins/**') }}
+
+      - name: Build the seven plugins with their own build scripts
+        if: steps.jars.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          mkdir -p measure/jars
+          for dir in measure/plugins/*/; do
+            chmod +x "$dir/gradlew"
+            (cd "$dir" && GITHUB_SHA=$(cat COMMIT) ./gradlew -q jar)
+            cp "$dir"/build/libs/*.jar measure/jars/
+          done
+
+      - name: Machine
+        run: |
+          mkdir -p out
+          { cat measure/RUN; lscpu | grep -E 'Model name|^CPU\(s\)'; free -h | head -2; java -version 2>&1; sha256sum measure/jars/*.jar; } | tee out/machine.txt
+
+      - name: Real servers
+        run: |
+          docker exec "$DB_CONTAINER" mariadb -uroot -ptest -e 'CREATE DATABASE IF NOT EXISTS opacbridge'
+          case "$(cut -d' ' -f1 measure/RUN)" in full) rounds=5;; *) rounds=1;; esac
+          python3 measure/server.py "$rounds" out/server
+
+      - name: JMH
+        if: always()
+        working-directory: measure/jmh
+        run: |
+          chmod +x gradlew
+          case "$(cut -d' ' -f1 ../RUN)" in
+            full) args="-f 2 -wi 3 -w 1s -i 5 -r 1s";;
+            *) args="-f 1 -wi 1 -w 100ms -i 1 -r 100ms";;
+          esac
+          ./gradlew -q jmh "-PjmhArgs=$args -prof gc -rf json -rff ../../out/jmh.json" 2>&1 | tee ../../out/jmh.txt
+
+      - name: Results to the ci-results branch
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git clone -q --depth 1 --branch ci-results "$remote" /tmp/ci 2>/dev/null; then
+            git init -q -b ci-results /tmp/ci && git -C /tmp/ci remote add origin "$remote"
+          fi
+          mkdir -p "/tmp/ci/measure/${GITHUB_RUN_ID}"
+          cp -r out/. "/tmp/ci/measure/${GITHUB_RUN_ID}/"
+          cd /tmp/ci && git add -A
+          git commit -q -m "Measurement ${GITHUB_RUN_ID} (${GITHUB_SHA::7})" && git push -q origin ci-results

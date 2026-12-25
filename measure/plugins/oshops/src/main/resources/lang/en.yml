@@ -1,0 +1,348 @@
+# oShops - English messages (also used for every client language without its own file)
+#
+# MiniMessage format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags you can use everywhere:
+#   <prefix>     the chat prefix ("Shops » ", name from prefix-name in config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   the shared colour palette
+# Each message can also use its own values, like <owner> or <items>. Keep them; a tag a message
+# doesn't know is reported in the console and the default text is used instead.
+# Keys missing from this file after an update are added automatically, your changes stay.
+
+oshops:
+
+  # Shared with every plugin of the ecosystem
+  common:
+    no-permission: "<prefix><error>You don't have permission to do that."
+    player-only: "<prefix><error>Only players can use this command."
+    player-not-found: "<prefix><error>Player <hl><player></hl> was not found."
+    internal-error: "<prefix><error>Something went wrong. Please tell an admin."
+    reloaded: "<prefix><success>Configuration and language files reloaded."
+    reloaded-with-problems: "<prefix><warn>Reloaded with <hl><count></hl> problems.</warn> Run <command> for details."
+    click-to-run: "<muted>Click to run"
+    click-to-insert: "<muted>Click to insert"
+    help-header: "<prefix><primary>Commands"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · by <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> on <hl><server></hl> · by <hl><authors></hl>"
+    confirm-button: "Confirm"
+    cancel-button: "Cancel"
+    back-button: "Back"
+    close-button: "Close"
+    previous-page: "Previous page"
+    next-page: "Next page"
+
+  # /shop info: what the plugin does
+  about:
+    line-1: "<prefix><primary>Shops</primary>: physical player shops. Place a shop chest or barrel, fill it and set a price."
+    line-2: "<separator>  • </separator>Other players buy with a right-click, and you're paid into the shop."
+
+  # Shops in the world
+  shop:
+    created: "<prefix><success>Shop placed.</success> Fill it with what you want to sell, then close it to set the price."
+    extended: "<prefix><success>Your shop is now a double chest."
+    removed: "<prefix><success>Shop removed."
+    not-yours: "<prefix><error>This shop belongs to <hl><owner></hl>."
+    not-empty: "<prefix><error>Empty your shop before breaking it."
+    no-space: "<prefix><error>A shop needs free space above it for its display."
+    blocked-above: "<prefix><error>You can't build on top of <hl><owner></hl>'s shop."
+    not-ready: "<prefix><hl><owner></hl>'s shop isn't set up yet."
+    limit: "<prefix><error>You've reached your limit of <hl><limit></hl> shops."
+    frozen: "<prefix><warn>This shop was frozen by staff."
+    frozen-owner: "<prefix><warn>Your shop was frozen by staff. Please contact a team member."
+    own: "<prefix><error>That's your own shop."
+    gone: "<prefix><error>That shop doesn't exist anymore."
+    changed: "<prefix><error>The shop changed while you were looking at it. Please open it again."
+    too-far: "<prefix><error>You're too far away from the shop."
+    container-title: "<owner>'s Shop"
+    location: "<coordinates> in <world>"
+    received: "<prefix><success>You received <hl><items></hl>."
+
+  # Setting a shop up
+  setup:
+    empty: "<prefix><warn>Put the items you want to sell into the shop first, or sneak and right-click it while holding the item."
+    saved: "<prefix><success>Shop updated:</success> <hl><items></hl> for <hl><price></hl>."
+    same-item: "<prefix><error>The item you sell and the currency can't be the same."
+    invalid: "<prefix><error>Those shop settings are not valid."
+    shop-item: "<prefix><error>You can't sell shop blocks through a shop."
+
+  # Buying
+  buy:
+    out-of-stock: "<prefix><error>This shop is out of stock."
+    not-enough-stock: "<prefix><error>Only <hl><trades></hl> trades left in stock."
+    not-enough-currency: "<prefix><error>You need <hl><price></hl> for that."
+    inventory-full: "<prefix><error>You don't have enough inventory space."
+    shop-full: "<prefix><error>This shop has no room left for your payment."
+    bought: "<prefix><success>You bought <hl><items></hl> for <hl><price></hl>."
+
+  # Messages for shop owners (offline ones are stored in the server language, default-locale)
+  notify:
+    live: "<prefix><message>"
+    offline-header: "<prefix><primary>While you were away"
+    offline-line: "<separator>  • </separator><message>"
+    frozen: "<warn>Your shop at <hl><location></hl> was frozen by staff."
+    unfrozen: "<success>Your shop at <hl><location></hl> is no longer frozen."
+    removed: "<warn>Staff turned your shop at <hl><location></hl> back into a normal container.</warn> Its contents were not touched."
+    sale: "<hl><buyer></hl> bought <hl><items></hl> for <hl><price></hl>. <muted>(<location>)"
+    low-stock: "<warn>Your shop selling <hl><item></hl> is running low: <hl><trades></hl> trades left.</warn> <muted>(<location>)"
+    out-of-stock: "<error>Your shop selling <hl><item></hl> is out of stock.</error> <muted>(<location>)"
+    full: "<error>Your shop selling <hl><item></hl> is full and can't take payments.</error> <muted>(<location>)"
+
+  # Shop items (stored on the item in the server language, default-locale)
+  item:
+    # Items players keep look like vanilla items (name white, description grey, set in code): no colour tags here.
+    chest-name: "<!i>Shop Chest"
+    barrel-name: "<!i>Shop Barrel"
+    lore-place: "<!i>Place it to open a shop."
+    lore-setup: "<!i>Fill it, close it, set a price."
+    lore-drops: "<!i>Drops back when broken."
+    packed-name: "<!i>Packed Shop (<owner>)"
+    packed-restore: "<!i>Place it to restore the shop with its owner, settings and contents."
+    packed-selling: "<!i>Sells <items> for <price>"
+    packed-id: "<!i>#<id>"
+
+  # Floating text above a shop
+  display:
+    configured: "<hl><items></hl><newline><muted>for</muted> <hl><price></hl><newline><stock><newline><muted><owner>"
+    stock: "<success>Stock: <trades>"
+    out-of-stock: "<error>Out of stock"
+    unconfigured: "<hl><owner></hl>'s shop<newline><muted>Not set up yet"
+    frozen: "<warn>Frozen by staff<newline><muted><owner>"
+
+  # Dialogs
+  dialog:
+    buy:
+      title: "<owner>'s shop"
+      offer: "<hl><items></hl> for <hl><price></hl>"
+      stock: "<muted>In stock: <hl><trades></hl> trades"
+      trades: "Trades"
+      confirm: "Buy"
+    setup:
+      title: "Set up your shop"
+      item: "Item to sell"
+      selling: "Selling: <hl><item></hl>"
+      hint: "<muted>To sell something else, sneak and right-click the shop while holding it."
+      stats: "<muted>Stock: <hl><trades></hl> trades · Earnings waiting: <hl><earned></hl>"
+      amount: "Items per trade"
+      currency: "Currency"
+      price: "Price per trade"
+      save: "Save"
+      history: "History"
+
+    history:
+      title: "Sales history"
+      header: "<muted><owner>'s shop at <location> · page <page>"
+      entry: "<muted><time></muted> <hl><buyer></hl> bought <hl><items></hl> for <hl><price></hl>"
+      empty: "<muted>Nothing sold yet."
+      no-more: "<muted>No older sales."
+  # Sales log
+  log:
+    header: "<prefix><primary>Sales of <owner></primary> <muted>(page <page>)"
+    header-purchases: "<prefix><primary>Purchases of <owner></primary> <muted>(page <page>)"
+    header-shop: "<prefix><primary>Sales of shop <shop></primary> <muted>(<owner> · <location> · page <page>)"
+    entry: "<separator>  • </separator><muted><time></muted> <hl><buyer></hl> bought <hl><items></hl> for <hl><price></hl>"
+    purchase-entry: "<separator>  • </separator><muted><time></muted> <hl><items></hl> for <hl><price></hl> from <hl><owner></hl>"
+    empty: "<prefix><muted>No sales found."
+    empty-purchases: "<prefix><muted>No purchases found."
+
+  # Shop lists
+  list:
+    header-own: "<prefix><primary>Your shops</primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-of: "<prefix><primary>Shops of <owner></primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-near: "<prefix><primary>Shops within <radius> blocks</primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-all: "<prefix><primary>All shops</primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-all-item: "<prefix><primary>Shops selling <item></primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-all-world: "<prefix><primary>Shops in <world></primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-all-frozen: "<prefix><primary>Frozen shops</primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-all-unconfigured: "<prefix><primary>Shops not set up yet</primary> <muted>(page <page> of <pages>, <count> in total)"
+    entry: "<separator>  • </separator><id> <selling> <muted>· <owner> · <location></muted><status>"
+    selling: "<hl><items></hl> for <hl><price></hl>"
+    unconfigured: "<warn>not set up"
+    status-frozen: " <warn>[frozen]"
+    status-empty: " <error>[empty]"
+    distance: " <muted>(<distance> m)"
+    click-tp: "<muted>Click to teleport"
+    click-info: "<muted>Click for details"
+    empty: "<prefix><muted>No shops found."
+
+  # Shop details (/shop inspect)
+  inspect:
+    header: "<prefix><primary>Shop <id>"
+    owner: "<separator>  • </separator>Owner: <hl><owner></hl> <muted>(<uuid>)"
+    location: "<separator>  • </separator>Location: <hl><location></hl> <muted>(<type>)"
+    type-chest: "chest"
+    type-barrel: "barrel"
+    type-double: "double chest"
+    created: "<separator>  • </separator>Created: <hl><time></hl>"
+    selling: "<separator>  • </separator>Selling: <selling>"
+    stock: "<separator>  • </separator>Stock: <hl><trades></hl> trades · Earnings waiting: <hl><earned></hl>"
+    frozen: "<separator>  • </separator>Status: <warn>frozen"
+    active: "<separator>  • </separator>Status: <success>active"
+
+  # Packed shops
+  packed:
+    gone: "<prefix><error>This packed shop was already placed somewhere else."
+    placed: "<prefix><success>Restored <hl><owner></hl>'s shop here."
+    header: "<prefix><primary>Packed shops</primary> <muted>(page <page> of <pages>, <count> in total)"
+    entry: "<separator>  • </separator><id> <hl><owner></hl> <muted>· packed by <by> · <time>"
+    click: "<muted>Click to get the item again"
+    empty: "<prefix><muted>There are no packed shops."
+
+  # Feedback for staff commands
+  staff:
+    look-at-shop: "<prefix><error>Look at a shop first (at most 8 blocks away)."
+    unknown-shop: "<prefix><error>No shop found for <hl><id></hl>."
+    unknown-world: "<prefix><error>There is no loaded world called <hl><name></hl>."
+    unknown-item: "<prefix><error>There is no item called <hl><name></hl>."
+    world-missing: "<prefix><error>That shop's world isn't loaded."
+    teleported: "<prefix><success>Teleported to <hl><owner></hl>'s shop."
+    storage-error: "<prefix><error>The stored data couldn't be read. See the console for details."
+    transferred: "<prefix><success>Shop transferred from <hl><from></hl> to <hl><to></hl>."
+    frozen: "<prefix><success>Froze <hl><owner></hl>'s shop."
+    unfrozen: "<prefix><success>Unfroze <hl><owner></hl>'s shop."
+    already-frozen: "<prefix><error>That shop is already frozen."
+    not-frozen: "<prefix><error>That shop isn't frozen."
+    removed: "<prefix><success>Removed <hl><owner></hl>'s shop.</success> The block and its contents are still there."
+    picked-up: "<prefix><success>Picked up <hl><owner></hl>'s shop.</success> Place the item to set it up again."
+    packed-given: "<prefix><success>Here is the packed shop of <hl><owner></hl>."
+    given: "<prefix><success>Gave <hl><items></hl> to <hl><player></hl>."
+    purged: "<prefix><success>Removed <hl><count></hl> shops of <hl><owner></hl>."
+    cleanup-nothing: "<prefix><muted>Nothing to clean up."
+    cleaned: "<prefix><success>Deleted <hl><count></hl> orphaned shops."
+    remove-title: "Remove shop?"
+    remove-body: "<warn><hl><owner></hl>'s shop at <hl><location></hl> turns back into a normal container.</warn> Its contents stay where they are."
+    purge-title: "Remove all shops of <owner>?"
+    purge-body: "<warn>This removes <hl><count></hl> shops of <hl><owner></hl>.</warn> Blocks and contents stay."
+    prune-title: "Remove shops of inactive players?"
+    prune-body: "<warn>This removes <hl><count></hl> shops of <hl><owners></hl> players inactive for <hl><days></hl> days or more:</warn> <muted><names></muted>. Blocks and contents stay."
+    cleanup-title: "Delete shops in missing worlds?"
+    cleanup-body: "<warn>This deletes <hl><count></hl> shops in worlds that no longer exist."
+    confirm-console: "<prefix><warn>Repeat the command with <hl>confirm</hl> at the end to go ahead."
+    pruned: "<prefix><success>Removed <hl><count></hl> shops of <hl><owners></hl> inactive players."
+    nothing-to-prune: "<prefix><muted>No shops of players inactive for <days> days or more."
+
+  # Command descriptions in the help list
+  description:
+    help: "Shows all commands you can use."
+    info: "Shows what this plugin does."
+    version: "Shows the plugin and server version."
+    reload: "Reloads the configuration and language files."
+    status: "Shows the plugin's status and diagnostics."
+    storage: "Copies all data to another storage type."
+    list: "Shows your shops."
+    inspect: "Shows the details of a shop."
+    tp: "Teleports you to a shop."
+    purchases: "Shows what a player bought."
+    open: "Opens the shop you look at."
+    edit: "Changes the settings of a shop."
+    transfer: "Gives a shop to another player."
+    freeze: "Locks a shop for an investigation."
+    unfreeze: "Unlocks a frozen shop."
+    remove: "Turns a shop back into a normal container."
+    pickup: "Packs a shop up to move it."
+    packed: "Lists packed shops and hands out their items again."
+    purge: "Removes all shops of a player."
+    cleanup: "Deletes shops in worlds that no longer exist."
+    give: "Gives shop blocks to a player."
+    list-player: "Shows the shops of a player."
+    list-near: "Shows the shops around you."
+    list-all: "Shows every shop, optionally only one item, world, the frozen or the unconfigured ones."
+    sales: "Shows your sales."
+    sales-player: "Shows the sales of a player."
+    sales-shop: "Shows the sales of one shop."
+    prune: "Removes the shops of players who have been inactive for a while."
+
+  # Storage migration (shared)
+  storage:
+    same-type: "<prefix><error>Source and target storage are the same."
+    not-configured: "<prefix><error><hl><type></hl> is not configured. Fill in its settings in config.yml first."
+    already-running: "<prefix><error>A storage migration is already running."
+    busy: "<prefix><warn>Data is being migrated right now. Please try again in a moment."
+    reconnecting: "<prefix><warn>The storage is reconnecting right now. Please try again in a moment."
+    confirm-title: "Overwrite data?"
+    confirm-body: "<warn><hl><to></hl> already contains <hl><count></hl> records. They will be replaced with the data from <hl><from></hl>."
+    started: "<prefix>Copying data from <hl><from></hl> to <hl><to></hl>…"
+    progress: "<prefix><muted>Copied <hl><done></hl> of <hl><total></hl> records."
+    finished: "<prefix><success>Copied and verified <hl><count></hl> records.</success> <switch>"
+    switch-now: "Switch to <to> now"
+    click-to-switch: "<muted>Click to switch storage and reload"
+    switched: "<prefix><success>Now using <hl><type></hl> storage."
+    failed: "<prefix><error>Migration failed: <reason>.</error> Nothing was changed, still using <hl><from></hl>."
+    unavailable: "<prefix><error>Shops are unavailable right now. Please tell an admin."
+    unknown-type: "<prefix><error><hl><type></hl> is not a storage type. Use yaml, sqlite or mysql."
+    confirm-console: "<prefix><warn>Repeat the command with <hl>confirm</hl> at the end to replace that data."
+
+  # Status command (shared)
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnings: <warnings> · Failed: <failed> · <duration>"
+    check:
+      version: "Version"
+      storage: "Storage"
+      languages: "Language files"
+      config: "Config"
+      dependencies: "Dependencies"
+      shops: "Shops loaded"
+      integrity: "Shop integrity"
+      logging: "Logging"
+    no-problems: "No problems"
+    problems-one: "1 problem"
+    problems: "<count> problems"
+    and-more: "<first> (+<count> more)"
+    version-value: "<version> on <server>"
+    version-untested: "not tested on this server version, tested: <versions>"
+    storage-value: "<type> · schema <schema> · <time>"
+    storage-locked: "locked: <reason>. Fix it, then run /shop reload"
+    storage-unreachable: "no answer: <reason>"
+    storage-timeout: "no answer within <seconds> s"
+    storage-migrating: "a migration is running, changes are paused"
+    storage-slow: "slow, check the database connection"
+    config-invalid: "<setting> = <value>, using <default>"
+    config-unknown: "<setting> is not a setting"
+    config-unreadable: "<file> can't be read, using the defaults"
+    config-newer: "from a newer plugin version (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> added"
+    languages-removed: "<count> removed"
+    languages-invalid: "<count> invalid"
+    languages-unreadable: "can't be read"
+    languages-skipped: "skipped"
+    languages-not-saved: "couldn't be saved"
+    dependencies-none: "None"
+    dependencies-missing: "<names> missing, needed for <type>"
+    dependencies-optional: "<names> missing, only needed to migrate to it"
+    shops-value: "<shops> placed · <packed> packed"
+    shops-locked: "not loaded, the storage is locked"
+    logging-coreprotect: "CoreProtect <version>"
+    logging-off: "CoreProtect turned off (logging.coreprotect)"
+    logging-missing: "CoreProtect not installed"
+    logging-not-used: "CoreProtect <version> not used"
+    logging-api-off: "its API is turned off (api-enabled in CoreProtect's config.yml)"
+    logging-too-old: "API <api>, needs <needed> or newer (CoreProtect 24.0+)"
+    logging-files-on: "log files"
+    logging-files-off: "no log files"
+    logging-history-on: "sales history"
+    logging-history-off: "no sales history"
+    logging-kept-forever: "kept forever"
+    logging-kept-days: "kept <days> days"
+    integrity-missing-world: "<count> in worlds that no longer exist (/shop cleanup)"
+    integrity-missing-block: "<count> without their block"
+    integrity-unreadable: "<count> with an unreadable item"
+    integrity-unknown-type: "<count> of an unknown type, skipped"
+    storage-unknown: "Unknown"
+    see-log: "see the server log"
+
+  # Value formatting (shared)
+  format:
+    day: "<value>d"
+    hour: "<value>h"
+    minute: "<value>m"
+    second: "<value>s"
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"

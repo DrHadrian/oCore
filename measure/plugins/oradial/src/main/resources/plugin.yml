@@ -1,0 +1,53 @@
+name: oRadial
+version: '${version}'
+
+main: de.drhadrian.oRadial.Main
+api-version: '26.3'
+# Runs on Paper and on Folia (regionised threads): only the region-aware schedulers are used.
+folia-supported: true
+description: Radial menus around players on a vanilla-like SMP, shown with floating icons only the viewer can see.
+
+authors: [ DrHadrian ]
+
+# Every permission defaults to false, operators included: grant them with your permission plugin
+# (e.g. LuckPerms). Players usually get oradial.command.*, staff oradial.admin.* or single nodes.
+# The /radial command is registered in code through Paper's Brigadier command API.
+permissions:
+  oradial.command.help:
+    description: "Use /radial help (also shown by /radial)."
+    default: false
+  oradial.command.info:
+    description: "Use /radial info (what the plugin does)."
+    default: false
+  oradial.command.player-menu:
+    description: "Open the menu around another player with sneak + right-click."
+    default: false
+  oradial.admin.version:
+    description: "Use /radial version."
+    default: false
+  oradial.admin.reload:
+    description: "Use /radial reload (config and language files)."
+    default: false
+  oradial.admin.status:
+    description: "Use /radial status (diagnostics)."
+    default: false
+  oradial.command.*:
+    description: "All player commands and the player menu."
+    default: false
+    children:
+      oradial.command.help: true
+      oradial.command.info: true
+      oradial.command.player-menu: true
+  oradial.admin.*:
+    description: "All admin commands."
+    default: false
+    children:
+      oradial.admin.version: true
+      oradial.admin.reload: true
+      oradial.admin.status: true
+  oradial.*:
+    description: "Everything in oRadial."
+    default: false
+    children:
+      oradial.command.*: true
+      oradial.admin.*: true

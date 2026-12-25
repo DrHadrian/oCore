@@ -1,0 +1,118 @@
+# ------------------------------------------------------------
+#  oShops - physical, item-based player shops
+# ------------------------------------------------------------
+
+# Invalid values are reported in the console on startup and /shop reload
+# (key, bad value and the default used instead); the plugin keeps running with the default.
+# Settings added by an update are filled in automatically; your values and comments stay.
+# /shop status shows what is wrong with this file.
+
+# Layout version of this file. Don't change it: the plugin uses it to update older files
+# (after a backup to plugins/oShops/backups/).
+config-version: 1
+
+# Name shown in the chat prefix, e.g. "Shops » You bought 16x Oak Log." (plain text, 1-32 characters).
+prefix-name: Shops
+
+# Messages are shown in each player's own game language (bundled: en, de; add more in plugins/oShops/lang/).
+# Text that is stored instead of shown right away (shop item names, container titles, notifications
+# for offline players) can't follow each player, so it uses this language. Examples: de, en, de_DE.
+default-locale: de
+
+# Where shops, packed shops, the sales log and offline notifications are stored.
+# Switch with /shop storage migrate <from> <to>: it copies and verifies everything, then offers to switch.
+storage:
+  # yaml, sqlite or mysql (mysql also works for MariaDB)
+  #   yaml:   readable files in plugins/oShops/data/ (small servers)
+  #   sqlite: one file, plugins/oShops/shops.db (default, any single server)
+  #   mysql:  a MySQL or MariaDB server (networks, very large servers)
+  type: sqlite
+  # Only used for mysql.
+  mysql:
+    host: localhost
+    port: 3306          # 1-65535
+    database: minecraft
+    username: minecraft
+    password: ""
+    # Prefix for all table names (letters, digits, _; max 24), handy when other plugins share the database.
+    table-prefix: "oshops_"
+    # Most connections kept open at once (1-100).
+    pool-size: 10
+    # Encrypt the connection. Needs SSL set up on the database server; the login fails if it isn't.
+    ssl: false
+    # Lets MySQL 8.4+ log in without SSL (its default password method needs it). MariaDB doesn't need it.
+    # Only safe when the database runs on the same machine or a trusted network.
+    allow-public-key-retrieval: true
+    # Extra MySQL driver options, e.g.  characterEncoding: utf8
+    properties: {}
+
+# What happens to the contents when a shop block is broken.
+breaking:
+  # true: the owner has to empty the shop before breaking it.
+  # false: the owner can break it any time and everything inside drops on the ground.
+  require-empty: false
+
+# Crafting recipes: chest/barrel + 1 diamond (shapeless) -> shop block.
+recipes:
+  chest: true
+  barrel: true
+
+# Items players can pick as currency in the setup dialog.
+# Items must match exactly, so a renamed diamond is not a diamond.
+currencies:
+  - diamond
+  - emerald
+  - iron_ingot
+  - gold_ingot
+  - netherite_ingot
+  - diamond_block
+  - emerald_block
+
+limits:
+  # How many shops one player may own. -1 = unlimited.
+  # Raise it per rank with the permission oshops.limit.<number> (e.g. oshops.limit.10),
+  # or remove it with oshops.limit.unlimited. The highest number a player has wins.
+  max-shops: -1
+  # Max items handed out per trade (slider maximum in the setup dialog). 2-1024.
+  max-amount-per-trade: 64
+  # Max currency items per trade (slider maximum in the setup dialog). 2-1024.
+  max-price: 64
+  # Max trades a buyer can do in one purchase. 1-1024.
+  max-trades-per-purchase: 64
+  # How close a buyer has to be (in blocks) for a purchase to go through. 1-64.
+  max-distance: 8
+
+notifications:
+  # Tell the owner when somebody buys from them (only while online, never queued).
+  sales: true
+  # Tell the owner when a shop has fewer than <low-stock-threshold> trades left.
+  low-stock: true
+  low-stock-threshold: 3
+  out-of-stock: true
+  # Tell the owner when the shop has no room left for incoming payments.
+  shop-full: true
+
+display:
+  # Slowly rotate the floating item.
+  spin: true
+  # Ticks per quarter turn. 5-400.
+  spin-period-ticks: 40
+  # Size of the floating item. 0.1-4.
+  item-scale: 0.5
+  # View range multiplier for the floating entities (1.0 = 64 blocks). 0.05-4.
+  view-range: 0.5
+
+# What shops do, for staff who need to find out who took what, and when.
+logging:
+  # Log purchases (items taken from a shop, payment put in) and shop pickups to CoreProtect,
+  # so /co lookup shows them. Ignored when CoreProtect isn't installed.
+  # Players placing, breaking and opening shops are logged by CoreProtect itself either way.
+  coreprotect: true
+  # Write one line per action (purchase, shop created, removed, picked up, ...) to
+  # plugins/oShops/logs/YYYY-MM-DD.log, a new file every day.
+  files: true
+  # Keep every sale in the sales log: /shop sales, the History button of a shop, and other plugins
+  # such as oStats read it. false: new sales are no longer stored (sales already stored stay).
+  history: true
+  # Delete log files and sales older than this many days, checked once a day. 0 keeps everything. 0-36500.
+  keep-days: 0

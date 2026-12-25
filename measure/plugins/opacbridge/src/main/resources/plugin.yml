@@ -1,0 +1,104 @@
+name: OPACServerBridge
+version: '${version}'
+
+main: de.drhadrian.oPACServerBridge.Main
+api-version: '26.3'
+load: POSTWORLD
+folia-supported: true
+
+authors: [ DrHadrian ]
+description: Stores visual chunk claims and syncs them to the OPAC bridge client mod so Xaero's Minimap and World Map show them.
+
+# Only used when storage.type is mysql/mariadb (the driver and its connection pool); Paper downloads them from
+# Maven Central at startup.
+libraries:
+  - org.mariadb.jdbc:mariadb-java-client:3.5.3
+  - com.zaxxer:HikariCP:7.0.2
+
+# The /claims command is registered in code through Paper's Brigadier command API.
+# Per-rank limits use dynamic nodes that are not declared here: opacbridge.limit.<n> / opacbridge.limit.unlimited
+# and opacbridge.distance.<n> / opacbridge.distance.unlimited.
+
+permissions:
+  opacbridge.command.help:
+    description: Use the help subcommand
+    default: false
+  opacbridge.command.info:
+    description: Use the info subcommand
+    default: false
+  opacbridge.command.claim:
+    description: Claim chunks (command and map)
+    default: false
+  opacbridge.command.unclaim:
+    description: Unclaim chunks (command and map)
+    default: false
+  opacbridge.command.unclaimall:
+    description: Remove all of your own claims
+    default: false
+  opacbridge.command.overview:
+    description: Show your claims, limits and map sync
+    default: false
+  opacbridge.command.color:
+    description: Change the color of your claims
+    default: false
+  opacbridge.command.name:
+    description: Change the title of your claims
+    default: false
+  opacbridge.command.history:
+    description: See your own claim history
+    default: false
+  opacbridge.admin.version:
+    description: Use the version subcommand
+    default: false
+  opacbridge.admin.reload:
+    description: Use the reload subcommand
+    default: false
+  opacbridge.admin.status:
+    description: Show the plugin's status and diagnostics
+    default: false
+  opacbridge.admin.storage:
+    description: Migrate claims between storage types
+    default: false
+  opacbridge.admin.bypass:
+    description: Unclaim other players' chunks and ignore the reach limit
+    default: false
+  opacbridge.admin.server:
+    description: Claim and unclaim for the server itself
+    default: false
+  opacbridge.admin.impersonate:
+    description: Claim and unclaim in the name of other players
+    default: false
+  opacbridge.admin.history:
+    description: See the claim history of any player and of the chunk you stand in
+    default: false
+  opacbridge.command.*:
+    description: All player commands
+    default: false
+    children:
+      opacbridge.command.help: true
+      opacbridge.command.info: true
+      opacbridge.command.claim: true
+      opacbridge.command.unclaim: true
+      opacbridge.command.unclaimall: true
+      opacbridge.command.overview: true
+      opacbridge.command.color: true
+      opacbridge.command.name: true
+      opacbridge.command.history: true
+  opacbridge.admin.*:
+    description: All admin actions
+    default: false
+    children:
+      opacbridge.admin.version: true
+      opacbridge.admin.reload: true
+      opacbridge.admin.status: true
+      opacbridge.admin.storage: true
+      opacbridge.admin.bypass: true
+      opacbridge.admin.server: true
+      opacbridge.admin.impersonate: true
+      opacbridge.admin.history: true
+  opacbridge.*:
+    description: Everything in this plugin
+    default: false
+    children:
+      opacbridge.command.*: true
+      opacbridge.admin.*: true

@@ -1,0 +1,307 @@
+# oGraves - English messages (also used for every client language without its own file)
+#
+# MiniMessage format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags you can use everywhere:
+#   <prefix>     the chat prefix ("Graves » ", name from prefix-name in config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   the shared colour palette
+# Each message can also use its own values, like <owner> or <location>. Keep them; a tag a message
+# doesn't know is reported in the console and the default text is used instead.
+# Keys missing from this file after an update are added automatically, your changes stay.
+
+ograves:
+
+  # Shared with every plugin of the ecosystem
+  common:
+    no-permission: "<prefix><error>You don't have permission to do that."
+    player-only: "<prefix><error>Only players can use this command."
+    player-not-found: "<prefix><error>Player <hl><player></hl> was not found."
+    internal-error: "<prefix><error>Something went wrong. Please tell an admin."
+    reloaded: "<prefix><success>Configuration and language files reloaded."
+    reloaded-with-problems: "<prefix><warn>Reloaded with <hl><count></hl> problems.</warn> Run <command> for details."
+    click-to-run: "<muted>Click to run"
+    click-to-insert: "<muted>Click to insert"
+    help-header: "<prefix><primary>Commands"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · by <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> on <hl><server></hl> · by <hl><authors></hl>"
+    confirm-button: "Confirm"
+    cancel-button: "Cancel"
+    back-button: "Back"
+    close-button: "Close"
+    previous-page: "Previous page"
+    next-page: "Next page"
+
+  # /grave info: what the plugin does
+  about:
+    line-1: "<prefix><primary>Graves</primary>: when you die, your items and experience go into a tombstone where you fell."
+    line-2: "<separator>  • </separator>Right-click it to get everything back, sneak + right-click to pick single items. Share it with /grave trust."
+
+  # Graves in the world
+  grave:
+    created: "<prefix>Your items are in a grave at <hl><location></hl>. It lasts <hl><time></hl>."
+    location: "<coordinates> in <world>"
+    no-room: "<prefix><warn>There was no room for a grave here, so your items dropped."
+    unavailable: "<prefix><warn>Graves are unavailable right now, so your items dropped. Please tell an admin."
+    not-yours: "<prefix><error>This is <hl><owner></hl>'s grave."
+    expired: "<prefix><error>This grave has expired. Its items are kept for the staff."
+    gone: "<prefix><error>That grave doesn't exist anymore."
+    unreadable: "<prefix><error>The items in this grave can't be read. Please tell an admin."
+    too-far: "<prefix><error>You're too far away from the grave."
+    busy: "<prefix><warn>Items from this grave are being handed out right now. Please try again in a moment."
+    break-own: "<prefix><error>Graves can't be broken. Right-click it to get your items back."
+
+  # Getting the items back
+  loot:
+    all: "<prefix><success>You got your items back."
+    all-other: "<prefix><success>You took everything from <hl><owner></hl>'s grave."
+    partly: "<prefix>You got part of your items back. Your inventory is full, so <hl><count></hl> items stay in the grave."
+    inventory-full: "<prefix><error>You don't have enough inventory space."
+
+  # The item menu (sneak + right-click)
+  menu:
+    title: "<owner>'s grave"
+
+  # Floating text above a grave
+  display:
+    text: "<hl><owner></hl><newline><muted><time> left"
+
+  # Engraved on the headstone style when the owner's name is too long (more than 10 characters)
+  tombstone:
+    engraving: "RIP"
+
+  # Sharing a grave
+  trust:
+    added: "<prefix><success><hl><player></hl> can now loot your grave at <hl><location></hl>."
+    removed: "<prefix><success><hl><player></hl> can no longer loot your grave at <hl><location></hl>."
+    received: "<prefix><hl><owner></hl> shared their grave at <hl><location></hl> with you."
+    already: "<prefix><error><hl><player></hl> can already loot this grave."
+    not-trusted: "<prefix><error><hl><player></hl> can't loot this grave anyway."
+    self: "<prefix><error>It's your own grave."
+    no-grave: "<prefix><error>You have no grave to share."
+    nobody-online: "<prefix><error>There is nobody online to share your grave with. Add their name: /grave trust Name"
+    left: "<prefix><error>That player isn't online anymore."
+
+  # Dialogs
+  dialog:
+    share:
+      title: "Share your grave"
+      body: "Let a player take the items from your grave at <hl><location></hl>."
+      player: "Player"
+      confirm: "Share"
+
+  # Messages for grave owners (offline ones are stored in the server language, default-locale)
+  notify:
+    live: "<prefix><message>"
+    offline-header: "<prefix><primary>While you were away"
+    offline-line: "<separator>  • </separator><message>"
+    looted: "<hl><player></hl> took <hl><count></hl> items from your grave at <hl><location></hl>."
+    expiring: "<warn>Your grave at <hl><location></hl> expires in <hl><time></hl>."
+    expired: "<warn>Your grave at <hl><location></hl> expired.</warn> Its items are kept for the staff, ask them to get them back."
+    restored: "Staff gave the items from your grave at <hl><location></hl> to <hl><player></hl>."
+
+  # Grave lists
+  list:
+    header-own: "<prefix><primary>Your graves</primary> <muted>(page <page> of <pages>, <count> in total)"
+    entry-own: "<separator>  • </separator><hl><location></hl> <muted>· <items> items · <time> left · shared with <trusted>"
+    header: "<prefix><primary><title></primary> <muted>(page <page> of <pages>, <count> in total)"
+    header-of: "Graves of <owner>"
+    header-near: "Graves within <radius> blocks"
+    header-expired: "Expired graves"
+    entry: "<separator>  • </separator><id> <hl><owner></hl> <muted>· <location> · <items> items ·</muted> <status>"
+    status-active: "<muted><time> left"
+    status-expired: "<warn>expired"
+    distance: " <muted>(<distance> m)"
+    click-tp: "<muted>Click to teleport"
+    click-info: "<muted>Click for details"
+    empty: "<prefix><muted>No graves found."
+    empty-own: "<prefix><muted>You have no graves."
+
+  # Grave details (/grave inspect)
+  inspect:
+    header: "<prefix><primary>Grave <id>"
+    owner: "<separator>  • </separator>Owner: <hl><owner></hl> <muted>(<uuid>)"
+    location: "<separator>  • </separator>Location: <hl><location></hl>"
+    location-gone: "<separator>  • </separator>Location: <hl><location></hl> <muted>(no tombstone)"
+    created: "<separator>  • </separator>Created: <hl><time></hl>"
+    expires: "<separator>  • </separator>Expires in: <hl><time></hl>"
+    expired: "<separator>  • </separator>Status: <warn>expired</warn> <muted>(<time>)"
+    contents: "<separator>  • </separator>Contents: <hl><items></hl> items · <hl><xp></hl> xp"
+    unreadable: "<separator>  • </separator>Contents: <error>can't be read, see the server log"
+    trusted: "<separator>  • </separator>Shared with: <hl><players></hl>"
+    nobody: "nobody"
+    more-items: "<muted>and <count> more stacks"
+
+  # Loot log (/grave log)
+  log:
+    header: "<prefix><primary>Loot log of <player></primary> <muted>(page <page>)"
+    entry-owner: "<separator>  • </separator><muted><time></muted> <hl><looter></hl> took back <hl><items></hl> items and <hl><xp></hl> xp"
+    entry-trusted: "<separator>  • </separator><muted><time></muted> <hl><looter></hl> took <hl><items></hl> items and <hl><xp></hl> xp from <hl><owner></hl>'s grave"
+    entry-staff: "<separator>  • </separator><muted><time></muted> Staff member <hl><looter></hl> took <hl><items></hl> items and <hl><xp></hl> xp from <hl><owner></hl>'s grave"
+    entry-restore: "<separator>  • </separator><muted><time></muted> Staff restored <hl><items></hl> items and <hl><xp></hl> xp from <hl><owner></hl>'s grave to <hl><looter></hl>"
+    empty: "<prefix><muted>No entries found."
+
+  # All graves of a player, also finished ones (/grave history)
+  history:
+    header: "<prefix><primary>Grave history of <player></primary> <muted>(page <page> of <pages>, <count> in total)"
+    entry: "<separator>  • </separator><id> <hl><location></hl> <muted>· <time> · <items> items ·</muted> <status> <actions>"
+    state-active: "<success>open"
+    state-expired: "<warn>expired"
+    state-looted: "<primary>looted"
+    state-restored: "<primary>restored"
+    state-removed: "<error>removed"
+    finished: "<state> <muted>by <player>, <time>"
+    restore-button: "Restore"
+    click-restore: "<muted>Click to give the items back"
+    empty: "<prefix><muted><player> has no graves."
+    restore-title: "Restore again?"
+    restore-body: "<warn>This grave was already <state> by <hl><player></hl> (<time>). Restoring it gives the <hl><count></hl> items it held at death to <hl><receiver></hl> again."
+    restore-stale: "<prefix><error><hl><owner></hl>'s grave was just given back by someone else. Look again with /grave history."
+    receiver-left: "<prefix><error><hl><player></hl> left before the items arrived. Nothing was given."
+
+  # Feedback for staff commands
+  staff:
+    look-at-grave: "<prefix><error>Look at a grave first (at most 8 blocks away)."
+    unknown-grave: "<prefix><error>No grave found for <hl><id></hl>."
+    world-missing: "<prefix><error>That grave's world isn't loaded."
+    no-tombstone: "<prefix><error>That grave has no tombstone anymore (it expired)."
+    teleported: "<prefix><success>Teleported to <hl><owner></hl>'s grave."
+    owner-offline: "<prefix><error><hl><owner></hl> is offline. Add who gets the items: /grave restore <id> Name"
+    receiver-left: "<prefix><error><hl><player></hl> left before the items arrived. They stay in the grave."
+    restored: "<prefix><success>Gave the items from <hl><owner></hl>'s grave to <hl><player></hl>."
+    restored-to-you: "<prefix><success>You received the items from <hl><owner></hl>'s grave."
+    dropped: "<prefix><warn>Your inventory was full: <hl><count></hl> items dropped at your feet."
+    extended: "<prefix><success><hl><owner></hl>'s grave now lasts <hl><time></hl>."
+    extend-expired: "<prefix><error>Expired graves can't be extended. Use /grave restore to give the items back."
+    remove-title: "Remove grave?"
+    remove-body: "<warn><hl><owner></hl>'s grave at <hl><location></hl> will be removed with its <hl><count></hl> items."
+    removed: "<prefix><success>Removed <hl><owner></hl>'s grave."
+    purge-title: "Remove all graves of <owner>?"
+    purge-body: "<warn>This removes <hl><count></hl> graves of <hl><owner></hl> with <hl><items></hl> items."
+    purged: "<prefix><success>Removed <hl><count></hl> graves of <hl><owner></hl>."
+    cleanup-title: "Delete graves in missing worlds?"
+    cleanup-body: "<warn>This deletes <hl><count></hl> graves in worlds that no longer exist, with their items."
+    cleaned: "<prefix><success>Deleted <hl><count></hl> graves in missing worlds."
+    cleanup-nothing: "<prefix><muted>Nothing to clean up."
+    confirm-console: "<prefix><warn>Repeat the command with <hl>confirm</hl> at the end to go ahead."
+    storage-error: "<prefix><error>The stored data couldn't be read. See the console for details."
+
+  # Command descriptions in the help list
+  description:
+    help: "Shows all commands you can use."
+    info: "Shows what this plugin does."
+    version: "Shows the plugin and server version."
+    reload: "Reloads the configuration and language files."
+    status: "Shows the plugin's status and diagnostics."
+    storage: "Copies all data to another storage type."
+    list: "Shows your graves."
+    trust: "Lets a player loot your grave."
+    untrust: "Stops a player from looting your grave."
+    list-player: "Shows the graves of a player."
+    list-near: "Shows the graves around you."
+    list-expired: "Shows expired graves kept for the staff."
+    inspect: "Shows the details of a grave."
+    tp: "Teleports you to a grave."
+    open: "Opens the items of a grave."
+    restore: "Gives the items of a grave back."
+    extend: "Gives a grave more time."
+    remove: "Deletes a grave and its items."
+    purge: "Deletes all graves of a player."
+    cleanup: "Deletes graves in worlds that no longer exist."
+    log: "Shows who took what from whose grave."
+    history: "Shows all graves of a player, also emptied, restored and removed ones."
+
+  # Storage migration (shared)
+  storage:
+    same-type: "<prefix><error>Source and target storage are the same."
+    not-configured: "<prefix><error><hl><type></hl> is not configured. Fill in its settings in config.yml first."
+    already-running: "<prefix><error>A storage migration is already running."
+    busy: "<prefix><warn>Data is being migrated right now. Please try again in a moment."
+    reconnecting: "<prefix><warn>The storage is reconnecting right now. Please try again in a moment."
+    confirm-title: "Overwrite data?"
+    confirm-body: "<warn><hl><to></hl> already contains <hl><count></hl> records. They will be replaced with the data from <hl><from></hl>."
+    started: "<prefix>Copying data from <hl><from></hl> to <hl><to></hl>…"
+    progress: "<prefix><muted>Copied <hl><done></hl> of <hl><total></hl> records."
+    finished: "<prefix><success>Copied and verified <hl><count></hl> records.</success> <switch>"
+    switch-now: "Switch to <to> now"
+    click-to-switch: "<muted>Click to switch storage and reload"
+    switched: "<prefix><success>Now using <hl><type></hl> storage."
+    failed: "<prefix><error>Migration failed: <reason>.</error> Nothing was changed, still using <hl><from></hl>."
+    unavailable: "<prefix><error>Graves are unavailable right now. Please tell an admin."
+    unknown-type: "<prefix><error><hl><type></hl> is not a storage type. Use yaml, sqlite or mysql."
+    confirm-console: "<prefix><warn>Repeat the command with <hl>confirm</hl> at the end to replace that data."
+
+  # Status command (shared)
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnings: <warnings> · Failed: <failed> · <duration>"
+    check:
+      version: "Version"
+      storage: "Storage"
+      languages: "Language files"
+      config: "Config"
+      dependencies: "Dependencies"
+      logging: "Logging"
+      graves: "Graves loaded"
+      integrity: "Grave integrity"
+    no-problems: "No problems"
+    problems-one: "1 problem"
+    problems: "<count> problems"
+    and-more: "<first> (+<count> more)"
+    version-value: "<version> on <server>"
+    version-untested: "not tested on this server version, tested: <versions>"
+    storage-value: "<type> · schema <schema> · <time>"
+    storage-locked: "locked: <reason>. Fix it, then run /grave reload"
+    storage-unreachable: "no answer: <reason>"
+    storage-timeout: "no answer within <seconds> s"
+    storage-migrating: "a migration is running, changes are paused"
+    storage-slow: "slow, check the database connection"
+    config-invalid: "<setting> = <value>, using <default>"
+    config-unknown: "<setting> is not a setting"
+    config-unreadable: "<file> can't be read, using the defaults"
+    config-newer: "from a newer plugin version (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> added"
+    languages-removed: "<count> removed"
+    languages-invalid: "<count> invalid"
+    languages-unreadable: "can't be read"
+    languages-skipped: "skipped"
+    languages-not-saved: "couldn't be saved"
+    dependencies-none: "None"
+    dependencies-missing: "<names> missing, needed for <type>"
+    dependencies-optional: "<names> missing, only needed to migrate to it"
+    logging-coreprotect: "CoreProtect <version>"
+    logging-off: "CoreProtect turned off (logging.coreprotect)"
+    logging-missing: "CoreProtect not installed"
+    logging-not-used: "CoreProtect <version> not used"
+    logging-api-off: "its API is turned off (api-enabled in CoreProtect's config.yml)"
+    logging-too-old: "API <api>, needs <needed> or newer (CoreProtect 24.0+)"
+    logging-files-on: "log files"
+    logging-files-off: "no log files"
+    logging-history-on: "grave history"
+    logging-history-off: "no grave history"
+    logging-kept-forever: "kept forever"
+    logging-kept-days: "kept <days> days"
+    graves-value: "<active> active · <expired> expired"
+    graves-locked: "not loaded, the storage is locked"
+    integrity-missing-world: "<count> in worlds that no longer exist (/grave cleanup)"
+    integrity-missing-block: "<count> with a missing or changed tombstone (/grave restore)"
+    integrity-unreadable: "<count> with unreadable items"
+    integrity-unknown: "<count> of an unknown kind, skipped"
+    storage-unknown: "Unknown"
+    see-log: "see the server log"
+
+  # Value formatting (shared)
+  format:
+    day: "<value>d"
+    hour: "<value>h"
+    minute: "<value>m"
+    second: "<value>s"
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"

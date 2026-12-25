@@ -1,0 +1,106 @@
+# oRadial - deutsche Texte
+#
+# MiniMessage-Format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags, die überall gehen:
+#   <prefix>     der Chat-Präfix ("Radial » ", Name aus prefix-name in der config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   die gemeinsame Farbpalette
+# Jede Nachricht kann auch eigene Werte nutzen, z. B. <entry> oder <text>. Lass sie drin; ein Tag,
+# den eine Nachricht nicht kennt, wird in der Konsole gemeldet und der Standardtext genutzt.
+# Schlüssel, die nach einem Update fehlen, werden automatisch ergänzt; deine Änderungen bleiben.
+
+oradial:
+
+  common:
+    no-permission: "<prefix><error>Dazu hast du keine Berechtigung."
+    player-only: "<prefix><error>Nur Spieler können diesen Befehl nutzen."
+    player-not-found: "<prefix><error>Spieler <hl><player></hl> wurde nicht gefunden."
+    internal-error: "<prefix><error>Etwas ist schiefgelaufen. Bitte melde das einem Admin."
+    reloaded: "<prefix><success>Konfiguration und Sprachdateien neu geladen."
+    reloaded-with-problems: "<prefix><warn>Neu geladen mit <hl><count></hl> Problemen.</warn> Führe <command> für Details aus."
+    click-to-run: "<muted>Klicken zum Ausführen"
+    click-to-insert: "<muted>Klicken zum Einfügen"
+    help-header: "<prefix><primary>Befehle"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · von <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> auf <hl><server></hl> · von <hl><authors></hl>"
+    confirm-button: "Bestätigen"
+    cancel-button: "Abbrechen"
+    back-button: "Zurück"
+    close-button: "Schließen"
+    previous-page: "Vorherige Seite"
+    next-page: "Nächste Seite"
+
+  about:
+    line-1: "<prefix><primary>Radial</primary>: ein Menü aus Symbolen rund um andere Spieler, das nur du siehst."
+    line-2: "<separator>  • </separator>Schleich und rechtsklick einen Spieler, schau ein Symbol an und wähl es mit Linksklick."
+
+  menu:
+    hint: "<muted>Schau ein Symbol an und klick links · Droptaste zum Schließen"
+    hover: "<hl><entry></hl> <muted>· Linksklick zum Auswählen"
+    empty: "<prefix><muted>Mit diesem Spieler kannst du gerade nichts machen."
+    unavailable: "<prefix><error>Das Menü kann hier nicht angezeigt werden. Versuch es etwas näher noch mal."
+    entry-unavailable: "<prefix><error>Das ist gerade nicht verfügbar."
+
+  entry:
+    message: "Nachricht"
+    copy-name: "Name kopieren"
+    stats: "Statistiken"
+
+  action:
+    suggest: "<prefix>Zum Schreiben klicken: <text>"
+    copy: "<prefix>Zum Kopieren klicken: <text>"
+    click-to-copy: "<muted>Klicken zum Kopieren"
+
+  description:
+    help: "Zeigt alle Befehle, die du nutzen kannst."
+    info: "Zeigt, was dieses Plugin macht."
+    version: "Zeigt die Plugin- und Serverversion."
+    reload: "Lädt die Konfiguration und die Sprachdateien neu."
+    status: "Zeigt Status und Diagnose des Plugins."
+
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnungen: <warnings> · Fehler: <failed> · <duration>"
+    check:
+      version: "Version"
+      languages: "Sprachdateien"
+      config: "Konfiguration"
+      dependencies: "Abhängigkeiten"
+      menu: "Spielermenü"
+    no-problems: "Keine Probleme"
+    problems-one: "1 Problem"
+    problems: "<count> Probleme"
+    and-more: "<first> (+<count> weitere)"
+    version-value: "<version> auf <server>"
+    version-untested: "nicht mit dieser Serverversion getestet, getestet: <versions>"
+    config-invalid: "<setting> = <value>, nutze <default>"
+    config-unknown: "<setting> ist keine Einstellung"
+    config-unreadable: "<file> kann nicht gelesen werden, nutze die Standardwerte"
+    config-newer: "von einer neueren Pluginversion (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> ergänzt"
+    languages-removed: "<count> entfernt"
+    languages-invalid: "<count> ungültig"
+    languages-unreadable: "kann nicht gelesen werden"
+    languages-skipped: "übersprungen"
+    languages-not-saved: "konnte nicht gespeichert werden"
+    dependencies-none: "Keine"
+    dependencies-hidden: "<names> nicht installiert (Einträge ausgeblendet)"
+    menu-value: "<entries> Einträge · <open> offen"
+    menu-empty: "keine Einträge, das Menü kann nicht öffnen (menu.entries in der config.yml)"
+    see-log: "siehe Server-Log"
+
+  format:
+    day: "<value> T."
+    hour: "<value> Std."
+    minute: "<value> Min."
+    second: "<value> Sek."
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"

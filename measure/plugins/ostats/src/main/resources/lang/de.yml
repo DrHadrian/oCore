@@ -1,0 +1,458 @@
+# oStats - Deutsche Texte (für Spieler mit deutscher Spielsprache)
+#
+# MiniMessage-Format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags, die überall funktionieren:
+#   <prefix>     das Chat-Präfix ("Stats » ", Name aus prefix-name in der config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   die gemeinsame Farbpalette
+# Jede Nachricht kann außerdem ihre eigenen Werte nutzen, z. B. <player> oder <time>. Lass sie drin;
+# ein unbekannter Tag wird in der Konsole gemeldet und der Standardtext genutzt.
+# Schlüssel, die nach einem Update fehlen, werden automatisch ergänzt, deine Änderungen bleiben.
+
+ostats:
+
+  # Gemeinsam mit allen Plugins des Netzwerks
+  common:
+    no-permission: "<prefix><error>Dazu hast du keine Berechtigung."
+    player-only: "<prefix><error>Nur Spieler können diesen Befehl nutzen."
+    player-not-found: "<prefix><error>Spieler <hl><player></hl> wurde nicht gefunden."
+    internal-error: "<prefix><error>Etwas ist schiefgelaufen. Bitte melde das einem Admin."
+    reloaded: "<prefix><success>Konfiguration und Sprachdateien neu geladen."
+    reloaded-with-problems: "<prefix><warn>Neu geladen mit <hl><count></hl> Problemen.</warn> Führe <command> für Details aus."
+    click-to-run: "<muted>Klicken zum Ausführen"
+    click-to-insert: "<muted>Klicken zum Einfügen"
+    help-header: "<prefix><primary>Befehle"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · von <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> auf <hl><server></hl> · von <hl><authors></hl>"
+    confirm-button: "Bestätigen"
+    cancel-button: "Abbrechen"
+    back-button: "Zurück"
+    close-button: "Schließen"
+    previous-page: "Vorherige Seite"
+    next-page: "Nächste Seite"
+
+  # /profile info: was das Plugin macht
+  about:
+    line-1: "<prefix><primary>Stats</primary>: zählt, wie lange du spielst (aktive Zeit und AFK-Zeit), und deine Vanilla-Statistiken."
+    line-2: "<separator>  • </separator>Dein Profil öffnest du mit /profile, deine Spielzeit im Chat siehst du mit /profile playtime."
+
+  # /profile playtime
+  playtime:
+    header-own: "<prefix><primary>Deine Spielzeit"
+    header: "<prefix><primary>Spielzeit von <player>"
+    active: "<separator>  • </separator>Aktiv: <hl><time></hl>"
+    afk: "<separator>  • </separator>AFK: <hl><time></hl>"
+    week: "<separator>  • </separator>Diese Woche: <hl><time></hl>"
+    month: "<separator>  • </separator>Diesen Monat: <hl><time></hl>"
+    days: "<separator>  • </separator>Spieltage: <hl><days></hl> · Serie: <hl><streak></hl> · Rekord: <hl><best></hl>"
+    first-seen: "<separator>  • </separator>Zum ersten Mal da: <hl><date></hl>"
+    last-seen: "<separator>  • </separator>Zuletzt online: <hl><date></hl>"
+    online-now: "<separator>  • </separator>Zuletzt online: <hl>gerade online</hl>"
+    no-data: "<prefix><muted>Für <hl><player></hl> gibt es noch keine Stats."
+    no-data-own: "<prefix><muted>Für dich gibt es noch keine Stats. Versuch es gleich noch einmal."
+
+  # /profile inspect (Team)
+  inspect:
+    header: "<prefix><primary><player></primary> <muted>(<uuid>)"
+    playtime: "<separator>  • </separator>Spielzeit: <hl><active></hl> aktiv · <hl><afk></hl> AFK <muted>(<share> AFK)"
+    seen: "<separator>  • </separator>Zum ersten Mal da: <hl><first></hl> · zuletzt online: <hl><last></hl>"
+    online: "gerade online"
+    sessions-header: "<separator>  • </separator>Sitzungen <muted>(Seite <page> von <pages>, insgesamt <count>)"
+    session: "<separator>  • </separator><muted><start>:</muted> <hl><length></hl> online · <hl><active></hl> aktiv · <hl><afk></hl> AFK"
+    no-sessions: "<separator>  • </separator><muted>Noch keine Sitzungen."
+    page-empty: "<separator>  • </separator><muted>Auf dieser Seite steht nichts."
+    boards-on: "<separator>  • </separator>Bestenlisten: <hl>gelistet"
+    boards-off: "<separator>  • </separator>Bestenlisten: <warn>ausgeschlossen</warn> <muted>(<reasons>)"
+    reason-banned: "gebannt"
+    reason-permission: "hat die Berechtigung <permission>"
+    reason-staff: "mit /profile exclude ausgeschlossen"
+    reason-privacy: "hat sie in den Profileinstellungen verlassen"
+
+  # Das Profil (/profile)
+  menu:
+    title-own: "Dein Profil"
+    title: "Profil von <player>"
+    line: "<name>: <hl><value>"
+    of: "<value> von <total>"
+    click-to-open: "Klicken zum Öffnen"
+    first-seen: "Zum ersten Mal da"
+    last-seen: "Zuletzt online"
+    online: "gerade online"
+    all-time: "Insgesamt"
+    week: "Diese Woche"
+    month: "Diesen Monat"
+    visited: "Besucht"
+    entries: "Verschiedene Arten"
+    total: "Insgesamt"
+    nothing-yet: "Hier ist noch nichts."
+    death-causes: "Todesursachen"
+    dimension-visited: "<hl><dimension>"
+    dimension-missing: "<dimension> (noch nicht besucht)"
+    biomes: "Biome"
+    biome-visited: "<hl>Besucht"
+    biome-missing: "Noch nicht besucht"
+    lists: "Alle Vanilla-Statistiken"
+    lists-lore: "Jeder Block, jedes Item und jeder Mob"
+    settings: "Einstellungen"
+    settings-lore: "Entfernungen und deine Privatsphäre"
+    leaderboards: "Bestenlisten"
+    leaderboards-lore: "Die Besten in jeder Statistik"
+    compare: "Vergleichen"
+    compare-lore-own: "Vergleiche dich mit einem anderen Spieler"
+    compare-lore: "Vergleiche dich mit <hl><player>"
+    open-board: "Klicken, um die Bestenliste zu öffnen"
+    fewest-first: "Wenigste zuerst: Spieler mit mindestens <hl><time></hl> aktiver Spielzeit"
+    board-title: "<stat> · <period>"
+    board-entry: "#<rank> <player>"
+    board-empty: "Auf dieser Bestenliste ist noch niemand."
+    loading: "Lädt…"
+    click-profile: "Klicken, um das Profil zu öffnen"
+    shift-compare: "Shift-Klick zum Vergleichen"
+    your-rank: "Dein Platz: #<rank>"
+    not-ranked: "Noch kein Platz"
+    needs-playtime: "Braucht <hl><time></hl> aktive Spielzeit in diesem Zeitraum"
+    rank-private: "Du wirst auf den Bestenlisten nicht gezeigt; nur du siehst das."
+    period: "Zeitraum: <period>"
+    period-lore: "Klicken für: <period>"
+    pick-title: "Vergleichen mit…"
+    pick-lore: "Klicken zum Vergleichen"
+    pick-empty: "Sonst ist niemand online."
+
+  # Seiten des Profils
+  category:
+    playtime: "Spielzeit"
+    combat: "Kampf"
+    mining: "Abbauen & Bauen"
+    travel: "Unterwegs"
+    life: "Leben auf dem Server"
+    exploring: "Erkunden"
+    shops: "Shops"
+
+  # Namen der Statistiken
+  stat:
+    playtime:
+      active: "Aktive Spielzeit"
+      afk: "AFK-Zeit"
+    days:
+      played: "Spieltage"
+      streak: "Serie"
+      best-streak: "Längste Serie"
+    combat:
+      deaths: "Tode"
+      mob-kills: "Getötete Mobs"
+      player-kills: "Getötete Spieler"
+      damage-dealt: "Verursachter Schaden"
+      damage-taken: "Erlittener Schaden"
+      longest-life: "Längstes Leben"
+    mining:
+      blocks: "Abgebaute Blöcke"
+      diamonds: "Abgebautes Diamanterz"
+      ancient-debris: "Abgebauter Antiker Schutt"
+      crafted: "Hergestellte Items"
+      placed: "Platzierte Blöcke"
+    travel:
+      total: "Zurückgelegte Strecke"
+      walk: "Gelaufen"
+      sprint: "Gesprintet"
+      swim: "Geschwommen"
+      boat: "Mit dem Boot"
+      horse: "Zu Pferd"
+      elytra: "Mit den Elytren geflogen"
+      minecart: "Mit der Lore"
+      jumps: "Sprünge"
+    life:
+      fish: "Gefangene Fische"
+      trades: "Handel mit Dorfbewohnern"
+      animals-bred: "Gezüchtete Tiere"
+      sleeps: "Durchgeschlafene Nächte"
+      raids-won: "Gewonnene Überfälle"
+      enchants: "Verzauberte Items"
+    explore:
+      biomes: "Biome"
+      dimensions: "Dimensionen"
+      advancements: "Fortschritte"
+    shops:
+      sales: "Verkäufe"
+      items-sold: "Verkaufte Gegenstände"
+      customers: "Kunden"
+      owned: "Eigene Shops"
+      purchases: "Einkäufe"
+      items-bought: "Gekaufte Gegenstände"
+
+  # Meilensteine und Gemeinschaftsziele (Aktionsleiste: kein Präfix)
+  milestone:
+    name: "<stat>: <value>"
+    reached-own: "<primary>Meilenstein erreicht:</primary> <hl><milestone>"
+    reached-own-more: "<primary>Meilensteine erreicht:</primary> <hl><milestone></hl> <muted>und <count> weitere"
+    reached: "<hl><player></hl> hat <hl><milestone></hl> erreicht"
+    community: "<primary>Gemeinschaftsziel erreicht:</primary> <hl><goal>"
+    reached-on: "Erreicht am <hl><date>"
+    reached-earlier: "Schon früher erreicht"
+    progress: "<hl><value></hl> von <hl><total>"
+    everyone: "Wird allen gezeigt"
+    button: "Meilensteine"
+    button-lore: "Erreicht: <hl><count></hl> von <hl><total>"
+    community-button: "Gemeinschaftsziele"
+    community-button-lore: "Was der ganze Server gemeinsam erreicht"
+    community-progress: "Der Server: <hl><value></hl> von <hl><total>"
+    community-pending: "Wird alle paar Minuten gezählt"
+
+  # Vergleich mit einem anderen Spieler. better/worse: du bist besser oder schlechter; more/less: neutrale Werte (AFK-Zeit, Sprünge)
+  compare:
+    title: "Du vs. <player>"
+    you: "Du: <hl><value></hl> <arrow>"
+    other: "<player>: <hl><value>"
+    causes-header: "Du · <player>"
+    cause: "<name>: <hl><you></hl> <arrow><separator> · </separator><hl><other>"
+    better: "<success>▲"
+    worse: "<error>▼"
+    more: "▲"
+    less: "▼"
+    same: "="
+
+  # Privatsphäre-Schalter in den Profileinstellungen
+  privacy:
+    hide-profile: "Profil verbergen"
+    hide-profile-lore: "Andere können dein Profil nicht öffnen, deine Spielzeit nicht sehen und sich nicht mit dir vergleichen."
+    hide-tops: "Bestenlisten verlassen"
+    hide-tops-lore: "Du erscheinst auf keiner Bestenliste; deinen eigenen Platz siehst du weiterhin."
+    no-compare: "Nicht vergleichbar"
+    no-compare-lore: "Andere können sich nicht mit dir vergleichen."
+    hide-website: "Auf der Website verbergen"
+    hide-website-lore: "Du wirst aus den Statistiken herausgelassen, die der Server mit seiner Website teilt."
+    hide-shops: "Shop-Statistiken verbergen"
+    hide-shops-lore: "Andere sehen deine Shop-Statistiken nicht, und du bist in keiner Shop-Bestenliste."
+    state-on: "an"
+    state-off: "aus"
+    now: "Jetzt: <hl><state>"
+    click-on: "Klicken zum Einschalten"
+    click-off: "Klicken zum Ausschalten"
+    locked: "Vom Server festgelegt"
+    profile-hidden: "<prefix><error><hl><player></hl> hält das eigene Profil privat."
+    not-comparable: "<prefix><error><hl><player></hl> möchte nicht verglichen werden."
+    compare-self: "<prefix><error>Du kannst dich nicht mit dir selbst vergleichen."
+
+  # /profile top im Chat (die Konsole; Spieler bekommen die GUI)
+  top:
+    header: "<prefix><primary><stat></primary> <separator>·</separator> <period>"
+    line: "<separator>  • </separator>#<rank> <hl><player></hl>: <hl><value>"
+    empty: "<separator>  • </separator><muted>Auf dieser Bestenliste ist noch niemand."
+    unknown-stat: "<prefix><error>Für <hl><stat></hl> gibt es keine Bestenliste."
+    all-time-only: "<prefix><error>Für <hl><stat></hl> gibt es nur eine Bestenliste für alle Zeit."
+
+  # /profile exclude und include
+  exclude:
+    excluded: "<prefix><success><hl><player></hl> ist jetzt von den Bestenlisten ausgeschlossen."
+    included: "<prefix><success><hl><player></hl> ist wieder auf den Bestenlisten."
+    already-excluded: "<prefix><warn><hl><player></hl> ist bereits von den Bestenlisten ausgeschlossen."
+    not-excluded: "<prefix><warn><hl><player></hl> ist nicht vom Team ausgeschlossen."
+    try-again: "<prefix><warn>Die Daten dieses Spielers werden noch geladen. Bitte versuche es gleich noch einmal."
+
+  # /profile link und unlink: auf der Website anmelden
+  website:
+    not-set-up: "<prefix><error>Die Website ist auf diesem Server nicht eingerichtet."
+    wait: "<prefix><warn>Du hast gerade einen Link bekommen. Bitte warte kurz, bevor du einen neuen anforderst."
+    link: "<prefix><success>Dein Anmeldelink:</success> <link> <muted>(<minutes> Minuten gültig, funktioniert einmal, nur für dich: gib ihn nicht weiter)"
+    link-button: "Website öffnen"
+    link-hover: "<muted>Klicken, um dich auf der Website anzumelden"
+    unlinked: "<prefix><success>Dein Konto ist getrennt: Die Website hat dich überall abgemeldet."
+    not-linked: "<prefix><warn>Dein Konto ist nicht mit der Website verbunden."
+    loading: "<prefix><warn>Deine Daten werden noch geladen. Bitte versuche es gleich noch einmal."
+
+  # Team-Werkzeuge: set, reset, remove, import, export
+  admin:
+    unknown-stat: "<prefix><error><hl><stat></hl> kann nicht gesetzt werden. Nutze einen Statistiknamen wie combat.deaths."
+    confirm-console: "<prefix><warn>Wiederhole den Befehl mit <hl>confirm</hl> am Ende, um das zu tun."
+    failed: "<prefix><error>Das hat nicht geklappt: <reason>. Es wurde nichts geändert."
+    set-title: "<stat> ändern?"
+    set-body: "<warn><stat> von <hl><player></hl> wird <hl><value></hl>. Der Verlauf dieser Woche und dieses Monats wird gelöscht, Meilensteine darüber werden zurückgenommen."
+    set: "<prefix><success><stat> von <hl><player></hl> ist jetzt <hl><value></hl>.</success> <muted>(vorher <old>)"
+    set-milestones: "<prefix><success><stat> von <hl><player></hl> ist jetzt <hl><value></hl>.</success> <muted>(vorher <old>; <count> Meilensteine zurückgenommen)"
+    reset-title: "<player> zurücksetzen?"
+    reset-body: "<warn>Alle Statistiken, der Verlauf, das Sitzungsprotokoll und die Meilensteine von <hl><player></hl> werden gelöscht, und das Datum des ersten Beitritts wird heute. Einstellungen bleiben. Eine Kopie wird in plugins/oStats/removed/ aufbewahrt."
+    reset: "<prefix><success><hl><player></hl> wurde zurückgesetzt.</success> <muted>Eine Kopie liegt in <file>."
+    remove-title: "<player> entfernen?"
+    remove-body: "<warn>Alles, was oStats über <hl><player></hl> weiß, wird gelöscht. Ist der Spieler online, wird ab jetzt neu gezählt. Eine Kopie wird in plugins/oStats/removed/ aufbewahrt."
+    removed: "<prefix><success><hl><player></hl> wurde entfernt.</success> <muted>Eine Kopie liegt in <file>."
+    import-none: "<prefix>Alle Spieler, die der Server kennt, sind schon in oStats."
+    imported: "<prefix><success><hl><count></hl> Spieler importiert."
+    exporting: "<prefix>Exportiere die Statistiken aller Spieler…"
+    exported: "<prefix><success><hl><count></hl> Spieler nach <hl><file></hl> exportiert."
+    exporting-json: "<prefix>Die JSON-Dateien für die Website werden geschrieben…"
+    exported-json: "<prefix><success>Die JSON-Dateien für die Website liegen in <hl><folder></hl>."
+
+  # Werte der PlaceholderAPI-Platzhalter (reiner Text)
+  placeholder:
+    milestones: "<count>/<total>"
+
+  # Todesursachen
+  cause:
+    player: "Spieler"
+    mob: "Mobs"
+    fall: "Fallen"
+    fire: "Feuer und Lava"
+    drowning: "Ertrinken"
+    explosion: "Explosionen"
+    void: "Die Leere"
+    starvation: "Verhungern"
+    suffocation: "Ersticken"
+    freezing: "Erfrieren"
+    magic: "Magie und Wither"
+    lightning: "Blitz"
+    other: "Sonstiges"
+
+  # Die vollständigen Vanilla-Listen
+  list:
+    mined: "Abgebaut"
+    crafted: "Hergestellt"
+    used: "Benutzt"
+    broken: "Verbraucht"
+    picked-up: "Aufgehoben"
+    dropped: "Fallen gelassen"
+    killed: "Getötet"
+    killed-by: "Getötet von"
+    earned: "Eingenommen"
+    spent: "Ausgegeben"
+
+  dimension:
+    normal: "Overworld"
+    nether: "Nether"
+    the_end: "The End"
+
+  # Persönliche Einstellungen im Profil
+  settings:
+    distance: "Strecken"
+    current: "Angezeigt in"
+    unit-km: "Kilometern"
+    unit-blocks: "Blöcken"
+    click-to-switch: "Klicken, um sie in <unit> anzuzeigen"
+
+  # Einheiten
+  unit:
+    km: "<value> km"
+    m: "<value> m"
+    blocks: "<value> Blöcke"
+    hearts: "<value> Herzen"
+
+  # Beschreibungen der Befehle in /profile help
+  description:
+    profile: "Öffnet dein Profil."
+    profile-others: "Öffnet das Profil eines Spielers."
+    help: "Zeigt alle Befehle, die du nutzen kannst."
+    info: "Zeigt, was dieses Plugin macht."
+    version: "Zeigt die Plugin- und Serverversion."
+    reload: "Lädt die Konfiguration und die Sprachdateien neu."
+    status: "Zeigt Status und Diagnose des Plugins."
+    storage: "Kopiert alle Daten in einen anderen Speichertyp."
+    playtime: "Zeigt deine Spielzeit."
+    playtime-others: "Zeigt die Spielzeit eines Spielers."
+    top: "Öffnet eine Bestenliste."
+    compare: "Vergleicht dich mit einem anderen Spieler."
+    link: "Meldet dich auf der Website an, um dort deine Einstellungen zu ändern."
+    unlink: "Meldet dich überall auf der Website ab."
+    exclude: "Schließt einen Spieler von den Bestenlisten aus."
+    include: "Nimmt einen Spieler wieder in die Bestenlisten auf."
+    set: "Setzt eine Statistik eines Spielers."
+    reset: "Setzt eine Statistik eines Spielers oder den ganzen Spieler zurück."
+    remove: "Löscht alles über einen Spieler."
+    import: "Fügt die Spieler hinzu, die der Server kennt."
+    export: "Schreibt die Statistiken aller Spieler in eine CSV-Datei."
+    export-json: "Schreibt die JSON-Dateien für die Website sofort."
+    inspect: "Zeigt die Details und Sitzungen eines Spielers."
+
+  # Speichermigration (gemeinsam)
+  storage:
+    same-type: "<prefix><error>Quell- und Zielspeicher sind gleich."
+    not-configured: "<prefix><error><hl><type></hl> ist nicht eingerichtet. Trage zuerst die Einstellungen in der config.yml ein."
+    already-running: "<prefix><error>Es läuft bereits eine Speichermigration."
+    busy: "<prefix><warn>Die Daten werden gerade migriert. Bitte versuche es gleich noch einmal."
+    reconnecting: "<prefix><warn>Der Speicher verbindet sich gerade neu. Bitte versuche es gleich noch einmal."
+    confirm-title: "Daten überschreiben?"
+    confirm-body: "<warn><hl><to></hl> enthält bereits <hl><count></hl> Einträge. Sie werden durch die Daten aus <hl><from></hl> ersetzt."
+    started: "<prefix>Kopiere Daten von <hl><from></hl> nach <hl><to></hl>…"
+    progress: "<prefix><muted><hl><done></hl> von <hl><total></hl> Einträgen kopiert."
+    finished: "<prefix><success><hl><count></hl> Einträge kopiert und geprüft.</success> <switch>"
+    switch-now: "Jetzt zu <to> wechseln"
+    click-to-switch: "<muted>Klicken, um den Speicher zu wechseln und neu zu laden"
+    switched: "<prefix><success>Jetzt wird <hl><type></hl> als Speicher genutzt."
+    failed: "<prefix><error>Migration fehlgeschlagen: <reason>.</error> Es wurde nichts geändert, weiterhin wird <hl><from></hl> genutzt."
+    unavailable: "<prefix><error>Stats sind gerade nicht verfügbar. Bitte melde das einem Admin."
+    unknown-type: "<prefix><error><hl><type></hl> ist kein Speichertyp. Nutze yaml, sqlite oder mysql."
+    confirm-console: "<prefix><warn>Wiederhole den Befehl mit <hl>confirm</hl> am Ende, um diese Daten zu ersetzen."
+
+  # Status-Befehl (gemeinsam)
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnungen: <warnings> · Fehler: <failed> · <duration>"
+    check:
+      version: "Version"
+      storage: "Speicher"
+      languages: "Sprachdateien"
+      config: "Konfiguration"
+      dependencies: "Abhängigkeiten"
+      tracking: "Zählung"
+      players: "Bekannte Spieler"
+      milestones: "Meilensteine"
+      integrations: "Integrationen"
+      website: "Website"
+    no-problems: "Keine Probleme"
+    problems-one: "1 Problem"
+    problems: "<count> Probleme"
+    and-more: "<first> (+<count> weitere)"
+    version-value: "<version> auf <server>"
+    version-untested: "nicht mit dieser Serverversion getestet, getestet: <versions>"
+    storage-value: "<type> · Schema <schema> · <time>"
+    storage-locked: "gesperrt: <reason>. Behebe das und führe dann /profile reload aus"
+    storage-unreachable: "keine Antwort: <reason>"
+    storage-timeout: "keine Antwort innerhalb von <seconds> s"
+    storage-migrating: "eine Migration läuft, Änderungen sind pausiert"
+    storage-slow: "langsam, prüfe die Datenbankverbindung"
+    config-invalid: "<setting> = <value>, nutze <default>"
+    config-unknown: "<setting> ist keine Einstellung"
+    config-unreadable: "<file> ist nicht lesbar, nutze die Standardwerte"
+    config-newer: "von einer neueren Plugin-Version (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> ergänzt"
+    languages-removed: "<count> entfernt"
+    languages-invalid: "<count> ungültig"
+    languages-unreadable: "nicht lesbar"
+    languages-skipped: "übersprungen"
+    languages-not-saved: "nicht gespeichert"
+    dependencies-none: "Keine"
+    dependencies-missing: "<names> fehlt, wird für <type> gebraucht"
+    dependencies-optional: "<names> fehlt, nur für eine Migration dorthin nötig"
+    tracking-value: "<online> online · <waiting> warten aufs Speichern"
+    tracking-save-failed: "die letzten <count> Speicherungen sind fehlgeschlagen: <reason>"
+    tracking-paused: "Speichern ist pausiert, bis der Speicher verfügbar ist; die Zeit wird weiter gezählt"
+    milestones-value: "<milestones> Meilensteine · <goals> Gemeinschaftsziele"
+    milestones-off: "ausgeschaltet"
+    players-yaml: "YAML wird ab <max> Spielern langsam, nutze besser SQLite (/profile storage migrate yaml sqlite)"
+    storage-unknown: "Unbekannt"
+    see-log: "siehe Server-Log"
+    integrations-none: "Keine"
+    integrations-importing: "oShops (Verkaufslog wird importiert…)"
+    integrations-oshops: "oShops ist installiert, aber die Version passt nicht zu diesem oStats: aktualisiere das ältere, Shop-Statistiken sind aus"
+    website-off: "aus"
+    website-not-set-up: "nicht eingerichtet"
+    website-no-url: "trage website.url in die config.yml ein und führe /profile reload aus"
+    website-no-secret: "website.secret braucht mindestens 32 Zeichen"
+    website-value: "<host>"
+    website-connecting: "<host> · verbinde…"
+    website-waiting: "<host> · <count> Spieler warten aufs Senden"
+    website-failing: "<reason>"
+
+  # Formatierung von Werten (gemeinsam)
+  format:
+    day: "<value> T."
+    hour: "<value> Std."
+    minute: "<value> Min."
+    second: "<value> Sek."
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"

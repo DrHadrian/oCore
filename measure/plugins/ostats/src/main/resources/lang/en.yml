@@ -1,0 +1,458 @@
+# oStats - English messages (also used for every client language without its own file)
+#
+# MiniMessage format: https://docs.papermc.io/adventure/minimessage/format/
+# Tags you can use everywhere:
+#   <prefix>     the chat prefix ("Stats » ", name from prefix-name in config.yml)
+#   <primary> <separator> <hl> <success> <error> <warn> <muted>   the shared colour palette
+# Each message can also use its own values, like <player> or <time>. Keep them; a tag a message
+# doesn't know is reported in the console and the default text is used instead.
+# Keys missing from this file after an update are added automatically, your changes stay.
+
+ostats:
+
+  # Shared with every plugin of the ecosystem
+  common:
+    no-permission: "<prefix><error>You don't have permission to do that."
+    player-only: "<prefix><error>Only players can use this command."
+    player-not-found: "<prefix><error>Player <hl><player></hl> was not found."
+    internal-error: "<prefix><error>Something went wrong. Please tell an admin."
+    reloaded: "<prefix><success>Configuration and language files reloaded."
+    reloaded-with-problems: "<prefix><warn>Reloaded with <hl><count></hl> problems.</warn> Run <command> for details."
+    click-to-run: "<muted>Click to run"
+    click-to-insert: "<muted>Click to insert"
+    help-header: "<prefix><primary>Commands"
+    help-line: "<separator>  • </separator><command> <muted>– <description>"
+    info-footer: "<muted>Version <version> · by <authors>"
+    version: "<prefix><primary><plugin></primary> <hl><version></hl> on <hl><server></hl> · by <hl><authors></hl>"
+    confirm-button: "Confirm"
+    cancel-button: "Cancel"
+    back-button: "Back"
+    close-button: "Close"
+    previous-page: "Previous page"
+    next-page: "Next page"
+
+  # /profile info: what the plugin does
+  about:
+    line-1: "<prefix><primary>Stats</primary>: keeps track of how long you play (active and AFK time) and of your vanilla stats."
+    line-2: "<separator>  • </separator>Open your profile with /profile, or see your playtime in chat with /profile playtime."
+
+  # /profile playtime
+  playtime:
+    header-own: "<prefix><primary>Your playtime"
+    header: "<prefix><primary>Playtime of <player>"
+    active: "<separator>  • </separator>Active: <hl><time></hl>"
+    afk: "<separator>  • </separator>AFK: <hl><time></hl>"
+    week: "<separator>  • </separator>This week: <hl><time></hl>"
+    month: "<separator>  • </separator>This month: <hl><time></hl>"
+    days: "<separator>  • </separator>Days played: <hl><days></hl> · streak: <hl><streak></hl> · best: <hl><best></hl>"
+    first-seen: "<separator>  • </separator>First joined: <hl><date></hl>"
+    last-seen: "<separator>  • </separator>Last seen: <hl><date></hl>"
+    online-now: "<separator>  • </separator>Last seen: <hl>online now</hl>"
+    no-data: "<prefix><muted>There are no stats for <hl><player></hl> yet."
+    no-data-own: "<prefix><muted>There are no stats for you yet. Try again in a moment."
+
+  # /profile inspect (staff)
+  inspect:
+    header: "<prefix><primary><player></primary> <muted>(<uuid>)"
+    playtime: "<separator>  • </separator>Playtime: <hl><active></hl> active · <hl><afk></hl> AFK <muted>(<share> AFK)"
+    seen: "<separator>  • </separator>First joined: <hl><first></hl> · last seen: <hl><last></hl>"
+    online: "online now"
+    sessions-header: "<separator>  • </separator>Sessions <muted>(page <page> of <pages>, <count> in total)"
+    session: "<separator>  • </separator><muted><start>:</muted> <hl><length></hl> online · <hl><active></hl> active · <hl><afk></hl> AFK"
+    no-sessions: "<separator>  • </separator><muted>No sessions yet."
+    page-empty: "<separator>  • </separator><muted>There is nothing on this page."
+    boards-on: "<separator>  • </separator>Leaderboards: <hl>ranked"
+    boards-off: "<separator>  • </separator>Leaderboards: <warn>left out</warn> <muted>(<reasons>)"
+    reason-banned: "banned"
+    reason-permission: "has the permission <permission>"
+    reason-staff: "excluded with /profile exclude"
+    reason-privacy: "chose to leave them in the profile settings"
+
+  # The profile GUI (/profile)
+  menu:
+    title-own: "Your profile"
+    title: "Profile of <player>"
+    line: "<name>: <hl><value>"
+    of: "<value> of <total>"
+    click-to-open: "Click to open"
+    first-seen: "First joined"
+    last-seen: "Last seen"
+    online: "online now"
+    all-time: "All time"
+    week: "This week"
+    month: "This month"
+    visited: "Visited"
+    entries: "Different kinds"
+    total: "Total"
+    nothing-yet: "Nothing here yet."
+    death-causes: "Death causes"
+    dimension-visited: "<hl><dimension>"
+    dimension-missing: "<dimension> (not visited yet)"
+    biomes: "Biomes"
+    biome-visited: "<hl>Visited"
+    biome-missing: "Not visited yet"
+    lists: "All vanilla stats"
+    lists-lore: "Every block, item and mob"
+    settings: "Settings"
+    settings-lore: "Distances and your privacy"
+    leaderboards: "Leaderboards"
+    leaderboards-lore: "The best players in every stat"
+    compare: "Compare"
+    compare-lore-own: "Compare yourself with another player"
+    compare-lore: "Compare yourself with <hl><player>"
+    open-board: "Click to open the leaderboard"
+    fewest-first: "Fewest first: players with at least <hl><time></hl> of active playtime"
+    board-title: "<stat> · <period>"
+    board-entry: "#<rank> <player>"
+    board-empty: "Nobody is on this board yet."
+    loading: "Loading…"
+    click-profile: "Click to open the profile"
+    shift-compare: "Shift-click to compare"
+    your-rank: "Your rank: #<rank>"
+    not-ranked: "Not ranked yet"
+    needs-playtime: "Needs <hl><time></hl> of active playtime in this period"
+    rank-private: "You aren't shown on the boards; only you see this."
+    period: "Period: <period>"
+    period-lore: "Click for: <period>"
+    pick-title: "Compare with…"
+    pick-lore: "Click to compare"
+    pick-empty: "Nobody else is online."
+
+  # Pages of the profile
+  category:
+    playtime: "Playtime"
+    combat: "Combat"
+    mining: "Mining & building"
+    travel: "Travel"
+    life: "Life on the server"
+    exploring: "Exploring"
+    shops: "Shops"
+
+  # Stat names
+  stat:
+    playtime:
+      active: "Active playtime"
+      afk: "AFK time"
+    days:
+      played: "Days played"
+      streak: "Streak"
+      best-streak: "Best streak"
+    combat:
+      deaths: "Deaths"
+      mob-kills: "Mobs killed"
+      player-kills: "Players killed"
+      damage-dealt: "Damage dealt"
+      damage-taken: "Damage taken"
+      longest-life: "Longest life"
+    mining:
+      blocks: "Blocks mined"
+      diamonds: "Diamond ore mined"
+      ancient-debris: "Ancient debris mined"
+      crafted: "Items crafted"
+      placed: "Blocks placed"
+    travel:
+      total: "Distance travelled"
+      walk: "Walked"
+      sprint: "Sprinted"
+      swim: "Swum"
+      boat: "By boat"
+      horse: "On horseback"
+      elytra: "Flown with elytra"
+      minecart: "By minecart"
+      jumps: "Jumps"
+    life:
+      fish: "Fish caught"
+      trades: "Villager trades"
+      animals-bred: "Animals bred"
+      sleeps: "Nights slept"
+      raids-won: "Raids won"
+      enchants: "Items enchanted"
+    explore:
+      biomes: "Biomes"
+      dimensions: "Dimensions"
+      advancements: "Advancements"
+    shops:
+      sales: "Sales"
+      items-sold: "Items sold"
+      customers: "Customers"
+      owned: "Shops owned"
+      purchases: "Purchases"
+      items-bought: "Items bought"
+
+  # Milestones and community goals (action bar: no prefix)
+  milestone:
+    name: "<stat>: <value>"
+    reached-own: "<primary>Milestone reached:</primary> <hl><milestone>"
+    reached-own-more: "<primary>Milestones reached:</primary> <hl><milestone></hl> <muted>and <count> more"
+    reached: "<hl><player></hl> reached <hl><milestone>"
+    community: "<primary>Community goal reached:</primary> <hl><goal>"
+    reached-on: "Reached on <hl><date>"
+    reached-earlier: "Reached earlier"
+    progress: "<hl><value></hl> of <hl><total>"
+    everyone: "Shown to everyone"
+    button: "Milestones"
+    button-lore: "Reached: <hl><count></hl> of <hl><total>"
+    community-button: "Community goals"
+    community-button-lore: "What the whole server reaches together"
+    community-progress: "The server: <hl><value></hl> of <hl><total>"
+    community-pending: "Counted every few minutes"
+
+  # Comparing with another player. better/worse: you're better or worse; more/less: neutral stats (AFK time, jumps)
+  compare:
+    title: "You vs. <player>"
+    you: "You: <hl><value></hl> <arrow>"
+    other: "<player>: <hl><value>"
+    causes-header: "You · <player>"
+    cause: "<name>: <hl><you></hl> <arrow><separator> · </separator><hl><other>"
+    better: "<success>▲"
+    worse: "<error>▼"
+    more: "▲"
+    less: "▼"
+    same: "="
+
+  # Privacy switches in the profile settings
+  privacy:
+    hide-profile: "Hide my profile"
+    hide-profile-lore: "Others can't open your profile, see your playtime or compare with you."
+    hide-tops: "Leave the leaderboards"
+    hide-tops-lore: "You don't appear on any leaderboard; you still see your own rank."
+    no-compare: "Not comparable"
+    no-compare-lore: "Others can't compare themselves with you."
+    hide-website: "Hide from the website"
+    hide-website-lore: "You are left out of the stats the server shares with its website."
+    hide-shops: "Hide my shop stats"
+    hide-shops-lore: "Others don't see your shop stats, and you're left out of the shop leaderboards."
+    state-on: "on"
+    state-off: "off"
+    now: "Now: <hl><state>"
+    click-on: "Click to switch it on"
+    click-off: "Click to switch it off"
+    locked: "Set by the server"
+    profile-hidden: "<prefix><error><hl><player></hl> keeps their profile private."
+    not-comparable: "<prefix><error><hl><player></hl> doesn't want to be compared."
+    compare-self: "<prefix><error>You can't compare yourself with yourself."
+
+  # /profile top in chat (the console; players get the GUI)
+  top:
+    header: "<prefix><primary><stat></primary> <separator>·</separator> <period>"
+    line: "<separator>  • </separator>#<rank> <hl><player></hl>: <hl><value>"
+    empty: "<separator>  • </separator><muted>Nobody is on this board yet."
+    unknown-stat: "<prefix><error><hl><stat></hl> has no leaderboard."
+    all-time-only: "<prefix><error><hl><stat></hl> only has an all-time leaderboard."
+
+  # /profile exclude and include
+  exclude:
+    excluded: "<prefix><success><hl><player></hl> is left out of the leaderboards now."
+    included: "<prefix><success><hl><player></hl> is on the leaderboards again."
+    already-excluded: "<prefix><warn><hl><player></hl> is already left out of the leaderboards."
+    not-excluded: "<prefix><warn><hl><player></hl> isn't excluded by staff."
+    try-again: "<prefix><warn>That player's data is still loading. Please try again in a moment."
+
+  # /profile link and unlink: logging in to the website
+  website:
+    not-set-up: "<prefix><error>The website isn't set up on this server."
+    wait: "<prefix><warn>You just got a link. Please wait a moment before asking for another one."
+    link: "<prefix><success>Your login link:</success> <link> <muted>(valid for <minutes> minutes, works once, only for you: don't share it)"
+    link-button: "Open the website"
+    link-hover: "<muted>Click to log in to the website as you"
+    unlinked: "<prefix><success>Your account is unlinked: the website logged you out everywhere."
+    not-linked: "<prefix><warn>Your account isn't linked with the website."
+    loading: "<prefix><warn>Your data is still loading. Please try again in a moment."
+
+  # Staff tools: set, reset, remove, import, export
+  admin:
+    unknown-stat: "<prefix><error><hl><stat></hl> can't be set. Use a stat name like combat.deaths."
+    confirm-console: "<prefix><warn>Repeat the command with <hl>confirm</hl> at the end to do that."
+    failed: "<prefix><error>That didn't work: <reason>. Nothing was changed."
+    set-title: "Change <stat>?"
+    set-body: "<warn><stat> of <hl><player></hl> becomes <hl><value></hl>. Its week and month history is cleared, and milestones above it are taken back."
+    set: "<prefix><success><stat> of <hl><player></hl> is now <hl><value></hl>.</success> <muted>(was <old>)"
+    set-milestones: "<prefix><success><stat> of <hl><player></hl> is now <hl><value></hl>.</success> <muted>(was <old>; <count> milestones taken back)"
+    reset-title: "Reset <player>?"
+    reset-body: "<warn>Every stat, the history, the session log and the milestones of <hl><player></hl> are deleted, and their first joined date becomes today. Settings stay. A copy is kept in plugins/oStats/removed/."
+    reset: "<prefix><success><hl><player></hl> was reset.</success> <muted>A copy is in <file>."
+    remove-title: "Remove <player>?"
+    remove-body: "<warn>Everything oStats knows about <hl><player></hl> is deleted. If they are online, counting starts again from now. A copy is kept in plugins/oStats/removed/."
+    removed: "<prefix><success><hl><player></hl> was removed.</success> <muted>A copy is in <file>."
+    import-none: "<prefix>Every player the server knows is already in oStats."
+    imported: "<prefix><success>Imported <hl><count></hl> players."
+    exporting: "<prefix>Exporting the stats of every player…"
+    exported: "<prefix><success>Exported <hl><count></hl> players to <hl><file></hl>."
+    exporting-json: "<prefix>Writing the JSON files for the website…"
+    exported-json: "<prefix><success>The JSON files for the website are in <hl><folder></hl>."
+
+  # Values of the PlaceholderAPI placeholders (plain text)
+  placeholder:
+    milestones: "<count>/<total>"
+
+  # Death causes
+  cause:
+    player: "Players"
+    mob: "Mobs"
+    fall: "Falling"
+    fire: "Fire and lava"
+    drowning: "Drowning"
+    explosion: "Explosions"
+    void: "The void"
+    starvation: "Starving"
+    suffocation: "Suffocating"
+    freezing: "Freezing"
+    magic: "Magic and wither"
+    lightning: "Lightning"
+    other: "Other"
+
+  # The full vanilla lists
+  list:
+    mined: "Mined"
+    crafted: "Crafted"
+    used: "Used"
+    broken: "Used up"
+    picked-up: "Picked up"
+    dropped: "Dropped"
+    killed: "Killed"
+    killed-by: "Killed by"
+    earned: "Earned"
+    spent: "Spent"
+
+  dimension:
+    normal: "Overworld"
+    nether: "Nether"
+    the_end: "The End"
+
+  # Personal settings in the profile
+  settings:
+    distance: "Distances"
+    current: "Shown in"
+    unit-km: "kilometres"
+    unit-blocks: "blocks"
+    click-to-switch: "Click to show them in <unit>"
+
+  # Units
+  unit:
+    km: "<value> km"
+    m: "<value> m"
+    blocks: "<value> blocks"
+    hearts: "<value> hearts"
+
+  # Command descriptions in /profile help
+  description:
+    profile: "Opens your profile."
+    profile-others: "Opens the profile of a player."
+    help: "Shows all commands you can use."
+    info: "Shows what this plugin does."
+    version: "Shows the plugin and server version."
+    reload: "Reloads the configuration and language files."
+    status: "Shows the plugin's status and diagnostics."
+    storage: "Copies all data to another storage type."
+    playtime: "Shows your playtime."
+    playtime-others: "Shows the playtime of a player."
+    top: "Opens a leaderboard."
+    compare: "Compares you with another player."
+    link: "Logs you in to the website, to change your settings there."
+    unlink: "Logs you out of the website everywhere."
+    exclude: "Leaves a player out of the leaderboards."
+    include: "Takes a player back onto the leaderboards."
+    set: "Sets a stat of a player."
+    reset: "Resets a stat of a player, or the whole player."
+    remove: "Deletes everything about a player."
+    import: "Adds the players the server knows."
+    export: "Writes every player's stats to a CSV file."
+    export-json: "Writes the JSON files for the website now."
+    inspect: "Shows a player's details and sessions."
+
+  # Storage migration (shared)
+  storage:
+    same-type: "<prefix><error>Source and target storage are the same."
+    not-configured: "<prefix><error><hl><type></hl> is not configured. Fill in its settings in config.yml first."
+    already-running: "<prefix><error>A storage migration is already running."
+    busy: "<prefix><warn>Data is being migrated right now. Please try again in a moment."
+    reconnecting: "<prefix><warn>The storage is reconnecting right now. Please try again in a moment."
+    confirm-title: "Overwrite data?"
+    confirm-body: "<warn><hl><to></hl> already contains <hl><count></hl> records. They will be replaced with the data from <hl><from></hl>."
+    started: "<prefix>Copying data from <hl><from></hl> to <hl><to></hl>…"
+    progress: "<prefix><muted>Copied <hl><done></hl> of <hl><total></hl> records."
+    finished: "<prefix><success>Copied and verified <hl><count></hl> records.</success> <switch>"
+    switch-now: "Switch to <to> now"
+    click-to-switch: "<muted>Click to switch storage and reload"
+    switched: "<prefix><success>Now using <hl><type></hl> storage."
+    failed: "<prefix><error>Migration failed: <reason>.</error> Nothing was changed, still using <hl><from></hl>."
+    unavailable: "<prefix><error>Stats are unavailable right now. Please tell an admin."
+    unknown-type: "<prefix><error><hl><type></hl> is not a storage type. Use yaml, sqlite or mysql."
+    confirm-console: "<prefix><warn>Repeat the command with <hl>confirm</hl> at the end to replace that data."
+
+  # Status command (shared)
+  status:
+    header: "<prefix><primary>Status"
+    line-ok: "<separator>  • </separator><name>: <hl><value></hl> <success>✔"
+    line-warn: "<separator>  • </separator><name>: <hl><value></hl> <warn>⚠</warn> <muted><reason>"
+    line-fail: "<separator>  • </separator><name>: <hl><value></hl> <error>✖</error> <muted><reason>"
+    summary: "<muted>OK: <ok> · Warnings: <warnings> · Failed: <failed> · <duration>"
+    check:
+      version: "Version"
+      storage: "Storage"
+      languages: "Language files"
+      config: "Config"
+      dependencies: "Dependencies"
+      tracking: "Tracking"
+      players: "Players known"
+      milestones: "Milestones"
+      integrations: "Integrations"
+      website: "Website"
+    no-problems: "No problems"
+    problems-one: "1 problem"
+    problems: "<count> problems"
+    and-more: "<first> (+<count> more)"
+    version-value: "<version> on <server>"
+    version-untested: "not tested on this server version, tested: <versions>"
+    storage-value: "<type> · schema <schema> · <time>"
+    storage-locked: "locked: <reason>. Fix it, then run /profile reload"
+    storage-unreachable: "no answer: <reason>"
+    storage-timeout: "no answer within <seconds> s"
+    storage-migrating: "a migration is running, changes are paused"
+    storage-slow: "slow, check the database connection"
+    config-invalid: "<setting> = <value>, using <default>"
+    config-unknown: "<setting> is not a setting"
+    config-unreadable: "<file> can't be read, using the defaults"
+    config-newer: "from a newer plugin version (config-version <version>)"
+    languages-file: "<file>: <details>"
+    languages-added: "<count> added"
+    languages-removed: "<count> removed"
+    languages-invalid: "<count> invalid"
+    languages-unreadable: "can't be read"
+    languages-skipped: "skipped"
+    languages-not-saved: "couldn't be saved"
+    dependencies-none: "None"
+    dependencies-missing: "<names> missing, needed for <type>"
+    dependencies-optional: "<names> missing, only needed to migrate to it"
+    tracking-value: "<online> online · <waiting> waiting to be saved"
+    tracking-save-failed: "the last <count> saves failed: <reason>"
+    tracking-paused: "saving is paused until the storage is available, time is still counted"
+    milestones-value: "<milestones> milestones · <goals> community goals"
+    milestones-off: "switched off"
+    players-yaml: "YAML gets slow with more than <max> players, consider SQLite (/profile storage migrate yaml sqlite)"
+    storage-unknown: "Unknown"
+    see-log: "see the server log"
+    integrations-none: "None"
+    integrations-importing: "oShops (importing its sales log…)"
+    integrations-oshops: "oShops is installed, but its version doesn't fit this oStats: update the older one, shop stats are off"
+    website-off: "off"
+    website-not-set-up: "not set up"
+    website-no-url: "set website.url in config.yml, then run /profile reload"
+    website-no-secret: "website.secret needs at least 32 characters"
+    website-value: "<host>"
+    website-connecting: "<host> · connecting…"
+    website-waiting: "<host> · <count> players waiting to be sent"
+    website-failing: "<reason>"
+
+  # Value formatting (shared)
+  format:
+    day: "<value>d"
+    hour: "<value>h"
+    minute: "<value>m"
+    second: "<value>s"
+    item-amount: "<amount>x <item>"
+    coordinates: "<x>, <y>, <z>"
+    world-overworld: "Overworld"
+    world-nether: "Nether"
+    world-end: "The End"
+    millisecond: "<value> ms"
