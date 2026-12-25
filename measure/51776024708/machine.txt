@@ -1,0 +1,15 @@
+quick 2
+CPU(s):                                  2
+Model name:                              AMD EPYC 9V74 80-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       2.2Gi       3.3Gi        48Mi       2.6Gi       5.6Gi
+openjdk version "25.0.5.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+36dab08cb7e54d3905a334c3c570df0b26f3ca1595729d3bd2dc1756bf32e80e  measure/jars/OPACServerBridge-2.2.0+8e6d705.jar
+024e483dd74696ab3d777d988fbcb9d1402c76865bcc597da063e60def93769e  measure/jars/oGraves-1.3.0+715e55b.jar
+ca8ee264c3c3e785ed0ec6156e0713f9a7cf1c8a901502cd41e00b0f9e43e299  measure/jars/oModControl-0.1.0-SNAPSHOT+0d4917f.jar
+106cd4c7cd40ec30b1d8f18fed72c37228b21bec7dcf82d8104925dc8fbe57ed  measure/jars/oNetworkBridge-1.0.0+44aee6d.jar
+7c87250f75340e12c986a03cf68a04d4147e963a542dfde802dadfdffde16330  measure/jars/oRadial-1.0.0-SNAPSHOT+e7acb0d.jar
+cb27508cffd377e64da09a358d22f7ca04087c6be3f31390757053dcedd72621  measure/jars/oShops-1.1.0-SNAPSHOT+88cf4bd.jar
+b8cae0b9fce0e4c4084a76ad4fb3ea739d3495240f434bf3ed77a299df263bda  measure/jars/oStats-1.1.0-SNAPSHOT+04d6468.jar

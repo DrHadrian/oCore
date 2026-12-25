@@ -1,0 +1,165 @@
+Starting org.bukkit.craftbukkit.Main
+1798197476786 INFO [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1024-azure (amd64)
+1798197476788 INFO [bootstrap] Loading Paper 26.3-278-ver/26.3@3ea487e (2026-12-23T17:38:36Z) for Minecraft 26.3
+1798197476793 INFO [PluginInitializerManager] Initializing plugins...
+1798197477558 INFO [PluginInitializerManager] Initialized 7 plugins
+1798197477558 INFO [PluginInitializerManager] Bukkit plugins (7):
+ - OPACServerBridge (2.2.0+8e6d705), oGraves (1.3.0+715e55b), oModControl (0.1.0-SNAPSHOT+0d4917f), oNetworkBridge (1.0.0+44aee6d), oRadial (1.0.0-SNAPSHOT+e7acb0d), oShops (1.1.0-SNAPSHOT+88cf4bd), oStats (1.1.0-SNAPSHOT+04d6468)
+1798197482265 INFO [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+1798197482536 INFO [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+1798197483312 INFO [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 1,046.1ms
+1798197486141 INFO [net.minecraft.server.ServerAdvancementManager] Loaded 1866 advancements
+1798197486266 INFO [net.minecraft.server.dedicated.DedicatedServer] Starting minecraft server version 26.3
+1798197486267 INFO [net.minecraft.server.dedicated.DedicatedServer] Loading properties
+1798197486314 INFO [Minecraft] This server is running Paper version 26.3-278-ver/26.3@3ea487e (2026-12-23T17:38:36Z) (Implementing API version 26.3.build.278-stable)
+1798197486400 INFO [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+1798197486509 INFO [Minecraft] Server Ping Player Sample Count: 12
+1798197486513 INFO [Minecraft] Using 4 threads for Netty based IO
+1798197486980 INFO [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+1798197486985 INFO [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
+1798197487224 INFO [net.minecraft.server.dedicated.DedicatedServer] Default game type: SURVIVAL
+1798197487224 INFO [net.minecraft.server.MinecraftServer] Generating keypair
+1798197487263 INFO [net.minecraft.server.dedicated.DedicatedServer] Starting Minecraft server on *:25599
+1798197487307 INFO [net.minecraft.server.network.ServerConnectionListener] Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+1798197487307 INFO [net.minecraft.server.network.ServerConnectionListener] Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+1798197487358 INFO [SpigotLibraryLoader] [oShops] Loading 1 libraries... please wait
+1798197487421 INFO [SpigotLibraryLoader] [oShops] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2.jar
+1798197487421 INFO [SpigotLibraryLoader] [oShops] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+1798197487495 INFO [SpigotLibraryLoader] [OPACServerBridge] Loading 2 libraries... please wait
+1798197487521 INFO [SpigotLibraryLoader] [OPACServerBridge] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/org/mariadb/jdbc/mariadb-java-client/3.5.3/mariadb-java-client-3.5.3.jar
+1798197487522 INFO [SpigotLibraryLoader] [OPACServerBridge] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2.jar
+1798197487522 INFO [SpigotLibraryLoader] [OPACServerBridge] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+1798197487541 INFO [SpigotLibraryLoader] [oGraves] Loading 1 libraries... please wait
+1798197487560 INFO [SpigotLibraryLoader] [oGraves] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2.jar
+1798197487560 INFO [SpigotLibraryLoader] [oGraves] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+1798197487567 INFO [SpigotLibraryLoader] [oStats] Loading 1 libraries... please wait
+1798197487575 INFO [SpigotLibraryLoader] [oStats] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2.jar
+1798197487575 INFO [SpigotLibraryLoader] [oStats] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+1798197487593 INFO [SpigotLibraryLoader] [oModControl] Loading 1 libraries... please wait
+1798197487600 INFO [SpigotLibraryLoader] [oModControl] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/com/zaxxer/HikariCP/7.0.2/HikariCP-7.0.2.jar
+1798197487601 INFO [SpigotLibraryLoader] [oModControl] Loaded library /home/runner/work/oCore/oCore/measure/run/paper/libraries/org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar
+1798197487609 INFO [oShops] Loading server plugin oShops v1.1.0-SNAPSHOT+88cf4bd
+1798197487609 INFO [oNetworkBridge] Loading server plugin oNetworkBridge v1.0.0+44aee6d
+1798197487610 INFO [OPACServerBridge] Loading server plugin OPACServerBridge v2.2.0+8e6d705
+1798197487610 INFO [oGraves] Loading server plugin oGraves v1.3.0+715e55b
+1798197487610 INFO [oStats] Loading server plugin oStats v1.1.0-SNAPSHOT+04d6468
+1798197487610 INFO [oRadial] Loading server plugin oRadial v1.0.0-SNAPSHOT+e7acb0d
+1798197487610 INFO [oModControl] Loading server plugin oModControl v0.1.0-SNAPSHOT+0d4917f
+1798197487611 WARN [net.minecraft.server.dedicated.DedicatedServer] **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+1798197487611 WARN [net.minecraft.server.dedicated.DedicatedServer] The server will make no attempt to authenticate usernames. Beware.
+1798197487611 WARN [net.minecraft.server.dedicated.DedicatedServer] While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+1798197487611 WARN [net.minecraft.server.dedicated.DedicatedServer] To change this, set "online-mode" to "true" in the server.properties file.
+1798197487612 INFO [net.minecraft.server.dedicated.DedicatedServer] Preparing level "world"
+1798197488013 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:overworld'...
+1798197488014 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 1 ms
+1798197488014 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:the_nether'...
+1798197488014 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 0 ms
+1798197488015 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:the_end'...
+1798197488015 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 1 ms
+1798197488015 INFO [net.minecraft.server.dedicated.DedicatedServer] Done preparing level "world" (0.403s)
+1798197488017 INFO [oShops] Enabling oShops v1.1.0-SNAPSHOT+88cf4bd
+1798197488296 INFO [com.zaxxer.hikari.HikariDataSource] oShops-MySQL - Starting...
+1798197488535 INFO [com.zaxxer.hikari.pool.HikariPool] oShops-MySQL - Added connection com.mysql.cj.jdbc.ConnectionImpl@77204a18
+1798197488537 INFO [com.zaxxer.hikari.HikariDataSource] oShops-MySQL - Start completed.
+1798197488609 INFO [oShops] Created new MySQL/MariaDB storage (schema version 3).
+1798197488614 INFO [oShops] Using MySQL/MariaDB storage (localhost:3306/minecraft).
+1798197488755 INFO [oShops] Loaded 0 shop(s).
+1798197488838 INFO [oShops] oShops 1.1.0-SNAPSHOT+88cf4bd enabled.
+1798197488856 INFO [oShops] Startup checks: 8 OK, 0 warnings, 0 failed (14 ms)
+1798197488856 INFO [oNetworkBridge] Enabling oNetworkBridge v1.0.0+44aee6d
+1798197488973 INFO [oNetworkBridge] Startup checks: 6 OK, 0 warnings, 0 failed (4 ms)
+1798197488974 INFO [oNetworkBridge] oNetworkBridge 1.0.0+44aee6d enabled.
+1798197488974 INFO [OPACServerBridge] Enabling OPACServerBridge v2.2.0+8e6d705
+1798197489055 INFO [com.zaxxer.hikari.HikariDataSource] OPACServerBridge-MySQL - Starting...
+1798197489134 INFO [com.zaxxer.hikari.pool.HikariPool] OPACServerBridge-MySQL - Added connection org.mariadb.jdbc.Connection@2b4f7868
+1798197489135 INFO [com.zaxxer.hikari.HikariDataSource] OPACServerBridge-MySQL - Start completed.
+1798197489149 INFO [OPACServerBridge] Claim storage: database opacbridge on localhost:3306 (tables opacbridge_owners, opacbridge_claims)
+1798197489188 INFO [OPACServerBridge] Startup checks: 5 OK, 0 warnings, 0 failed (2 ms)
+1798197489189 INFO [OPACServerBridge] Loaded 0 claims. Bridge channel: opacbridge:main (protocol v1)
+1798197489191 INFO [OPACServerBridge] OPACServerBridge 2.2.0+8e6d705 enabled.
+1798197489192 INFO [oGraves] Enabling oGraves v1.3.0+715e55b
+1798197489652 INFO [com.zaxxer.hikari.HikariDataSource] oGraves-MySQL - Starting...
+1798197489667 INFO [com.zaxxer.hikari.pool.HikariPool] oGraves-MySQL - Added connection com.mysql.cj.jdbc.ConnectionImpl@43b379b2
+1798197489668 INFO [com.zaxxer.hikari.HikariDataSource] oGraves-MySQL - Start completed.
+1798197489697 INFO [oGraves] Created new MySQL/MariaDB storage (schema version 2).
+1798197489699 INFO [oGraves] Using MySQL/MariaDB storage (localhost:3306/minecraft).
+1798197489733 INFO [oGraves] Loaded 0 grave(s).
+1798197489777 INFO [oGraves] oGraves 1.3.0+715e55b enabled.
+1798197489783 INFO [oGraves] Startup checks: 8 OK, 0 warnings, 0 failed (5 ms)
+1798197489784 INFO [oStats] Enabling oStats v1.1.0-SNAPSHOT+04d6468
+1798197489900 INFO [com.zaxxer.hikari.HikariDataSource] oStats-MySQL - Starting...
+1798197489913 INFO [com.zaxxer.hikari.pool.HikariPool] oStats-MySQL - Added connection com.mysql.cj.jdbc.ConnectionImpl@5962d07e
+1798197489914 INFO [com.zaxxer.hikari.HikariDataSource] oStats-MySQL - Start completed.
+1798197489962 INFO [oStats] Created new MySQL/MariaDB storage (schema version 1).
+1798197489964 INFO [oStats] Using MySQL/MariaDB storage (localhost:3306/minecraft).
+1798197490067 INFO [oStats] Counting shop stats from oShops.
+1798197490139 INFO [oStats] oStats 1.1.0-SNAPSHOT+04d6468 enabled.
+1798197490146 INFO [oRadial] Enabling oRadial v1.0.0-SNAPSHOT+e7acb0d
+1798197490195 INFO [oRadial] oRadial 1.0.0-SNAPSHOT+e7acb0d enabled.
+1798197490198 INFO [oRadial] Startup checks: 5 OK, 0 warnings, 0 failed (2 ms)
+1798197490199 INFO [oModControl] Enabling oModControl v0.1.0-SNAPSHOT+0d4917f
+1798197490319 INFO [com.zaxxer.hikari.HikariDataSource] oModControl-MySQL - Starting...
+1798197490330 INFO [com.zaxxer.hikari.pool.HikariPool] oModControl-MySQL - Added connection com.mysql.cj.jdbc.ConnectionImpl@6d492065
+1798197490331 INFO [com.zaxxer.hikari.HikariDataSource] oModControl-MySQL - Start completed.
+1798197490400 INFO [oModControl] Created new MySQL/MariaDB storage (schema version 1).
+1798197490402 INFO [oModControl] Using MySQL/MariaDB storage (localhost:3306/minecraft).
+1798197490466 INFO [oModControl] Loaded 0 mod rules (version 0) and 0 known files.
+1798197490534 INFO [oModControl] oModControl 0.1.0-SNAPSHOT+0d4917f enabled.
+1798197490679 INFO [spark] Starting background profiler...
+1798197490956 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+1798197490979 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+1798197490985 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+1798197490993 INFO [net.minecraft.server.MinecraftServer] Running delayed init tasks
+1798197490995 INFO [net.minecraft.server.MinecraftServer] Done (14.854s)! For help, type "help"
+1798197491001 INFO [oStats] Importing the oShops sales log…
+1798197491012 INFO [oStats] Startup checks: 10 OK, 0 warnings, 0 failed (5 ms)
+1798197491014 WARN [oModControl] Startup checks: 7 OK, 1 warning, 0 failed (4 ms)
+1798197491079 WARN [oModControl]   WARN Mod check: 0 rules · 0 known files - report-only mode: nobody is refused
+1798197491132 INFO [oStats] Imported 0 sales from the oShops sales log.
+1798197503251 INFO [net.minecraft.server.MinecraftServer] System chat: Stopping the server
+1798197503291 INFO [net.minecraft.server.MinecraftServer] Stopping server
+1798197503294 INFO [oModControl] Disabling oModControl v0.1.0-SNAPSHOT+0d4917f
+1798197503297 INFO [com.zaxxer.hikari.HikariDataSource] oModControl-MySQL - Shutdown initiated...
+1798197503301 INFO [com.zaxxer.hikari.HikariDataSource] oModControl-MySQL - Shutdown completed.
+1798197503303 INFO [oRadial] Disabling oRadial v1.0.0-SNAPSHOT+e7acb0d
+1798197503304 INFO [oStats] Disabling oStats v1.1.0-SNAPSHOT+04d6468
+1798197503305 INFO [com.zaxxer.hikari.HikariDataSource] oStats-MySQL - Shutdown initiated...
+1798197503306 INFO [com.zaxxer.hikari.HikariDataSource] oStats-MySQL - Shutdown completed.
+1798197503307 INFO [oGraves] Disabling oGraves v1.3.0+715e55b
+1798197503308 INFO [com.zaxxer.hikari.HikariDataSource] oGraves-MySQL - Shutdown initiated...
+1798197503309 INFO [com.zaxxer.hikari.HikariDataSource] oGraves-MySQL - Shutdown completed.
+1798197503310 INFO [OPACServerBridge] Disabling OPACServerBridge v2.2.0+8e6d705
+1798197503319 INFO [com.zaxxer.hikari.HikariDataSource] OPACServerBridge-MySQL - Shutdown initiated...
+1798197503320 INFO [com.zaxxer.hikari.HikariDataSource] OPACServerBridge-MySQL - Shutdown completed.
+1798197503320 INFO [oNetworkBridge] Disabling oNetworkBridge v1.0.0+44aee6d
+1798197503321 INFO [oNetworkBridge] The server is stopping; telling the proxy.
+1798197503322 INFO [oShops] Disabling oShops v1.1.0-SNAPSHOT+88cf4bd
+1798197503342 INFO [com.zaxxer.hikari.HikariDataSource] oShops-MySQL - Shutdown initiated...
+1798197503344 INFO [com.zaxxer.hikari.HikariDataSource] oShops-MySQL - Shutdown completed.
+1798197503347 INFO [net.minecraft.server.MinecraftServer] Saving players
+1798197503348 INFO [net.minecraft.server.MinecraftServer] Saving worlds
+1798197503364 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+1798197503375 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+1798197503375 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+1798197503375 INFO [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+1798197503377 INFO [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.00s
+1798197503377 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+1798197503377 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+1798197503377 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+1798197503380 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+1798197503380 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+1798197503380 INFO [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+1798197503381 INFO [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.00s
+1798197503381 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+1798197503381 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+1798197503381 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+1798197503383 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+1798197503383 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+1798197503384 INFO [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+1798197503384 INFO [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.00s
+1798197503384 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+1798197503384 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+1798197503385 INFO [net.minecraft.server.MinecraftServer] Waiting for all RegionFile I/O tasks to complete...
+1798197503385 INFO [net.minecraft.server.MinecraftServer] All RegionFile I/O tasks to complete
+1798197503385 INFO [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+1798197503386 INFO [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...

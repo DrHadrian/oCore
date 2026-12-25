@@ -1,0 +1,112 @@
+Downloading mojang_26.3.jar
+Applying patches
+Starting org.bukkit.craftbukkit.Main
+1798197340159 INFO [bootstrap] Running Java 25 (OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS; Eclipse Adoptium Temurin-25.0.5.1+2) on Linux 7.0.0-1024-azure (amd64)
+1798197340160 INFO [bootstrap] Loading Folia 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) for Minecraft 26.3
+1798197340168 INFO [PluginInitializerManager] Initializing plugins...
+1798197340473 INFO [PluginInitializerManager] Initialized 0 plugins
+1798197345283 INFO [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+1798197345425 INFO [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+1798197346051 INFO [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 767.3ms
+1798197346296 INFO [net.minecraft.server.MinecraftServer] Found new data pack paper, loading it automatically
+1798197347167 INFO [net.minecraft.server.Main] No existing world data, creating new world
+1798197347171 ERROR [net.minecraft.server.dedicated.DedicatedServerProperties] No key layers in MapLike[{}]
+1798197348431 INFO [net.minecraft.server.ServerAdvancementManager] Loaded 1866 advancements
+1798197348687 INFO [net.minecraft.server.dedicated.DedicatedServer] Starting minecraft server version 26.3
+1798197348687 INFO [net.minecraft.server.dedicated.DedicatedServer] Loading properties
+1798197348797 INFO [Minecraft] This server is running Folia version 26.3-31-ver/26.3.x@78a3f62 (2026-12-12T21:23:05Z) (Implementing API version 26.3.build.31-stable)
+1798197348873 INFO [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+1798197349008 INFO [Minecraft] Server Ping Player Sample Count: 12
+1798197349010 INFO [Minecraft] Using 4 threads for Netty based IO
+1798197349447 INFO [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (CPU feature flag)
+1798197349450 INFO [MoonriseCommon] Paper is using 1 worker threads, 1 I/O threads
+1798197349504 INFO [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 1 target thread(s)
+1798197349961 INFO [net.minecraft.server.dedicated.DedicatedServer] Default game type: SURVIVAL
+1798197349962 INFO [net.minecraft.server.MinecraftServer] Generating keypair
+1798197349980 INFO [net.minecraft.server.dedicated.DedicatedServer] Starting Minecraft server on *:25599
+1798197350036 INFO [net.minecraft.server.network.ServerConnectionListener] Paper: Using libdeflate (Linux x86_64) compression from Velocity.
+1798197350036 INFO [net.minecraft.server.network.ServerConnectionListener] Paper: Using OpenSSL 3.x.x (Linux x86_64) cipher from Velocity.
+1798197350106 WARN [net.minecraft.server.dedicated.DedicatedServer] **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+1798197350106 WARN [net.minecraft.server.dedicated.DedicatedServer] The server will make no attempt to authenticate usernames. Beware.
+1798197350106 WARN [net.minecraft.server.dedicated.DedicatedServer] While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+1798197350106 WARN [net.minecraft.server.dedicated.DedicatedServer] To change this, set "online-mode" to "true" in the server.properties file.
+1798197350107 INFO [net.minecraft.server.dedicated.DedicatedServer] Preparing level "world"
+1798197350404 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Selecting spawn point for level 'minecraft:overworld'...
+1798197350988 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Selecting spawn point for level 'minecraft:the_nether'...
+1798197352313 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Selecting spawn point for level 'minecraft:the_end'...
+1798197352500 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:overworld'...
+1798197352501 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Preparing spawn area: 100%
+1798197352501 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 2097 ms
+1798197352501 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:the_nether'...
+1798197352502 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Preparing spawn area: 100%
+1798197352502 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 1513 ms
+1798197352502 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Loading 0 persistent chunks for level 'minecraft:the_end'...
+1798197352502 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Preparing spawn area: 100%
+1798197352502 INFO [net.minecraft.server.level.progress.LoggingLevelLoadListener] Prepared spawn area in 189 ms
+1798197352502 INFO [net.minecraft.server.dedicated.DedicatedServer] Done preparing level "world" (2.395s)
+1798197352529 INFO [spark] The spark plugin has been preferred but was not loaded. The bundled spark profiler will enabled instead.
+1798197352529 INFO [spark] The spark profiler will not be enabled because it is currently disabled in the configuration.
+1798197352573 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+1798197352592 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+1798197352601 INFO [net.minecraft.server.MinecraftServer] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+1798197352647 INFO [net.minecraft.server.MinecraftServer] Done (13.030s)! For help, type "help"
+1798197352752 INFO [net.minecraft.server.MinecraftServer] System chat: Stopping the server
+1798197352755 INFO [RegionShutdownThread] Awaiting scheduler termination for 60s...
+1798197352756 INFO [RegionShutdownThread] Scheduler halted
+1798197352757 INFO [net.minecraft.server.MinecraftServer] Stopping server
+1798197352758 INFO [RegionShutdownThread] Halting chunk systems...
+1798197352758 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+1798197352758 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+1798197352758 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+1798197352758 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+1798197352758 INFO [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+1798197352758 INFO [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+1798197352758 INFO [RegionShutdownThread] Halted chunk systems
+1798197352758 INFO [RegionShutdownThread] Finishing pending teleports...
+1798197352759 INFO [RegionShutdownThread] Finished pending teleports
+1798197352760 INFO [RegionShutdownThread] Saving all worlds
+1798197352762 INFO [RegionShutdownThread] Saving world data for world 'minecraft:overworld'
+1798197352762 INFO [RegionShutdownThread] Closing player inventories...
+1798197352765 INFO [RegionShutdownThread] Closed player inventories
+1798197352765 INFO [RegionShutdownThread] Saving chunks...
+1798197352766 INFO [RegionShutdownThread] Saving chunks around region around chunk [-4, -2] in world 'world'
+1798197353137 INFO [ChunkHolderManager] Saved 429 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.37s
+1798197353137 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+1798197353137 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+1798197353138 INFO [RegionShutdownThread] Saved chunks
+1798197353138 INFO [RegionShutdownThread] Saving level data...
+1798197353141 INFO [RegionShutdownThread] Saved level data
+1798197353141 INFO [RegionShutdownThread] Saved world data for world 'minecraft:overworld'
+1798197353141 INFO [RegionShutdownThread] Saving world data for world 'minecraft:the_nether'
+1798197353141 INFO [RegionShutdownThread] Closing player inventories...
+1798197353142 INFO [RegionShutdownThread] Closed player inventories
+1798197353142 INFO [RegionShutdownThread] Saving chunks...
+1798197353142 INFO [RegionShutdownThread] Saving chunks around region around chunk [-4, -2] in world 'world_nether'
+1798197353311 INFO [ChunkHolderManager] Saved 429 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.17s
+1798197353311 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+1798197353311 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+1798197353313 INFO [RegionShutdownThread] Saved chunks
+1798197353313 INFO [RegionShutdownThread] Saving level data...
+1798197353317 INFO [RegionShutdownThread] Saved level data
+1798197353317 INFO [RegionShutdownThread] Saved world data for world 'minecraft:the_nether'
+1798197353317 INFO [RegionShutdownThread] Saving world data for world 'minecraft:the_end'
+1798197353317 INFO [RegionShutdownThread] Closing player inventories...
+1798197353317 INFO [RegionShutdownThread] Closed player inventories
+1798197353317 INFO [RegionShutdownThread] Saving chunks...
+1798197353317 INFO [RegionShutdownThread] Saving chunks around region around chunk [-2, -1] in world 'world_the_end'
+1798197353441 INFO [ChunkHolderManager] Saved 479 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.12s
+1798197353441 INFO [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+1798197353441 INFO [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+1798197353442 INFO [RegionShutdownThread] Saved chunks
+1798197353442 INFO [RegionShutdownThread] Saving level data...
+1798197353445 INFO [RegionShutdownThread] Saved level data
+1798197353445 INFO [RegionShutdownThread] Saved world data for world 'minecraft:the_end'
+1798197353445 INFO [RegionShutdownThread] Saved all worlds
+1798197353445 INFO [RegionShutdownThread] Saving global world data...
+1798197353446 INFO [RegionShutdownThread] Saved global world data.
+1798197353446 INFO [RegionShutdownThread] Saving all player data...
+1798197353446 INFO [RegionShutdownThread] Saved all player data
+1798197353447 INFO [net.minecraft.server.MinecraftServer] Waiting for all RegionFile I/O tasks to complete...
+1798197353447 INFO [net.minecraft.server.MinecraftServer] All RegionFile I/O tasks to complete
+1798197353447 INFO [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+1798197353447 INFO [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
